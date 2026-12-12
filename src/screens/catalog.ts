@@ -13,6 +13,13 @@ const norm = (s: string) =>
     .replace(/ё/g, 'е')
     .replace(/([0-9])\s*[xх×]\s*/g, '$1x')
     .trim();
+/** Заранее выбрать пространство и запрос перед переходом в каталог. */
+export function presetCatalog(spaceId: string, text = ''): void {
+  space = data.buildings.some((b) => b.id === spaceId) ? spaceId : '';
+  query = text;
+  offset = 0;
+}
+
 export function renderCatalog(): Screen {
   const node = el(`<section class="screen directory" aria-label="Каталог товаров">
     <div class="dir-head"><h1 class="title-plan">Каталог товаров</h1>
@@ -59,7 +66,7 @@ export function renderCatalog(): Screen {
       .forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.space === space)));
     grid.innerHTML = cards.join('');
     node.querySelector('.dir-count')!.textContent = total
-      ? `${q ? 'Найдено' : 'В демоверсии'} · ${total} поз.${q ? '' : ' / ' + cards.length + ' катег.'}`
+      ? `${q ? 'Найдено' : 'В демоверсии'} · ${total} поз. ${q ? '' : ' / ' + cards.length + ' катег.'}`
       : 'В каталоге нет совпадений. Попробуйте другое название или раздел AVIRO.';
     node.querySelector('[data-links]')!.innerHTML =
       sections
@@ -91,7 +98,12 @@ export function renderCatalog(): Screen {
       node.querySelector('.official')!.scrollIntoView({ block: 'start' });
       return;
     }
-    if (id) go({ name: 'item', ...placementOf(id)!, categoryId: id, model: sku, from: 'catalog' });
+    if (id)
+      go(
+        query.trim()
+          ? { name: 'item', ...placementOf(id)!, categoryId: id, model: sku, from: 'catalog' }
+          : { name: 'category', ...placementOf(id)!, categoryId: id, from: 'catalog' },
+      );
   });
   draw();
   const raf = requestAnimationFrame(() => {

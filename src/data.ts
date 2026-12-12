@@ -1,21 +1,5 @@
 import raw from './data/aviro-data.json';
 
-export interface CameraSpec {
-  targetY: number;
-  width: number;
-  azimuth: number;
-  elevation: number;
-  startAzimuth: number;
-  startElevation: number;
-}
-
-export interface Scene {
-  model: string;
-  poster: string;
-  camera: CameraSpec;
-  nodes: string[];
-}
-
 export interface Hotspot {
   pin?: boolean;
   category: string;
@@ -27,7 +11,7 @@ export interface Room {
   image: string;
   imageSize: [number, number];
   planMarkerPct: [number, number];
-  nodes: string[];
+
   hotspots: Hotspot[];
 }
 
@@ -36,9 +20,17 @@ export interface Item {
   source: string;
   id: string;
   name: string;
-  scene: string;
+
   specs: Record<string, string>;
-  posters?: Record<string, string>;
+  offer: {
+    gross: number | null;
+    net: number | null;
+    oldGross: number | null;
+    oldNet: number | null;
+    status: string;
+  };
+  label: string;
+  note?: string;
 }
 
 export interface ColorSpec {
@@ -59,7 +51,6 @@ export interface Category {
 }
 
 export interface Plan {
-  scene: string;
   title: string;
   svg: string;
   rooms: string[];
@@ -71,7 +62,6 @@ export interface Building {
   description: string;
   photo: string;
   plan: string;
-  scene: string;
 }
 
 export interface AviroData {
@@ -84,7 +74,6 @@ export interface AviroData {
   plans: Record<string, Plan>;
   rooms: Record<string, Room>;
   categories: Record<string, Category>;
-  scenes: Record<string, Scene>;
 }
 
 export const data = raw as unknown as AviroData;
@@ -113,10 +102,6 @@ export function room(id: string): Room | undefined {
 
 export function category(id: string): Category | undefined {
   return data.categories[id];
-}
-
-export function scene(id: string): Scene | undefined {
-  return data.scenes[id];
 }
 
 export function itemOf(categoryId: string, itemId: string | undefined): Item | undefined {

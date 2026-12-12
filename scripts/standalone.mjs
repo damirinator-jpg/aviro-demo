@@ -15,9 +15,6 @@ if (/url\((?!['"]?data:)/.test(css)) throw Error('External CSS asset');
 const js = output.find((e) => e.type === 'chunk' && e.isEntry).code;
 const data = JSON.parse(await readFile('src/data/aviro-data.json', 'utf8'));
 const items = Object.values(data.categories).flatMap((c) => c.items);
-const usedScenes = new Set(
-  [...items, ...data.buildings, ...Object.values(data.plans)].map((x) => x.scene).filter(Boolean),
-);
 const files = new Set([
   data.mark,
   ...items.flatMap((i) => i.photos),
@@ -26,7 +23,6 @@ const files = new Set([
   ...Object.values(data.plans)
     .map((p) => p.svg)
     .filter(Boolean),
-  ...[...usedScenes].flatMap((id) => [data.scenes[id].model, data.scenes[id].poster]),
 ]);
 const map = {},
   blobs = [],
@@ -35,7 +31,7 @@ const types = {
   '.jpg': 'image/jpeg',
   '.png': 'image/png',
   '.webp': 'image/webp',
-  '.glb': 'model/gltf-binary',
+
   '.svg': 'image/svg+xml',
 };
 for (const path of files) {
@@ -69,5 +65,5 @@ const html = (await readFile('index.html', 'utf8'))
       js.replace(/<\/script/gi, '<\\/script') +
       '</script>',
   );
-await writeFile(process.argv[2] || 'AVIRO-preview.html', html);
+await writeFile(process.argv[2] || 'AVIRO-v4.html', html);
 console.log(items.length, 'items,', files.size, 'assets,', blobs.length, 'unique binaries');

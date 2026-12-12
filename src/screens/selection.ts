@@ -1,4 +1,4 @@
-import { asset, category, itemOf, scene } from '../data';
+import { asset, category, itemOf } from '../data';
 import { go } from '../router';
 import { el, escapeHtml, icons, toast } from '../utils';
 import * as selection from '../selection';
@@ -66,10 +66,7 @@ export function renderSelection(): Screen {
       for (const entry of group.items) {
         const cat = category(entry.categoryId);
         const item = itemOf(entry.categoryId, entry.itemId);
-        const poster = item?.photos[0] ||
-          (entry.color && item?.posters?.[entry.color]) ||
-          (item ? scene(item.scene)?.poster : '') ||
-          '';
+        const poster = item?.photos[0] ?? '';
         const info = selection.describe(entry);
         const key = selection.keyOf(entry);
         const li = el(`
@@ -78,11 +75,7 @@ export function renderSelection(): Screen {
             <div>
               <div class="sel-name"><button type="button" data-open>${escapeHtml(info.name)}</button></div>
               <div class="sel-meta">${info.meta.map(escapeHtml).join(' <span aria-hidden="true">/</span> ')}</div>
-              ${
-                entry.embroidery && entry.note?.trim()
-                  ? `<div class="sel-meta" data-note></div>`
-                  : ''
-              }
+              ${entry.embroidery && entry.note?.trim() ? `<div class="sel-meta" data-note></div>` : ''}
             </div>
             <span class="sel-room">${escapeHtml(group.title)}</span>
             <span class="sel-qty">
@@ -109,12 +102,8 @@ export function renderSelection(): Screen {
           selection.remove(key);
           if (cat) toast(`${cat.title}: позиция удалена`);
         });
-        li.querySelector('[data-dec]')!.addEventListener('click', () =>
-          selection.setQty(key, entry.qty - 1),
-        );
-        li.querySelector('[data-inc]')!.addEventListener('click', () =>
-          selection.setQty(key, entry.qty + 1),
-        );
+        li.querySelector('[data-dec]')!.addEventListener('click', () => selection.setQty(key, entry.qty - 1));
+        li.querySelector('[data-inc]')!.addEventListener('click', () => selection.setQty(key, entry.qty + 1));
         ul.appendChild(li);
       }
       list.appendChild(ul);

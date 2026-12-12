@@ -14,10 +14,7 @@ file(data.mark);
 for (const b of data.buildings) {
   file(b.photo);
   const plan = data.plans[b.plan];
-  if (b.scene) {
-    assert(data.scenes[b.scene]);
-    file(plan.svg);
-  }
+  if (plan.svg) file(plan.svg);
   for (const room of plan.rooms) {
     const r = data.rooms[room];
     file(r.image);
@@ -39,7 +36,16 @@ for (const [id, c] of Object.entries(data.categories)) {
     source(i.source);
     ids.add(i.id);
     pages.add(i.source);
-    if (i.scene) assert(data.scenes[i.scene]);
+    assert(i.offer && i.label);
+    for (const key of ['gross', 'net', 'oldGross', 'oldNet']) {
+      const cents = i.offer[key];
+      assert(cents === null || (Number.isSafeInteger(cents) && cents > 0), i.id);
+    }
+    assert(
+      ['В наличии', 'Нет в наличии', 'Под заказ', 'Уточнить наличие', 'Предзаказ'].includes(i.offer.status),
+    );
+    if (i.offer.oldGross) assert(i.offer.gross && i.offer.oldGross > i.offer.gross);
+    assert(!i.scene);
     for (const p of i.photos) {
       file(p);
       photos.add(p);

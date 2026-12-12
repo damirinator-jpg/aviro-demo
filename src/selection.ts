@@ -175,15 +175,18 @@ export function describe(e: SelectionEntry): { name: string; meta: string[] } {
   const prefix = singular[e.categoryId] ?? cat?.title ?? '';
   const meta: string[] = [];
   if (item) {
-    const specs = Object.values(item.specs);
-    const size = item.specs['Размер'] ?? item.specs['Ширина сиденья'] ?? item.specs['Резервуар'] ?? specs[0];
-    if (size) meta.push(size);
-    if (e.color && cat?.colors?.[e.color]) meta.push(cat.colors[e.color].title);
-    for (const [k, v] of Object.entries(item.specs)) {
-      if (v === size) continue;
-      if (k === 'Жёсткость') meta.push(`${v} жёсткость`);
-      else meta.push(v);
+    const code = item.specs['Артикул'] || item.specs['Код на сайте AVIRO'];
+    if (code) meta.push((item.specs['Артикул'] ? 'Арт. ' : 'Код ') + code);
+    for (const key of ['Размер', 'Цвет', 'Плотность']) {
+      const v = item.specs[key];
+      if (v && !item.name.toLowerCase().includes(v.toLowerCase())) meta.push(v);
     }
+    if (item.offer.gross)
+      meta.push(
+        (item.offer.gross / 100).toLocaleString('ru-RU', { style: 'currency', currency: 'EUR' }) +
+          ' с НДС за шт.',
+      );
+    else meta.push('Цена по запросу');
   }
   if (e.embroidery) meta.push('вышивка логотипа');
   return { name: item?.source ? item.name : `${prefix} ${item?.name ?? ''}`.trim(), meta };

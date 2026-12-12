@@ -1,4 +1,4 @@
-import { asset, building, category, itemOf, room as roomOf, scene } from '../data';
+import { asset, building, category, itemOf, room as roomOf } from '../data';
 import { go, type Route } from '../router';
 import { el, escapeHtml, icons } from '../utils';
 import type { Screen } from '../screen';
@@ -32,7 +32,7 @@ export function renderCompare(route: Extract<Route, { name: 'compare' }>): Scree
               <th scope="col" class="row-label"><span class="sr-only">Параметр</span></th>
               ${cat.items
                 .map((i) => {
-                  const poster = i.photos[0] ?? scene(i.scene)?.poster ?? '';
+                  const poster = i.photos[0];
                   return `<th scope="col">
                     <img src="${asset(poster)}" alt="${escapeHtml(i.name)}" loading="lazy" />
                     <div class="model-name">${escapeHtml(i.name)}</div>

@@ -1,4 +1,4 @@
-import { asset, building, category, room as roomOf } from '../data';
+import { asset, planOf, building, category, room as roomOf } from '../data';
 import { go, type Route } from '../router';
 import { coverPoint, el, escapeHtml as esc, icons } from '../utils';
 import type { Screen } from '../screen';
@@ -8,7 +8,7 @@ export function renderRoom(route: Extract<Route, { name: 'room' }>): Screen {
     room = roomOf(route.roomId)!;
   const node = el(`<section class="screen room" aria-label="${esc(room.title)}">
     <nav class="crumbs">
-      <a class="back" href="#/${b.scene ? 'plan' : 'building'}/${b.id}" aria-label="Назад">${icons.arrowLeft}</a>
+      <a class="back" href="#/${planOf(b.id)!.rooms.length > 1 ? 'plan' : 'building'}/${b.id}" aria-label="Назад">${icons.arrowLeft}</a>
       <em>${esc(b.title)}</em><span>/</span><em>${esc(room.title)}</em>
     </nav>
     <figure class="room-figure" style="margin:0"><img src="${asset(room.image)}" alt="Визуализация интерьера · ${esc(room.title)}"></figure>
@@ -27,7 +27,7 @@ export function renderRoom(route: Extract<Route, { name: 'room' }>): Screen {
     });
   node.addEventListener('click', (e) => {
     const id = (e.target as Element).closest<HTMLElement>('[data-category]')?.dataset.category;
-    if (id) go({ name: 'item', buildingId: b.id, roomId: route.roomId, categoryId: id, from: 'room' });
+    if (id) go({ name: 'category', buildingId: b.id, roomId: route.roomId, categoryId: id, from: 'room' });
   });
   const ro = new ResizeObserver(() => {
     const w = figure.clientWidth,

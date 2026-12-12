@@ -1,21 +1,17 @@
 {
   "name": "aviro-demo",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "scripts": {
-    "prepare-assets": "node scripts/prepare-assets.mjs && node scripts/check-catalog.mjs",
+    "prepare-assets": "node scripts/check-catalog.mjs",
     "dev": "npm run prepare-assets && vite",
     "build": "npm run prepare-assets && tsc --noEmit && vite build",
     "preview": "vite preview",
     "standalone": "npm run prepare-assets && tsc --noEmit && node scripts/standalone.mjs"
   },
   "devDependencies": {
-    "@types/three": "^0.169.0",
     "typescript": "^5.6.3",
     "vite": "^5.4.11"
-  },
-  "dependencies": {
-    "three": "^0.169.0"
   }
 }

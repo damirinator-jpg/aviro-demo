@@ -22,22 +22,11 @@ export type Route =
       color?: string;
       from?: string;
     }
+  | { name: 'category'; buildingId: string; roomId: string; categoryId: string; from?: string }
   | { name: 'catalog' }
   | { name: 'selection' };
 
 export const fallbackRoute: Route = { name: 'building', buildingId: data.buildings[0].id };
-
-/**
- * Куда вести, если в адресе названо здание, но помещение не найдено.
- * У ресторана и спа нет макета, поэтому экран плана им не подходит:
- * открываем первое помещение, иначе само здание.
- */
-function insideBuilding(buildingId: string): Route {
-  const plan = planOf(buildingId);
-  if (building(buildingId)?.scene && plan) return { name: 'plan', buildingId };
-  if (plan?.rooms.length) return { name: 'room', buildingId, roomId: plan.rooms[0] };
-  return { name: 'building', buildingId };
-}
 
 export function toHash(route: Route): string {
   switch (route.name) {
@@ -47,6 +36,8 @@ export function toHash(route: Route): string {
       return `#/plan/${route.buildingId}`;
     case 'room':
       return `#/room/${route.buildingId}/${route.roomId}`;
+    case 'category':
+      return `#/category/${route.buildingId}/${route.roomId}/${route.categoryId}?from=${route.from === 'catalog' ? 'catalog' : 'room'}`;
     case 'item':
     case 'compare': {
       const q = new URLSearchParams();
@@ -84,28 +75,36 @@ export function parseHash(hash: string): Route {
     const b = validBuilding(rest[0]);
     return b ? { name: 'building', buildingId: b } : fallbackRoute;
   }
-  if (head === 'plan' && !building(rest[0])?.scene && planOf(rest[0])) {
+  if (head === 'plan' && planOf(rest[0])?.rooms.length === 1) {
     return { name: 'room', buildingId: rest[0], roomId: planOf(rest[0])!.rooms[0] };
   }
   if (head === 'plan') {
     const b = validBuilding(rest[0]);
-    return b ? insideBuilding(b) : fallbackRoute;
+    return b ? { name: 'plan', buildingId: b } : fallbackRoute;
   }
   if (head === 'room') {
     const b = validBuilding(rest[0]);
     if (!b) return fallbackRoute;
     const r = validRoom(b, rest[1]);
-    return r ? { name: 'room', buildingId: b, roomId: r } : insideBuilding(b);
+    return r ? { name: 'room', buildingId: b, roomId: r } : { name: 'plan', buildingId: b };
   }
-  if (head === 'item' || head === 'compare') {
+  if (head === 'item' || head === 'compare' || head === 'category') {
     const b = validBuilding(rest[0]);
     if (!b) return fallbackRoute;
     const r = validRoom(b, rest[1]);
-    if (!r) return insideBuilding(b);
+    if (!r) return { name: 'plan', buildingId: b };
     const catId = rest[2];
     const cat = catId ? category(catId) : undefined;
     if (!catId || !cat?.items?.length || !room(r)?.hotspots.some((h) => h.category === catId))
       return { name: 'room', buildingId: b, roomId: r };
+    if (head === 'category')
+      return {
+        name: 'category',
+        buildingId: b,
+        roomId: r,
+        categoryId: catId,
+        from: params.get('from') === 'catalog' ? 'catalog' : 'room',
+      };
     let model = params.get('model') ?? undefined;
     if (catId === 'mattresses' && model && ['single', 'comfort', 'grand'].includes(model)) {
       const width = model === 'grand' ? 180 : model === 'single' ? 90 : 160;
@@ -136,7 +135,8 @@ export function go(route: Route, replace = false): void {
     window.history.replaceState(null, '', hash);
     window.dispatchEvent(new HashChangeEvent('hashchange'));
   } else {
-    window.location.hash = hash;
+    window.history.pushState({ previous: window.location.hash }, '', hash);
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
   }
 }
 
@@ -144,10 +144,17 @@ export function go(route: Route, replace = false): void {
  * Меняет адрес, не перерисовывая экран: выбор модели и цвета
  * остаётся в ссылке, но не засоряет историю и не сбрасывает состояние.
  */
+export function goBack(r: Route): void {
+  if (window.history.state?.previous === toHash(r)) {
+    window.history.back();
+    return;
+  }
+  go(r, true);
+}
 export function replaceSilently(route: Route): void {
   const hash = toHash(route);
   if (window.location.hash === hash) return;
-  window.history.replaceState(null, '', hash);
+  window.history.replaceState(window.history.state, '', hash);
 }
 
 /** Куда возвращает стрелка «назад» и Escape. */
@@ -158,9 +165,18 @@ export function parentOf(route: Route): Route {
     case 'plan':
       return { name: 'building', buildingId: route.buildingId };
     case 'room':
-      if (!building(route.buildingId)?.scene) return { name: 'building', buildingId: route.buildingId };
+      if (planOf(route.buildingId)?.rooms.length === 1)
+        return { name: 'building', buildingId: route.buildingId };
       return { name: 'plan', buildingId: route.buildingId };
     case 'item':
+      return {
+        name: 'category',
+        buildingId: route.buildingId,
+        roomId: route.roomId,
+        categoryId: route.categoryId,
+        from: route.from,
+      };
+    case 'category':
       return route.from === 'catalog'
         ? { name: 'catalog' }
         : { name: 'room', buildingId: route.buildingId, roomId: route.roomId };

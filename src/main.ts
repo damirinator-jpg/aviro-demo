@@ -1,7 +1,7 @@
 import './styles.css';
 import './showroom.css';
 import { asset, data } from './data';
-import { currentRoute, go, parentOf, toHash, type Route } from './router';
+import { currentRoute, goBack, parentOf, toHash, type Route } from './router';
 import { renderBuildings } from './screens/buildings';
 import { renderPlan } from './screens/plan';
 import { renderRoom } from './screens/room';
@@ -12,7 +12,9 @@ import { renderSelection } from './screens/selection';
 import type { Screen } from './screen';
 import * as selection from './selection';
 import { el, escapeHtml, icons } from './utils';
-import { disposeViewer } from './viewer';
+import { renderChooser } from './screens/chooser';
+import './shop.css';
+import { attachCatalogMenu } from './megamenu';
 
 const root = document.getElementById('root')!;
 
@@ -62,6 +64,14 @@ const stageFill = shell.querySelector('[data-stage-fill]') as HTMLElement;
 const stageLabel = shell.querySelector('[data-stage-label]') as HTMLElement;
 const burger = shell.querySelector('[data-burger]') as HTMLButtonElement;
 
+// выпадающий каталог — только там, где есть настоящее наведение курсора
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  attachCatalogMenu(
+    shell.querySelector('[data-nav="catalog"]') as HTMLAnchorElement,
+    shell.querySelector('.header') as HTMLElement,
+  );
+}
+
 let current: Screen | null = null;
 const focusMemory = new Map<string, string>();
 const FK = '[data-room],[data-category],[data-cta],[data-pick],[data-dup],[data-variant]';
@@ -97,7 +107,11 @@ syncBadge();
 function navState(route: Route): 'spaces' | 'catalog' | 'selection' {
   if (route.name === 'selection') return 'selection';
   if (route.name === 'catalog') return 'catalog';
-  if ((route.name === 'item' || route.name === 'compare') && route.from === 'catalog') return 'catalog';
+  if (
+    (route.name === 'category' || route.name === 'item' || route.name === 'compare') &&
+    route.from === 'catalog'
+  )
+    return 'catalog';
   return 'spaces';
 }
 
@@ -109,6 +123,8 @@ function renderScreen(route: Route): Screen {
       return renderPlan(route);
     case 'room':
       return renderRoom(route);
+    case 'category':
+      return renderChooser(route);
     case 'item':
       return renderProduct(route);
     case 'compare':
@@ -130,7 +146,7 @@ function update(): void {
   if (window.location.hash !== expected) {
     window.history.replaceState(null, '', expected);
   }
-  if (renderedHash === expected && current && route.name!=='item') return;
+  if (renderedHash === expected && current && route.name !== 'item') return;
   rendering = true;
   renderedHash = expected;
 
@@ -139,7 +155,7 @@ function update(): void {
   const screen = renderScreen(route);
   current = screen;
   screenHost.appendChild(screen.element);
-  window.scrollTo(0,0);
+  window.scrollTo(0, 0);
 
   stageNum.textContent = String(screen.stageIndex).padStart(2, '0');
   stageFill.style.width = `${(screen.stageIndex / 3) * 100}%`;
@@ -163,7 +179,7 @@ function update(): void {
 window.addEventListener('hashchange', update);
 
 window.addEventListener('keydown', (ev) => {
-  if (ev.key !== 'Escape') return;
+  if (ev.key !== 'Escape' || ev.defaultPrevented || document.querySelector('dialog[open]')) return;
   const target = ev.target as HTMLElement | null;
   if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
   if (menuOpen) {
@@ -172,7 +188,7 @@ window.addEventListener('keydown', (ev) => {
   }
   const route = currentRoute();
   const parent = parentOf(route);
-  if (toHash(parent) !== toHash(route)) go(parent);
+  if (toHash(parent) !== toHash(route)) goBack(parent);
 });
 
 // мобильное меню
@@ -209,7 +225,6 @@ burger.addEventListener('click', () => {
 
 window.addEventListener('beforeunload', () => {
   current?.dispose();
-  disposeViewer();
 });
 
 update();

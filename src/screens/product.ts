@@ -1,7 +1,8 @@
-import { building, category, itemOf, room as roomOf } from '../data';
-import { go, parentOf, replaceSilently, type Route } from '../router';
+import { priceLine } from '../facets';
+import { planOf, building, category, itemOf, room as roomOf } from '../data';
+import { go, goBack, toHash, parentOf, replaceSilently, type Route } from '../router';
 import { gallery } from '../gallery';
-import { asset } from '../data';
+
 import { el, escapeHtml, icons, toast } from '../utils';
 import * as selection from '../selection';
 import type { Screen } from '../screen';
@@ -10,7 +11,7 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
   const b = building(route.buildingId)!;
   const room = roomOf(route.roomId)!;
   const cat = category(route.categoryId)!;
-  let item = itemOf(route.categoryId, route.model)!;
+  const item = itemOf(route.categoryId, route.model)!;
   const colorIds = cat.colors ? Object.keys(cat.colors) : [];
   let color = route.color && cat.colors?.[route.color] ? route.color : (cat.defaultColor ?? colorIds[0]);
   let qty = 1;
@@ -23,7 +24,7 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
   const node = el(`
     <section class="screen product" aria-label="${escapeHtml(cat.title)}: ${escapeHtml(item.name)}">
       <nav class="crumbs">
-        <a class="back" href="${hashOf(back)}" aria-label="Назад">${icons.arrowLeft}</a>
+        <a class="back" href="${toHash(back)}" aria-label="Назад">${icons.arrowLeft}</a>
         <em>${escapeHtml(room.title)}</em>
         <span>/</span>
         <em>${escapeHtml(cat.title)}</em>
@@ -35,19 +36,9 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
           <div class="product-scroll">
           <p class="eyebrow">${escapeHtml(cat.title)}</p>
           <h1 class="title-h2" data-name>${escapeHtml(item.name)}</h1>
-          <div class="variants" role="group" aria-label="Варианты">
-            ${
-              cat.items.length > 1
-                ? cat.items
-                    .map(
-                      (i, j) =>
-                        `<button type="button" class="variant" title="${escapeHtml(i.name)}" aria-label="${escapeHtml(i.name)}" data-variant="${i.id}" aria-pressed="${i.id === item.id}">${route.categoryId === 'mattresses' ? escapeHtml(i.name.split(' ')[2] + ' × 200') : `<img loading="lazy" src="${asset(i.photos[0])}" alt=""><span>${j + 1}</span>`}</button>`,
-                    )
-                    .join('')
-                : ''
-            }
-          </div>
-          ${['towels', 'colored'].includes(route.categoryId) ? `<a class="source related" href="#/item/hotel/bathroom/${route.categoryId === 'towels' ? 'colored' : 'towels'}?from=${route.from === 'catalog' ? 'catalog' : 'room'}">${route.categoryId === 'towels' ? 'Цветные полотенца' : 'Белые полотенца'} ${icons.arrowRight}</a>` : ''}
+          <div class="buy-info">${priceLine(item, true)}${item.note ? `<p class="note-hint">${escapeHtml(item.note)}</p>` : ''}</div>
+          <a class="source related" href="${toHash(back)}">${icons.grid} Все варианты (${cat.items.length})</a>
+          ${['towels', 'colored'].includes(route.categoryId) ? `<a class="source related" href="#/category/hotel/bathroom/${route.categoryId === 'towels' ? 'colored' : 'towels'}?from=${route.from === 'catalog' ? 'catalog' : 'room'}">${route.categoryId === 'towels' ? 'Цветные полотенца' : 'Белые полотенца'} ${icons.arrowRight}</a>` : ''}
           <a class="source" data-original href="${escapeHtml(item.source)}" target="_blank" rel="noopener noreferrer">Карточка AVIRO ${icons.arrowRight}</a>
           <a class="source" href="${escapeHtml(cat.source)}" target="_blank" rel="noopener noreferrer">Весь раздел ${icons.arrowRight}</a>
           <dl class="specs" data-specs></dl>
@@ -89,7 +80,7 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
           </div>
           <div class="added-routes" data-routes hidden>
             <a href="#/selection">Открыть подборку</a>
-            <a href="#/${b.scene ? 'plan' : 'building'}/${b.id}">${b.scene ? 'К комнатам' : 'К пространствам'}</a>
+            <a href="#/${planOf(b.id)!.rooms.length > 1 ? 'plan' : 'building'}/${b.id}">${planOf(b.id)!.rooms.length > 1 ? 'К комнатам' : 'К пространствам'}</a>
           </div>
         </div>
       </div>
@@ -103,24 +94,7 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
   const addBtn = node.querySelector('[data-add]') as HTMLButtonElement;
   const qtyInput = node.querySelector('[data-qty]') as HTMLInputElement;
   const colorTitle = node.querySelector('[data-color-title]') as HTMLElement | null;
-  const media = gallery(
-    visual,
-    cat.items.length > 1
-      ? (d) => {
-          item = cat.items[(cat.items.indexOf(item) + d + cat.items.length) % cat.items.length];
-          update({ rebuild: true });
-          node.querySelector('.product-scroll')!.scrollTop = 0;
-        }
-      : undefined,
-  );
-
-  function hashOf(r: Route): string {
-    if (r.name === 'catalog') return '#/catalog';
-    if (r.name === 'room') return `#/room/${r.buildingId}/${r.roomId}`;
-    if (r.name === 'plan') return `#/plan/${r.buildingId}`;
-    return '#/';
-  }
-
+  const media = gallery(visual);
   const renderSpecs = () => {
     specsEl.textContent = '';
     for (const [k, v] of Object.entries(item.specs)) {
@@ -177,10 +151,6 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
   const update = (opts: { rebuild?: boolean } = {}) => {
     nameEl.textContent = item.name;
     nameEl.classList.toggle('long', item.name.length > 28);
-    if (route.categoryId === 'mattresses') nameEl.textContent = item.name.replace(/ [0-9]+ × 200 см$/, '');
-    for (const btn of Array.from(node.querySelectorAll<HTMLButtonElement>('[data-variant]'))) {
-      btn.setAttribute('aria-pressed', String(btn.dataset.variant === item.id));
-    }
     for (const btn of Array.from(node.querySelectorAll<HTMLButtonElement>('[data-color]'))) {
       btn.setAttribute('aria-pressed', String(btn.dataset.color === color));
     }
@@ -195,13 +165,15 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
 
   node.addEventListener('click', (ev) => {
     const target = ev.target as HTMLElement;
-    const variant = target.closest<HTMLButtonElement>('[data-variant]');
-    if (variant) {
-      const next = cat.items.find((i) => i.id === variant.dataset.variant);
-      if (next && next.id !== item.id) {
-        item = next;
-        update({ rebuild: true });
-      }
+    if (
+      target.closest('a')?.getAttribute('href') === toHash(back) &&
+      !ev.ctrlKey &&
+      !ev.altKey &&
+      !ev.shiftKey &&
+      !ev.metaKey
+    ) {
+      ev.preventDefault();
+      goBack(back);
       return;
     }
     const swatch = target.closest<HTMLButtonElement>('[data-color]');
@@ -263,7 +235,7 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
   return {
     element: node,
     stageIndex: 3,
-    stageLabel: 'Выбор модели',
+    stageLabel: 'Карточка товара',
     focusTarget: addBtn,
     dispose() {
       media.dispose();
