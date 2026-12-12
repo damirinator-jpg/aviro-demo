@@ -1,5 +1,5 @@
 import { build } from 'vite';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { extname } from 'node:path';
 import { createHash } from 'node:crypto';
 
@@ -17,6 +17,7 @@ const data = JSON.parse(await readFile('src/data/aviro-data.json', 'utf8'));
 const items = Object.values(data.categories).flatMap((c) => c.items);
 const files = new Set([
   data.mark,
+  ...(await readdir('public/spaces')).filter((f) => f.endsWith('.jpg')).map((f) => 'spaces/' + f),
   ...items.flatMap((i) => i.photos),
   ...data.buildings.map((b) => b.photo),
   ...Object.values(data.rooms).map((r) => r.image),
@@ -65,5 +66,5 @@ const html = (await readFile('index.html', 'utf8'))
       js.replace(/<\/script/gi, '<\\/script') +
       '</script>',
   );
-await writeFile(process.argv[2] || 'AVIRO-v4.html', html);
+await writeFile(process.argv[2] || 'AVIRO-v5.html', html);
 console.log(items.length, 'items,', files.size, 'assets,', blobs.length, 'unique binaries');

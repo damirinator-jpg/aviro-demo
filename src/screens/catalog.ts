@@ -4,6 +4,12 @@ import { el, escapeHtml as esc, icons } from '../utils';
 import sections from '../data/sections.json';
 import type { Screen } from '../screen';
 
+const services: Record<string, string> = {
+  gravyura: 'engraving',
+  pechaty: 'print',
+  vishivka: 'embroidery',
+  'tekstilynie-birki': 'labels',
+};
 let space = '',
   query = '',
   offset = 0;
@@ -32,8 +38,8 @@ export function renderCatalog(): Screen {
     <div class="dir-scroll">
       <p class="dir-count" aria-live="polite"></p>
       <div class="catalog-grid"></div>
-      <div class="official"><h2>Разделы на сайте AVIRO</h2>
-      <p>Откройте раздел, чтобы посмотреть весь ассортимент и услуги на сайте поставщика.</p>
+      <div class="official"><h2>Разделы AVIRO</h2>
+      <p>Персонализация доступна здесь. Ссылки со стрелкой ↗ открывают каталог поставщика.</p>
       <div data-links></div></div>
     </div></section>`);
   const input = node.querySelector('input')!;
@@ -67,13 +73,20 @@ export function renderCatalog(): Screen {
     grid.innerHTML = cards.join('');
     node.querySelector('.dir-count')!.textContent = total
       ? `${q ? 'Найдено' : 'В демоверсии'} · ${total} поз. ${q ? '' : ' / ' + cards.length + ' катег.'}`
-      : 'В каталоге нет совпадений. Попробуйте другое название или раздел AVIRO.';
+      : 'Товары не найдены. Проверьте разделы AVIRO ниже.';
     node.querySelector('[data-links]')!.innerHTML =
       sections
         .map((section) => {
-          const links = section.links.filter(([s]) => matches(section.title + ' ' + s));
+          const links = section.links.filter(([s]) =>
+            matches(
+              section.title +
+                ' ' +
+                s +
+                (s === 'Текстильные бирки' ? ' эмблемы' : s === 'Гравюра' ? ' гравировка' : ''),
+            ),
+          );
           if (!links.length) return '';
-          return `<details ${q ? 'open' : ''}><summary>${esc(section.title)} (${links.length})</summary>${links.map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a>`).join('')}</details>`;
+          return `<details ${q ? 'open' : ''}><summary>${esc(section.title)} (${links.length})</summary>${links.map(([name, url]) => (section.title === 'Персонализация' && services[url.split('/').pop()!] ? `<a href="#/personalization/${services[url.split('/').pop()!]}">${name === 'Текстильные бирки' ? 'Бирки и эмблемы' : name === 'Гравюра' ? 'Гравировка' : esc(name)} →</a>` : `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a>`)).join('')}</details>`;
         })
         .join('') ||
       '<a href="https://viesnicupreces.lv/ru" target="_blank" rel="noopener noreferrer">Перейти на сайт AVIRO ↗</a>';

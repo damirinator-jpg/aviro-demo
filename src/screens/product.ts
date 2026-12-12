@@ -39,6 +39,7 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
           <div class="buy-info">${priceLine(item, true)}${item.note ? `<p class="note-hint">${escapeHtml(item.note)}</p>` : ''}</div>
           <a class="source related" href="${toHash(back)}">${icons.grid} Все варианты (${cat.items.length})</a>
           ${['towels', 'colored'].includes(route.categoryId) ? `<a class="source related" href="#/category/hotel/bathroom/${route.categoryId === 'towels' ? 'colored' : 'towels'}?from=${route.from === 'catalog' ? 'catalog' : 'room'}">${route.categoryId === 'towels' ? 'Цветные полотенца' : 'Белые полотенца'} ${icons.arrowRight}</a>` : ''}
+          ${option ? `<a class="source related" data-custom href="#/personalization/embroidery?item=${encodeURIComponent(item.id)}">Примеры вышивки и расчёт ${icons.arrowRight}</a>` : ''}
           <a class="source" data-original href="${escapeHtml(item.source)}" target="_blank" rel="noopener noreferrer">Карточка AVIRO ${icons.arrowRight}</a>
           <a class="source" href="${escapeHtml(cat.source)}" target="_blank" rel="noopener noreferrer">Весь раздел ${icons.arrowRight}</a>
           <dl class="specs" data-specs></dl>
@@ -93,6 +94,10 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
   const routesEl = node.querySelector('[data-routes]') as HTMLElement;
   const addBtn = node.querySelector('[data-add]') as HTMLButtonElement;
   const qtyInput = node.querySelector('[data-qty]') as HTMLInputElement;
+  const custom = node.querySelector<HTMLAnchorElement>('[data-custom]');
+  custom?.addEventListener('click', () => {
+    custom.href = toHash({ name: 'personalization', method: 'embroidery', item: item.id, qty });
+  });
   const colorTitle = node.querySelector('[data-color-title]') as HTMLElement | null;
   const media = gallery(visual);
   const renderSpecs = () => {

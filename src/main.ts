@@ -14,6 +14,8 @@ import * as selection from './selection';
 import { el, escapeHtml, icons } from './utils';
 import { renderChooser } from './screens/chooser';
 import './shop.css';
+import './company.css';
+import { renderAbout, renderPersonalization } from './screens/company';
 import { attachCatalogMenu } from './megamenu';
 
 const root = document.getElementById('root')!;
@@ -29,9 +31,11 @@ const shell = el(`
         <nav class="nav" aria-label="Разделы">
           <a class="nav-link" data-nav="spaces" href="#/building/${data.buildings[0].id}">Пространства</a>
           <a class="nav-link" data-nav="catalog" href="#/catalog">${icons.grid} Каталог товаров</a>
+          <a class="nav-link" data-nav="personalization" href="#/personalization">Персонализация</a>
+          <a class="nav-link" data-nav="about" href="#/about">О нас</a>
         </nav>
         <div class="header-tools">
-          <a class="nav-link" data-nav="selection" href="#/selection">
+          <a class="nav-link" data-nav="selection" aria-label="Подборка" href="#/selection">
             ${icons.bookmark} <span class="nav-text">Подборка</span>
             <span class="badge" data-badge>0</span>
           </a>
@@ -44,6 +48,7 @@ const shell = el(`
     </main>
     <footer class="footer">
       <div class="inner">
+        <div class="company-line">SIA AVIRO · Рига <a href="tel:+37167622571">+371 6762 2571</a></div>
         <div class="stage">
           <b data-stage-num>01</b>
           <span class="stage-rail"><span data-stage-fill style="width:33%"></span></span>
@@ -104,7 +109,8 @@ function syncBadge(): void {
 selection.subscribe(syncBadge);
 syncBadge();
 
-function navState(route: Route): 'spaces' | 'catalog' | 'selection' {
+function navState(route: Route): 'spaces' | 'catalog' | 'selection' | 'about' | 'personalization' {
+  if (route.name === 'about' || route.name === 'personalization') return route.name;
   if (route.name === 'selection') return 'selection';
   if (route.name === 'catalog') return 'catalog';
   if (
@@ -117,6 +123,10 @@ function navState(route: Route): 'spaces' | 'catalog' | 'selection' {
 
 function renderScreen(route: Route): Screen {
   switch (route.name) {
+    case 'about':
+      return renderAbout();
+    case 'personalization':
+      return renderPersonalization(route);
     case 'building':
       return renderBuildings(route);
     case 'plan':
@@ -152,6 +162,7 @@ function update(): void {
 
   current?.dispose();
   screenHost.textContent = '';
+  shell.classList.toggle('info-page', route.name === 'about' || route.name === 'personalization');
   const screen = renderScreen(route);
   current = screen;
   screenHost.appendChild(screen.element);
@@ -160,6 +171,9 @@ function update(): void {
   stageNum.textContent = String(screen.stageIndex).padStart(2, '0');
   stageFill.style.width = `${(screen.stageIndex / 3) * 100}%`;
   stageLabel.textContent = screen.stageLabel;
+  shell.querySelector('.notice')!.textContent = shell.classList.contains('info-page')
+    ? 'Демонстрационная версия'
+    : data.notice;
 
   const active = navState(route);
   for (const link of Array.from(shell.querySelectorAll<HTMLAnchorElement>('[data-nav]'))) {
@@ -213,6 +227,8 @@ burger.addEventListener('click', () => {
     <nav class="menu-sheet" aria-label="Разделы">
       <a href="#/building/${data.buildings[0].id}">Пространства</a>
       <a href="#/catalog">Каталог товаров</a>
+      <a href="#/personalization">Персонализация</a>
+      <a href="#/about">О нас</a>
       <a href="#/selection">Подборка</a>
     </nav>
   `);

@@ -1,6 +1,10 @@
 import { building, category, data, planOf, room } from './data';
 
+export const methods = ['embroidery', 'print', 'engraving', 'labels'] as const;
+export type Method = (typeof methods)[number];
 export type Route =
+  | { name: 'about' }
+  | { name: 'personalization'; method: Method; item?: string; qty?: number }
   | { name: 'building'; buildingId: string }
   | { name: 'plan'; buildingId: string }
   | { name: 'room'; buildingId: string; roomId: string }
@@ -47,6 +51,14 @@ export function toHash(route: Route): string {
       const qs = q.toString();
       return `#/${route.name}/${route.buildingId}/${route.roomId}/${route.categoryId}${qs ? `?${qs}` : ''}`;
     }
+    case 'about':
+      return '#/about';
+    case 'personalization': {
+      const suffix = route.item
+        ? '?' + new URLSearchParams({ item: route.item, qty: String(route.qty || 1) })
+        : '';
+      return '#/personalization/' + route.method + suffix;
+    }
     case 'catalog':
       return '#/catalog';
     case 'selection':
@@ -68,6 +80,20 @@ export function parseHash(hash: string): Route {
     return id && plan && plan.rooms.includes(id) && room(id) ? id : null;
   };
 
+  if (head === 'about') return { name: 'about' };
+  if (head === 'personalization') {
+    const method = methods.find((m) => m === rest[0]) ?? 'embroidery';
+    const id = params.get('item');
+    const item =
+      id && Object.values(data.categories).some((c) => c.items.some((i) => i.id === id)) ? id : undefined;
+    const qty = Number(params.get('qty'));
+    return {
+      name: 'personalization',
+      method,
+      item,
+      qty: Number.isInteger(qty) && qty >= 1 && qty <= 999 ? qty : 1,
+    };
+  }
   if (head === 'catalog') return { name: 'catalog' };
   if (head === 'selection') return { name: 'selection' };
 
@@ -190,6 +216,8 @@ export function parentOf(route: Route): Route {
         color: route.color,
         from: route.from,
       };
+    case 'about':
+    case 'personalization':
     case 'catalog':
       return { name: 'building', buildingId: data.buildings[0].id };
     case 'selection':
