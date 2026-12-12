@@ -1,0 +1,208 @@
+import { category, data, itemOf, room } from './data';
+
+export interface SelectionEntry {
+  buildingId: string;
+  roomId: string;
+  categoryId: string;
+  itemId: string;
+  color?: string;
+  embroidery?: boolean;
+  note?: string;
+  qty: number;
+}
+
+const STORAGE_KEY = 'aviro.selection';
+const STORAGE_VERSION = 2;
+
+type Listener = (entries: SelectionEntry[]) => void;
+
+let entries: SelectionEntry[] = [];
+let storageOk = true;
+const listeners = new Set<Listener>();
+
+export function keyOf(e: Omit<SelectionEntry, 'qty'>): string {
+  return [
+    e.buildingId,
+    e.roomId,
+    e.categoryId,
+    e.itemId,
+    e.color ?? '',
+    e.embroidery ? '1' : '0',
+    (e.note ?? '').trim(),
+  ].join('|');
+}
+
+function storage(): Storage | null {
+  try {
+    const s = window.localStorage;
+    const probe = '__aviro_probe__';
+    s.setItem(probe, '1');
+    s.removeItem(probe);
+    return s;
+  } catch {
+    return null;
+  }
+}
+
+function load(): void {
+  const s = storage();
+  if (!s) {
+    storageOk = false;
+    return;
+  }
+  try {
+    const parsed = JSON.parse(s.getItem(STORAGE_KEY) ?? 'null');
+    if (!parsed || parsed.version !== STORAGE_VERSION || !Array.isArray(parsed.items)) return;
+    entries = parsed.items.filter(isValid).map((e: SelectionEntry) => ({ ...e, qty: clampQty(e.qty) }));
+  } catch {
+    entries = [];
+  }
+}
+
+function isValid(e: SelectionEntry): boolean {
+  if (!e || typeof e !== 'object') return false;
+  if (!data.rooms[e.roomId] || !data.categories[e.categoryId]) return false;
+  const cat = category(e.categoryId);
+  if (!cat || !cat.items.some((i) => i.id === e.itemId)) return false;
+  if (e.color && !(cat.colors && cat.colors[e.color])) return false;
+  return true;
+}
+
+function save(): void {
+  const s = storage();
+  if (!s) {
+    storageOk = false;
+    return;
+  }
+  try {
+    s.setItem(STORAGE_KEY, JSON.stringify({ version: STORAGE_VERSION, items: entries }));
+    storageOk = true;
+  } catch {
+    storageOk = false;
+  }
+}
+
+function emit(): void {
+  for (const l of listeners) l(entries);
+}
+
+export function clampQty(n: number): number {
+  const v = Math.floor(Number(n));
+  if (!Number.isFinite(v) || v < 1) return 1;
+  return Math.min(v, 999);
+}
+
+export function subscribe(l: Listener): () => void {
+  listeners.add(l);
+  return () => listeners.delete(l);
+}
+
+export function all(): SelectionEntry[] {
+  return entries.slice();
+}
+
+export function positions(): number {
+  return entries.length;
+}
+
+export function totalItems(): number {
+  return entries.reduce((sum, e) => sum + e.qty, 0);
+}
+
+export function isStorageAvailable(): boolean {
+  return storageOk;
+}
+
+export function add(entry: SelectionEntry): void {
+  const key = keyOf(entry);
+  const found = entries.find((e) => keyOf(e) === key);
+  if (found) found.qty = clampQty(found.qty + entry.qty);
+  else entries.push({ ...entry, qty: clampQty(entry.qty) });
+  save();
+  emit();
+}
+
+export function has(entry: Omit<SelectionEntry, 'qty'>): boolean {
+  const key = keyOf(entry);
+  return entries.some((e) => keyOf(e) === key);
+}
+
+export function qtyOf(entry: Omit<SelectionEntry, 'qty'>): number {
+  const key = keyOf(entry);
+  return entries.find((e) => keyOf(e) === key)?.qty ?? 0;
+}
+
+export function setQty(key: string, qty: number): void {
+  const found = entries.find((e) => keyOf(e) === key);
+  if (!found) return;
+  found.qty = clampQty(qty);
+  save();
+  emit();
+}
+
+export function remove(key: string): void {
+  entries = entries.filter((e) => keyOf(e) !== key);
+  save();
+  emit();
+}
+
+/** Группировка по помещениям в порядке зданий и планов. */
+export function grouped(): { roomId: string; title: string; items: SelectionEntry[] }[] {
+  const order: string[] = [];
+  for (const b of data.buildings) {
+    const plan = data.plans[b.plan];
+    if (plan) order.push(...plan.rooms);
+  }
+  const groups: { roomId: string; title: string; items: SelectionEntry[] }[] = [];
+  for (const roomId of order) {
+    const items = entries.filter((e) => e.roomId === roomId);
+    if (items.length) groups.push({ roomId, title: room(roomId)?.title ?? roomId, items });
+  }
+  const rest = entries.filter((e) => !order.includes(e.roomId));
+  if (rest.length) groups.push({ roomId: 'other', title: 'Другое', items: rest });
+  return groups;
+}
+
+export function describe(e: SelectionEntry): { name: string; meta: string[] } {
+  const cat = category(e.categoryId);
+  const item = itemOf(e.categoryId, e.itemId);
+  const singular: Record<string, string> = {
+    mattresses: 'Матрас',
+    towels: 'Полотенце',
+    chairs: 'Кресло',
+    machines: 'Кофемашина',
+  };
+  const prefix = singular[e.categoryId] ?? cat?.title ?? '';
+  const meta: string[] = [];
+  if (item) {
+    const specs = Object.values(item.specs);
+    const size = item.specs['Размер'] ?? item.specs['Ширина сиденья'] ?? item.specs['Резервуар'] ?? specs[0];
+    if (size) meta.push(size);
+    if (e.color && cat?.colors?.[e.color]) meta.push(cat.colors[e.color].title);
+    for (const [k, v] of Object.entries(item.specs)) {
+      if (v === size) continue;
+      if (k === 'Жёсткость') meta.push(`${v} жёсткость`);
+      else meta.push(v);
+    }
+  }
+  if (e.embroidery) meta.push('вышивка логотипа');
+  return { name: `${prefix} ${item?.name ?? ''}`.trim(), meta };
+}
+
+export function asText(): string {
+  const lines: string[] = ['AVIRO · подборка', ''];
+  for (const g of grouped()) {
+    lines.push(`${g.title}:`);
+    for (const e of g.items) {
+      const d = describe(e);
+      lines.push(`  — ${d.name} · ${d.meta.join(' · ')} · ${e.qty} шт.`);
+      if (e.embroidery && e.note?.trim()) lines.push(`      пожелания к вышивке: ${e.note.trim()}`);
+    }
+    lines.push('');
+  }
+  lines.push(`Всего позиций: ${positions()}, штук: ${totalItems()}.`);
+  lines.push(data.notice + '. Размеры, названия и фотографии носят иллюстративный характер.');
+  return lines.join('\n');
+}
+
+load();

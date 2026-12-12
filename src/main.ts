@@ -1,0 +1,213 @@
+import './styles.css';
+import { asset, data } from './data';
+import { currentRoute, go, parentOf, toHash, type Route } from './router';
+import { renderBuildings } from './screens/buildings';
+import { renderPlan } from './screens/plan';
+import { renderRoom } from './screens/room';
+import { renderProduct } from './screens/product';
+import { renderCompare } from './screens/compare';
+import { renderCatalog } from './screens/catalog';
+import { renderSelection } from './screens/selection';
+import type { Screen } from './screen';
+import * as selection from './selection';
+import { el, escapeHtml, icons } from './utils';
+import { disposeViewer } from './viewer';
+
+const root = document.getElementById('root')!;
+
+const shell = el(`
+  <div class="shell">
+    <header class="header">
+      <div class="inner">
+        <a class="mark" href="#/building/${data.buildings[0].id}" aria-label="AVIRO, к выбору здания">
+          <img src="${asset(data.mark)}" width="32" height="32" alt="" />
+          <span>AVIRO</span>
+        </a>
+        <nav class="nav" aria-label="Разделы">
+          <a class="nav-link" data-nav="spaces" href="#/building/${data.buildings[0].id}">Пространства</a>
+          <a class="nav-link" data-nav="catalog" href="#/catalog">${icons.grid} Каталог товаров</a>
+        </nav>
+        <div class="header-tools">
+          <a class="nav-link" data-nav="selection" href="#/selection">
+            ${icons.bookmark} <span class="nav-text">Подборка</span>
+            <span class="badge" data-badge>0</span>
+          </a>
+          <button type="button" class="burger" data-burger aria-label="Меню" aria-expanded="false">${icons.burger}</button>
+        </div>
+      </div>
+    </header>
+    <main class="main" id="main" tabindex="-1">
+      <div class="inner" data-screen></div>
+    </main>
+    <footer class="footer">
+      <div class="inner">
+        <div class="stage">
+          <b data-stage-num>01</b>
+          <span class="stage-rail"><span data-stage-fill style="width:33%"></span></span>
+          <i>03</i>
+          <span class="stage-label" data-stage-label>Здание</span>
+        </div>
+        <p class="notice">${escapeHtml(data.notice)}</p>
+      </div>
+    </footer>
+  </div>
+`);
+root.appendChild(shell);
+
+const screenHost = shell.querySelector('[data-screen]') as HTMLElement;
+const badge = shell.querySelector('[data-badge]') as HTMLElement;
+const stageNum = shell.querySelector('[data-stage-num]') as HTMLElement;
+const stageFill = shell.querySelector('[data-stage-fill]') as HTMLElement;
+const stageLabel = shell.querySelector('[data-stage-label]') as HTMLElement;
+const burger = shell.querySelector('[data-burger]') as HTMLButtonElement;
+
+let current: Screen | null = null;
+const focusMemory = new Map<string, string>();
+const FK = '[data-room],[data-category],[data-cta],[data-pick],[data-dup],[data-variant]';
+
+function signatureOf(node: HTMLElement): string | null {
+  for (const attr of ['data-room', 'data-category', 'data-pick', 'data-dup', 'data-variant']) {
+    const v = node.getAttribute(attr);
+    if (v) return `${attr}="${v}"`;
+  }
+  if (node.hasAttribute('data-cta')) return 'data-cta';
+  return null;
+}
+
+document.addEventListener(
+  'click',
+  (ev) => {
+    const node = (ev.target as HTMLElement | null)?.closest<HTMLElement>(FK);
+    if (!node) return;
+    const sig = signatureOf(node);
+    if (sig) focusMemory.set(window.location.hash || '#/', sig);
+  },
+  true,
+);
+
+function syncBadge(): void {
+  const n = selection.positions();
+  badge.textContent = String(n);
+  badge.setAttribute('aria-label', `позиций в подборке: ${n}`);
+}
+selection.subscribe(syncBadge);
+syncBadge();
+
+function navState(route: Route): 'spaces' | 'catalog' | 'selection' {
+  if (route.name === 'selection') return 'selection';
+  if (route.name === 'catalog') return 'catalog';
+  if ((route.name === 'item' || route.name === 'compare') && route.from === 'catalog') return 'catalog';
+  return 'spaces';
+}
+
+function renderScreen(route: Route): Screen {
+  switch (route.name) {
+    case 'building':
+      return renderBuildings(route);
+    case 'plan':
+      return renderPlan(route);
+    case 'room':
+      return renderRoom(route);
+    case 'item':
+      return renderProduct(route);
+    case 'compare':
+      return renderCompare(route);
+    case 'catalog':
+      return renderCatalog();
+    case 'selection':
+      return renderSelection();
+  }
+}
+
+let rendering = false;
+let renderedHash = '';
+
+function update(): void {
+  if (rendering) return;
+  const route = currentRoute();
+  const expected = toHash(route);
+  if (window.location.hash !== expected) {
+    window.history.replaceState(null, '', expected);
+  }
+  if (renderedHash === expected && current) return;
+  rendering = true;
+  renderedHash = expected;
+
+  current?.dispose();
+  screenHost.textContent = '';
+  const screen = renderScreen(route);
+  current = screen;
+  screenHost.appendChild(screen.element);
+
+  stageNum.textContent = String(screen.stageIndex).padStart(2, '0');
+  stageFill.style.width = `${(screen.stageIndex / 3) * 100}%`;
+  stageLabel.textContent = screen.stageLabel;
+
+  const active = navState(route);
+  for (const link of Array.from(shell.querySelectorAll<HTMLAnchorElement>('[data-nav]'))) {
+    if (link.dataset.nav === active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+
+  const sig = focusMemory.get(expected);
+  const restore = sig ? screen.element.querySelector<HTMLElement>(`[${sig}]`) : null;
+  if (restore) restore.focus({ preventScroll: true });
+
+  document.title = `AVIRO · ${screen.stageLabel}`;
+  closeMenu();
+  rendering = false;
+}
+
+window.addEventListener('hashchange', update);
+
+window.addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Escape') return;
+  const target = ev.target as HTMLElement | null;
+  if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
+  if (menuOpen) {
+    closeMenu();
+    return;
+  }
+  const route = currentRoute();
+  const parent = parentOf(route);
+  if (toHash(parent) !== toHash(route)) go(parent);
+});
+
+// мобильное меню
+let menuOpen = false;
+let menuNode: HTMLElement | null = null;
+
+function closeMenu(): void {
+  menuOpen = false;
+  burger.setAttribute('aria-expanded', 'false');
+  menuNode?.remove();
+  menuNode = null;
+}
+
+burger.addEventListener('click', () => {
+  if (menuOpen) {
+    closeMenu();
+    return;
+  }
+  menuOpen = true;
+  burger.setAttribute('aria-expanded', 'true');
+  menuNode = el(`
+    <nav class="menu-sheet" aria-label="Разделы">
+      <a href="#/building/${data.buildings[0].id}">Пространства</a>
+      <a href="#/catalog">Каталог товаров</a>
+      <a href="#/selection">Подборка</a>
+    </nav>
+  `);
+  menuNode.addEventListener('click', (ev) => {
+    if ((ev.target as HTMLElement).tagName === 'A') closeMenu();
+  });
+  shell.querySelector('.header')!.appendChild(menuNode);
+  menuNode.querySelector('a')?.focus();
+});
+
+window.addEventListener('beforeunload', () => {
+  current?.dispose();
+  disposeViewer();
+});
+
+update();

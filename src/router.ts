@@ -1,0 +1,161 @@
+import { building, category, data, planOf, room } from './data';
+
+export type Route =
+  | { name: 'building'; buildingId: string }
+  | { name: 'plan'; buildingId: string }
+  | { name: 'room'; buildingId: string; roomId: string }
+  | {
+      name: 'item';
+      buildingId: string;
+      roomId: string;
+      categoryId: string;
+      model?: string;
+      color?: string;
+      from?: string;
+    }
+  | {
+      name: 'compare';
+      buildingId: string;
+      roomId: string;
+      categoryId: string;
+      model?: string;
+      color?: string;
+      from?: string;
+    }
+  | { name: 'catalog' }
+  | { name: 'selection' };
+
+export const fallbackRoute: Route = { name: 'building', buildingId: data.buildings[0].id };
+
+export function toHash(route: Route): string {
+  switch (route.name) {
+    case 'building':
+      return `#/building/${route.buildingId}`;
+    case 'plan':
+      return `#/plan/${route.buildingId}`;
+    case 'room':
+      return `#/room/${route.buildingId}/${route.roomId}`;
+    case 'item':
+    case 'compare': {
+      const q = new URLSearchParams();
+      if (route.model) q.set('model', route.model);
+      if (route.color) q.set('color', route.color);
+      if (route.from) q.set('from', route.from);
+      const qs = q.toString();
+      return `#/${route.name}/${route.buildingId}/${route.roomId}/${route.categoryId}${qs ? `?${qs}` : ''}`;
+    }
+    case 'catalog':
+      return '#/catalog';
+    case 'selection':
+      return '#/selection';
+  }
+}
+
+export function parseHash(hash: string): Route {
+  const clean = hash.replace(/^#\/?/, '');
+  if (!clean) return fallbackRoute;
+  const [path, query] = clean.split('?');
+  const parts = path.split('/').filter(Boolean);
+  const params = new URLSearchParams(query ?? '');
+  const [head, ...rest] = parts;
+
+  const validBuilding = (id?: string) => (id && building(id) ? id : null);
+  const validRoom = (buildingId: string, id?: string) => {
+    const plan = planOf(buildingId);
+    return id && plan && plan.rooms.includes(id) && room(id) ? id : null;
+  };
+
+  if (head === 'catalog') return { name: 'catalog' };
+  if (head === 'selection') return { name: 'selection' };
+
+  if (head === 'building') {
+    const b = validBuilding(rest[0]);
+    return b ? { name: 'building', buildingId: b } : fallbackRoute;
+  }
+  if (head === 'plan') {
+    const b = validBuilding(rest[0]);
+    return b ? { name: 'plan', buildingId: b } : fallbackRoute;
+  }
+  if (head === 'room') {
+    const b = validBuilding(rest[0]);
+    if (!b) return fallbackRoute;
+    const r = validRoom(b, rest[1]);
+    return r ? { name: 'room', buildingId: b, roomId: r } : { name: 'plan', buildingId: b };
+  }
+  if (head === 'item' || head === 'compare') {
+    const b = validBuilding(rest[0]);
+    if (!b) return fallbackRoute;
+    const r = validRoom(b, rest[1]);
+    if (!r) return { name: 'plan', buildingId: b };
+    const catId = rest[2];
+    const cat = catId ? category(catId) : undefined;
+    if (!catId || !cat) return { name: 'room', buildingId: b, roomId: r };
+    const model = params.get('model') ?? undefined;
+    const color = params.get('color') ?? undefined;
+    return {
+      name: head,
+      buildingId: b,
+      roomId: r,
+      categoryId: catId,
+      model: cat.items.some((i) => i.id === model) ? model : undefined,
+      color: cat.colors && color && cat.colors[color] ? color : undefined,
+      from: params.get('from') ?? undefined,
+    };
+  }
+  return fallbackRoute;
+}
+
+export function currentRoute(): Route {
+  return parseHash(window.location.hash);
+}
+
+export function go(route: Route, replace = false): void {
+  const hash = toHash(route);
+  if (window.location.hash === hash) return;
+  if (replace) {
+    window.history.replaceState(null, '', hash);
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  } else {
+    window.location.hash = hash;
+  }
+}
+
+/**
+ * Меняет адрес, не перерисовывая экран: выбор модели и цвета
+ * остаётся в ссылке, но не засоряет историю и не сбрасывает состояние.
+ */
+export function replaceSilently(route: Route): void {
+  const hash = toHash(route);
+  if (window.location.hash === hash) return;
+  window.history.replaceState(null, '', hash);
+}
+
+/** Куда возвращает стрелка «назад» и Escape. */
+export function parentOf(route: Route): Route {
+  switch (route.name) {
+    case 'building':
+      return route;
+    case 'plan':
+      return { name: 'building', buildingId: route.buildingId };
+    case 'room':
+      return { name: 'plan', buildingId: route.buildingId };
+    case 'item':
+      return route.from === 'catalog'
+        ? { name: 'catalog' }
+        : { name: 'room', buildingId: route.buildingId, roomId: route.roomId };
+    case 'compare':
+      return {
+        name: 'item',
+        buildingId: route.buildingId,
+        roomId: route.roomId,
+        categoryId: route.categoryId,
+        model: route.model,
+        color: route.color,
+        from: route.from,
+      };
+    case 'catalog':
+      return { name: 'building', buildingId: data.buildings[0].id };
+    case 'selection':
+      return { name: 'building', buildingId: data.buildings[0].id };
+  }
+}

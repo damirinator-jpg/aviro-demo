@@ -1,0 +1,522 @@
+{
+ "version": 2,
+ "locale": "ru",
+ "demo": true,
+ "notice": "Концепт · демонстрационные данные",
+ "mark": "plans/aviro-mark-v2.svg",
+ "buildings": [
+  {
+   "id": "hotel",
+   "title": "Отель",
+   "description": "Подберите матрас для спальни и полотенца для ванной.",
+   "photo": "images/hotel.webp",
+   "plan": "suite",
+   "scene": "hotel"
+  },
+  {
+   "id": "office",
+   "title": "Офис",
+   "description": "Выберите кресло для кабинета и кофемашину для зоны отдыха.",
+   "photo": "images/office.webp",
+   "plan": "workspace",
+   "scene": "office"
+  }
+ ],
+ "plans": {
+  "suite": {
+   "scene": "suite",
+   "title": "План номера",
+   "svg": "plans/suite-v2.svg",
+   "rooms": [
+    "bedroom",
+    "bathroom"
+   ]
+  },
+  "workspace": {
+   "scene": "workspace",
+   "title": "План офиса",
+   "svg": "plans/workspace-v2.svg",
+   "rooms": [
+    "study",
+    "coffee"
+   ]
+  }
+ },
+ "rooms": {
+  "bedroom": {
+   "title": "Спальня",
+   "image": "images/bedroom.webp",
+   "imageSize": [
+    1250,
+    623
+   ],
+   "planMarkerPct": [
+    33.84,
+    41.56
+   ],
+   "nodes": [
+    "bedroom",
+    "bedroom__mattress"
+   ],
+   "hotspots": [
+    {
+     "category": "mattresses",
+     "xyPct": [
+      50,
+      68
+     ]
+    }
+   ]
+  },
+  "bathroom": {
+   "title": "Ванная",
+   "image": "images/bathroom.webp",
+   "imageSize": [
+    1250,
+    623
+   ],
+   "planMarkerPct": [
+    70.4,
+    55.3
+   ],
+   "nodes": [
+    "bathroom",
+    "bathroom__towels"
+   ],
+   "hotspots": [
+    {
+     "category": "towels",
+     "xyPct": [
+      45.3,
+      54
+     ]
+    }
+   ]
+  },
+  "study": {
+   "title": "Кабинет",
+   "image": "images/study-v2.webp",
+   "imageSize": [
+    1250,
+    623
+   ],
+   "planMarkerPct": [
+    33.84,
+    41.56
+   ],
+   "nodes": [
+    "study",
+    "study__chair"
+   ],
+   "hotspots": [
+    {
+     "category": "chairs",
+     "xyPct": [
+      46.6,
+      65
+     ]
+    }
+   ]
+  },
+  "coffee": {
+   "title": "Кофейная зона",
+   "image": "images/coffee-v2.webp",
+   "imageSize": [
+    1250,
+    623
+   ],
+   "planMarkerPct": [
+    70.4,
+    55.3
+   ],
+   "nodes": [
+    "coffee",
+    "coffee__machine"
+   ],
+   "hotspots": [
+    {
+     "category": "machines",
+     "xyPct": [
+      50,
+      57
+     ]
+    }
+   ]
+  }
+ },
+ "categories": {
+  "mattresses": {
+   "title": "Матрасы",
+   "default": "comfort",
+   "compare": true,
+   "items": [
+    {
+     "id": "single",
+     "name": "Single",
+     "scene": "single",
+     "specs": {
+      "Жёсткость": "Мягкая",
+      "Размер": "90 × 200 см",
+      "Высота": "19 см"
+     }
+    },
+    {
+     "id": "comfort",
+     "name": "Comfort",
+     "scene": "comfort",
+     "specs": {
+      "Жёсткость": "Средняя",
+      "Размер": "160 × 200 см",
+      "Высота": "22 см"
+     }
+    },
+    {
+     "id": "grand",
+     "name": "Grand",
+     "scene": "grand",
+     "specs": {
+      "Жёсткость": "Высокая",
+      "Размер": "180 × 200 см",
+      "Высота": "28 см"
+     }
+    }
+   ]
+  },
+  "towels": {
+   "title": "Полотенца",
+   "default": "spa",
+   "defaultColor": "milk",
+   "colors": {
+    "milk": {
+     "title": "Молочный",
+     "fabric": "#f8f4eb",
+     "trim": "#c4a684"
+    },
+    "sand": {
+     "title": "Песочный",
+     "fabric": "#c8ac89",
+     "trim": "#89654a"
+    },
+    "sage": {
+     "title": "Шалфей",
+     "fabric": "#859b87",
+     "trim": "#e0d0a8"
+    }
+   },
+   "options": [
+    {
+     "id": "embroidery",
+     "title": "Вышивка логотипа",
+     "noteLabel": "Пожелания к вышивке"
+    }
+   ],
+   "items": [
+    {
+     "id": "classic",
+     "name": "Classic",
+     "scene": "classic",
+     "specs": {
+      "Плотность": "450 г/м²",
+      "Размер": "50 × 100 см",
+      "Фактура": "Махровая"
+     },
+     "posters": {
+      "milk": "images/classic-v2.webp",
+      "sand": "images/classic-sand-v2.webp",
+      "sage": "images/classic-sage-v2.webp"
+     }
+    },
+    {
+     "id": "spa",
+     "name": "Spa",
+     "scene": "spa",
+     "specs": {
+      "Плотность": "600 г/м²",
+      "Размер": "70 × 140 см",
+      "Фактура": "Махровая"
+     },
+     "posters": {
+      "milk": "images/spa-v2.webp",
+      "sand": "images/spa-sand-v2.webp",
+      "sage": "images/spa-sage-v2.webp"
+     }
+    }
+   ]
+  },
+  "chairs": {
+   "title": "Кресла",
+   "default": "forma",
+   "items": [
+    {
+     "id": "forma",
+     "name": "Forma",
+     "scene": "forma",
+     "specs": {
+      "Обивка": "Ткань",
+      "Ширина сиденья": "50 см"
+     }
+    },
+    {
+     "id": "lino",
+     "name": "Lino",
+     "scene": "lino",
+     "specs": {
+      "Обивка": "Лён",
+      "Ширина сиденья": "54 см"
+     }
+    }
+   ]
+  },
+  "machines": {
+   "title": "Кофемашины",
+   "default": "mini",
+   "items": [
+    {
+     "id": "mini",
+     "name": "Mini",
+     "scene": "mini",
+     "specs": {
+      "Резервуар": "0,7 л",
+      "Мощность": "1 200 Вт"
+     }
+    },
+    {
+     "id": "pro",
+     "name": "Pro",
+     "scene": "pro",
+     "specs": {
+      "Резервуар": "1,2 л",
+      "Мощность": "1 450 Вт"
+     }
+    }
+   ]
+  }
+ },
+ "scenes": {
+  "hotel": {
+   "model": "models/hotel-v2.glb",
+   "poster": "images/hotel-v2.webp",
+   "camera": {
+    "targetY": 2.4,
+    "width": 36.4,
+    "azimuth": 26,
+    "elevation": 23,
+    "startAzimuth": 4,
+    "startElevation": 16
+   },
+   "nodes": [
+    "landscape",
+    "courtyard",
+    "floor_00",
+    "floor_01",
+    "entrance",
+    "roof"
+   ]
+  },
+  "office": {
+   "model": "models/office-v2.glb",
+   "poster": "images/office-v2.webp",
+   "camera": {
+    "targetY": 5.9,
+    "width": 32.5,
+    "azimuth": -25,
+    "elevation": 19,
+    "startAzimuth": -10,
+    "startElevation": 15
+   },
+   "nodes": [
+    "landscape",
+    "courtyard",
+    "floor_00",
+    "floor_01",
+    "floor_02",
+    "floor_03",
+    "floor_04",
+    "entrance",
+    "roof"
+   ]
+  },
+  "suite": {
+   "model": "models/suite-v2.glb",
+   "poster": "images/suite-v2.webp",
+   "camera": {
+    "targetY": 1.04,
+    "width": 11.75,
+    "azimuth": 22,
+    "elevation": 44,
+    "startAzimuth": 5,
+    "startElevation": 63
+   },
+   "nodes": [
+    "shell",
+    "bedroom",
+    "bedroom__mattress",
+    "bathroom",
+    "bathroom__towels"
+   ]
+  },
+  "workspace": {
+   "model": "models/workspace-v2.glb",
+   "poster": "images/workspace-v2.webp",
+   "camera": {
+    "targetY": 1.04,
+    "width": 11.75,
+    "azimuth": 22,
+    "elevation": 44,
+    "startAzimuth": 3,
+    "startElevation": 59
+   },
+   "nodes": [
+    "shell",
+    "study",
+    "study__chair",
+    "coffee",
+    "coffee__machine"
+   ]
+  },
+  "single": {
+   "model": "models/single-v2.glb",
+   "poster": "images/single-v2.webp",
+   "camera": {
+    "targetY": 0.095,
+    "width": 2.79,
+    "azimuth": 32,
+    "elevation": 24,
+    "startAzimuth": -17,
+    "startElevation": 14
+   },
+   "nodes": [
+    "mattress",
+    "quilting",
+    "handles"
+   ]
+  },
+  "comfort": {
+   "model": "models/comfort-v2.glb",
+   "poster": "images/comfort-v2.webp",
+   "camera": {
+    "targetY": 0.11,
+    "width": 3.24,
+    "azimuth": 32,
+    "elevation": 24,
+    "startAzimuth": -17,
+    "startElevation": 14
+   },
+   "nodes": [
+    "mattress",
+    "quilting",
+    "handles"
+   ]
+  },
+  "grand": {
+   "model": "models/grand-v2.glb",
+   "poster": "images/grand-v2.webp",
+   "camera": {
+    "targetY": 0.14,
+    "width": 3.24,
+    "azimuth": 32,
+    "elevation": 24,
+    "startAzimuth": -17,
+    "startElevation": 14
+   },
+   "nodes": [
+    "mattress",
+    "quilting",
+    "handles"
+   ]
+  },
+  "classic": {
+   "model": "models/classic-v2.glb",
+   "poster": "images/classic-v2.webp",
+   "camera": {
+    "targetY": 0.054,
+    "width": 0.571,
+    "azimuth": 25,
+    "elevation": 23,
+    "startAzimuth": -20,
+    "startElevation": 17
+   },
+   "nodes": [
+    "fold_0",
+    "fold_1"
+   ]
+  },
+  "spa": {
+   "model": "models/spa-v2.glb",
+   "poster": "images/spa-v2.webp",
+   "camera": {
+    "targetY": 0.1125,
+    "width": 0.672,
+    "azimuth": 25,
+    "elevation": 23,
+    "startAzimuth": -20,
+    "startElevation": 17
+   },
+   "nodes": [
+    "fold_0",
+    "fold_1",
+    "fold_2"
+   ]
+  },
+  "forma": {
+   "model": "models/forma-v2.glb",
+   "poster": "images/forma-v2.webp",
+   "camera": {
+    "targetY": 0.47,
+    "width": 1.55,
+    "azimuth": 32,
+    "elevation": 16,
+    "startAzimuth": -24,
+    "startElevation": 12
+   },
+   "nodes": [
+    "forma"
+   ]
+  },
+  "lino": {
+   "model": "models/lino-v2.glb",
+   "poster": "images/lino-v2.webp",
+   "camera": {
+    "targetY": 0.505,
+    "width": 1.665,
+    "azimuth": 32,
+    "elevation": 16,
+    "startAzimuth": -24,
+    "startElevation": 12
+   },
+   "nodes": [
+    "lino"
+   ]
+  },
+  "mini": {
+   "model": "models/mini-v2.glb",
+   "poster": "images/mini-v2.webp",
+   "camera": {
+    "targetY": 0.157,
+    "width": 0.59,
+    "azimuth": 24,
+    "elevation": 16,
+    "startAzimuth": -29,
+    "startElevation": 12
+   },
+   "nodes": [
+    "mini"
+   ]
+  },
+  "pro": {
+   "model": "models/pro-v2.glb",
+   "poster": "images/pro-v2.webp",
+   "camera": {
+    "targetY": 0.184,
+    "width": 0.69,
+    "azimuth": 24,
+    "elevation": 16,
+    "startAzimuth": -29,
+    "startElevation": 12
+   },
+   "nodes": [
+    "pro"
+   ]
+  }
+ }
+}
