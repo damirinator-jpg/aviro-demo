@@ -27,6 +27,18 @@ export type Route =
 
 export const fallbackRoute: Route = { name: 'building', buildingId: data.buildings[0].id };
 
+/**
+ * Куда вести, если в адресе названо здание, но помещение не найдено.
+ * У ресторана и спа нет макета, поэтому экран плана им не подходит:
+ * открываем первое помещение, иначе само здание.
+ */
+function insideBuilding(buildingId: string): Route {
+  const plan = planOf(buildingId);
+  if (building(buildingId)?.scene && plan) return { name: 'plan', buildingId };
+  if (plan?.rooms.length) return { name: 'room', buildingId, roomId: plan.rooms[0] };
+  return { name: 'building', buildingId };
+}
+
 export function toHash(route: Route): string {
   switch (route.name) {
     case 'building':
@@ -72,34 +84,42 @@ export function parseHash(hash: string): Route {
     const b = validBuilding(rest[0]);
     return b ? { name: 'building', buildingId: b } : fallbackRoute;
   }
+  if (head === 'plan' && !building(rest[0])?.scene && planOf(rest[0])) {
+    return { name: 'room', buildingId: rest[0], roomId: planOf(rest[0])!.rooms[0] };
+  }
   if (head === 'plan') {
     const b = validBuilding(rest[0]);
-    return b ? { name: 'plan', buildingId: b } : fallbackRoute;
+    return b ? insideBuilding(b) : fallbackRoute;
   }
   if (head === 'room') {
     const b = validBuilding(rest[0]);
     if (!b) return fallbackRoute;
     const r = validRoom(b, rest[1]);
-    return r ? { name: 'room', buildingId: b, roomId: r } : { name: 'plan', buildingId: b };
+    return r ? { name: 'room', buildingId: b, roomId: r } : insideBuilding(b);
   }
   if (head === 'item' || head === 'compare') {
     const b = validBuilding(rest[0]);
     if (!b) return fallbackRoute;
     const r = validRoom(b, rest[1]);
-    if (!r) return { name: 'plan', buildingId: b };
+    if (!r) return insideBuilding(b);
     const catId = rest[2];
     const cat = catId ? category(catId) : undefined;
-    if (!catId || !cat) return { name: 'room', buildingId: b, roomId: r };
-    const model = params.get('model') ?? undefined;
+    if (!catId || !cat?.items?.length || !room(r)?.hotspots.some((h) => h.category === catId))
+      return { name: 'room', buildingId: b, roomId: r };
+    let model = params.get('model') ?? undefined;
+    if (catId === 'mattresses' && model && ['single', 'comfort', 'grand'].includes(model)) {
+      const width = model === 'grand' ? 180 : model === 'single' ? 90 : 160;
+      model = cat.items.find((x) => x.name.includes(' ' + width + ' ×'))?.id;
+    }
     const color = params.get('color') ?? undefined;
     return {
-      name: head,
+      name: head === 'compare' && !cat.compare ? 'item' : head,
       buildingId: b,
       roomId: r,
       categoryId: catId,
       model: cat.items.some((i) => i.id === model) ? model : undefined,
       color: cat.colors && color && cat.colors[color] ? color : undefined,
-      from: params.get('from') ?? undefined,
+      from: params.get('from') === 'catalog' ? 'catalog' : params.get('from') === 'room' ? 'room' : undefined,
     };
   }
   return fallbackRoute;
@@ -138,6 +158,7 @@ export function parentOf(route: Route): Route {
     case 'plan':
       return { name: 'building', buildingId: route.buildingId };
     case 'room':
+      if (!building(route.buildingId)?.scene) return { name: 'building', buildingId: route.buildingId };
       return { name: 'plan', buildingId: route.buildingId };
     case 'item':
       return route.from === 'catalog'

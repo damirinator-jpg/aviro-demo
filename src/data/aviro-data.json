@@ -1,522 +1,5659 @@
 {
- "version": 2,
- "locale": "ru",
- "demo": true,
- "notice": "Концепт · демонстрационные данные",
- "mark": "plans/aviro-mark-v2.svg",
- "buildings": [
-  {
-   "id": "hotel",
-   "title": "Отель",
-   "description": "Подберите матрас для спальни и полотенца для ванной.",
-   "photo": "images/hotel.webp",
-   "plan": "suite",
-   "scene": "hotel"
+  "version": 3,
+  "locale": "ru",
+  "demo": true,
+  "notice": "Концепт · Визуализации интерьеров",
+  "mark": "plans/aviro-mark-v2.svg",
+  "buildings": [
+    {
+      "id": "hotel",
+      "title": "Отель",
+      "description": "От постельного белья до косметики для гостей. Выберите комнату и соберите комплект для номера.",
+      "photo": "images/hotel.webp",
+      "plan": "suite",
+      "scene": "hotel"
+    },
+    {
+      "id": "office",
+      "title": "Офис",
+      "description": "Мебель для кабинета и техника для кофейной зоны.",
+      "photo": "images/office.webp",
+      "plan": "workspace",
+      "scene": "office"
+    },
+    {
+      "id": "restaurant",
+      "title": "Ресторан",
+      "description": "Подберите текстиль, освещение и приборы для сервировки стола.",
+      "photo": "spaces/restaurant.webp",
+      "plan": "dining",
+      "scene": ""
+    },
+    {
+      "id": "spa",
+      "title": "Спа",
+      "description": "Мягкие халаты, полотенца и аксессуары для отдыха у бассейна.",
+      "photo": "spaces/spa.webp",
+      "plan": "pool",
+      "scene": ""
+    }
+  ],
+  "plans": {
+    "suite": {
+      "scene": "suite",
+      "title": "План номера",
+      "svg": "plans/suite-v2.svg",
+      "rooms": [
+        "bedroom",
+        "bathroom"
+      ]
+    },
+    "workspace": {
+      "scene": "workspace",
+      "title": "План офиса",
+      "svg": "plans/workspace-v2.svg",
+      "rooms": [
+        "study",
+        "coffee"
+      ]
+    },
+    "dining": {
+      "scene": "",
+      "title": "Обеденный зал",
+      "rooms": [
+        "dining"
+      ],
+      "svg": ""
+    },
+    "pool": {
+      "scene": "",
+      "title": "Зона бассейна",
+      "rooms": [
+        "pool"
+      ],
+      "svg": ""
+    }
   },
-  {
-   "id": "office",
-   "title": "Офис",
-   "description": "Выберите кресло для кабинета и кофемашину для зоны отдыха.",
-   "photo": "images/office.webp",
-   "plan": "workspace",
-   "scene": "office"
+  "rooms": {
+    "bedroom": {
+      "title": "Спальня",
+      "image": "images/bedroom.webp",
+      "imageSize": [
+        1250,
+        623
+      ],
+      "planMarkerPct": [
+        33.84,
+        41.56
+      ],
+      "nodes": [
+        "bedroom",
+        "bedroom__mattress"
+      ],
+      "hotspots": [
+        {
+          "category": "mattresses",
+          "xyPct": [
+            50,
+            70
+          ],
+          "pin": true
+        },
+        {
+          "category": "pillows",
+          "xyPct": [
+            43,
+            42
+          ],
+          "pin": true
+        },
+        {
+          "category": "duvets",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "linen",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "throws",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "bars",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "hangers",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "flax",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        }
+      ]
+    },
+    "bathroom": {
+      "title": "Ванная",
+      "image": "images/bathroom.webp",
+      "imageSize": [
+        1250,
+        623
+      ],
+      "planMarkerPct": [
+        70.4,
+        55.3
+      ],
+      "nodes": [
+        "bathroom",
+        "bathroom__towels"
+      ],
+      "hotspots": [
+        {
+          "category": "towels",
+          "xyPct": [
+            45.3,
+            54
+          ],
+          "pin": true
+        },
+        {
+          "category": "colored",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "mats",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "mirrors",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "dryers",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "care",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "body",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "hands",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        }
+      ]
+    },
+    "study": {
+      "title": "Кабинет",
+      "image": "images/study-v2.webp",
+      "imageSize": [
+        1250,
+        623
+      ],
+      "planMarkerPct": [
+        33.84,
+        41.56
+      ],
+      "nodes": [
+        "study",
+        "study__chair"
+      ],
+      "hotspots": [
+        {
+          "category": "chairs",
+          "xyPct": [
+            46.6,
+            65
+          ],
+          "pin": true
+        },
+        {
+          "category": "desks",
+          "xyPct": [
+            59,
+            50
+          ],
+          "pin": true
+        },
+        {
+          "category": "paper",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "reception",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "conference",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        }
+      ]
+    },
+    "coffee": {
+      "title": "Кофейная зона",
+      "image": "images/coffee-v2.webp",
+      "imageSize": [
+        1250,
+        623
+      ],
+      "planMarkerPct": [
+        70.4,
+        55.3
+      ],
+      "nodes": [
+        "coffee",
+        "coffee__machine"
+      ],
+      "hotspots": [
+        {
+          "category": "machines",
+          "xyPct": [
+            50,
+            57
+          ],
+          "pin": true
+        },
+        {
+          "category": "capsules",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "kettles",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "paper-towels",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        }
+      ]
+    },
+    "dining": {
+      "title": "Обеденный зал",
+      "image": "spaces/restaurant.webp",
+      "imageSize": [
+        1774,
+        887
+      ],
+      "planMarkerPct": [
+        50,
+        50
+      ],
+      "nodes": [],
+      "hotspots": [
+        {
+          "category": "napkins",
+          "xyPct": [
+            49,
+            73
+          ],
+          "pin": true
+        },
+        {
+          "category": "cloth",
+          "xyPct": [
+            68,
+            80
+          ],
+          "pin": true
+        },
+        {
+          "category": "lamps",
+          "xyPct": [
+            51,
+            41
+          ],
+          "pin": true
+        },
+        {
+          "category": "cutlery",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "kitchen",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "aprons",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "seats",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "fiesta",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "trays",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "chefs",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "ties",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        }
+      ]
+    },
+    "pool": {
+      "title": "Зона бассейна",
+      "image": "spaces/spa.webp",
+      "imageSize": [
+        1774,
+        887
+      ],
+      "planMarkerPct": [
+        50,
+        50
+      ],
+      "nodes": [],
+      "hotspots": [
+        {
+          "category": "robes",
+          "xyPct": [
+            15,
+            39
+          ],
+          "pin": true
+        },
+        {
+          "category": "soft",
+          "xyPct": [
+            52,
+            58
+          ],
+          "pin": true
+        },
+        {
+          "category": "slippers",
+          "xyPct": [
+            66,
+            64
+          ],
+          "pin": true
+        },
+        {
+          "category": "gloves",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        },
+        {
+          "category": "beach",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        }
+      ]
+    }
+  },
+  "categories": {
+    "mattresses": {
+      "title": "Матрасы",
+      "default": "p6ed3f84ef6",
+      "items": [
+        {
+          "id": "p665621f056",
+          "name": "Comfort Pocket 80 × 200 см",
+          "photos": [
+            "goods/a5df0e23430545.jpg",
+            "goods/987a9cba71fff5.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/comfort-pocket-matras-80x200-sm-57908",
+          "specs": {
+            "Размер": "80 × 200 × 20 см",
+            "Толщина": "20 см",
+            "Жёсткость": "Средняя",
+            "Состав": "70% хлопок / 30% полиэстер",
+            "Чехол": "Съёмный / Моющийся чехол",
+            "Тип пружин": "Pocket",
+            "Материал": "Трикотажная ткань с силиконовым волокном",
+            "Артикул": "AVRNY80200CP"
+          },
+          "scene": "comfort"
+        },
+        {
+          "id": "p9643717cac",
+          "name": "Comfort Pocket 90 × 200 см",
+          "photos": [
+            "goods/a5df0e23430545.jpg",
+            "goods/987a9cba71fff5.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/comfort-pocket-matras-90x200-sm-57714",
+          "specs": {
+            "Размер": "90 × 200 × 20 см",
+            "Толщина": "20 см",
+            "Жёсткость": "Средняя",
+            "Состав": "70% хлопок / 30% полиэстер",
+            "Чехол": "Съёмный / Моющийся чехол",
+            "Тип пружин": "Pocket",
+            "Материал": "Трикотажная ткань с силиконовым волокном",
+            "Артикул": "AVRNY90200CP"
+          },
+          "scene": "single"
+        },
+        {
+          "id": "p63c4214e5b",
+          "name": "Comfort Pocket 120 × 200 см",
+          "photos": [
+            "goods/a5df0e23430545.jpg",
+            "goods/987a9cba71fff5.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/comfort-pocket-matras-120x200-sm-57906",
+          "specs": {
+            "Размер": "120 × 200 × 20 см",
+            "Толщина": "20 см",
+            "Жёсткость": "Средняя",
+            "Состав": "70% хлопок / 30% полиэстер",
+            "Чехол": "Съёмный / Моющийся чехол",
+            "Тип пружин": "Pocket",
+            "Материал": "Трикотажная ткань с силиконовым волокном",
+            "Артикул": "AVRNY120200CP"
+          },
+          "scene": "comfort"
+        },
+        {
+          "id": "p6e3564926d",
+          "name": "Comfort Pocket 140 × 200 см",
+          "photos": [
+            "goods/a5df0e23430545.jpg",
+            "goods/987a9cba71fff5.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/comfort-pocket-matras-140x200-sm-57907",
+          "specs": {
+            "Размер": "140 × 200 × 20 см",
+            "Толщина": "20 см",
+            "Жёсткость": "Средняя",
+            "Состав": "70% хлопок / 30% полиэстер",
+            "Чехол": "Съёмный / Моющийся чехол",
+            "Тип пружин": "Pocket",
+            "Материал": "Трикотажная ткань с силиконовым волокном",
+            "Артикул": "AVRNY140200CP"
+          },
+          "scene": "comfort"
+        },
+        {
+          "id": "p6ed3f84ef6",
+          "name": "Comfort Pocket 160 × 200 см",
+          "photos": [
+            "goods/a5df0e23430545.jpg",
+            "goods/987a9cba71fff5.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/comfort-pocket-matras-160x200-sm-57712",
+          "specs": {
+            "Размер": "160 × 200 × 20 см",
+            "Толщина": "20 см",
+            "Жёсткость": "Средняя",
+            "Состав": "70% хлопок / 30% полиэстер",
+            "Чехол": "Съёмный / Моющийся чехол",
+            "Тип пружин": "Pocket",
+            "Материал": "Трикотажная ткань с силиконовым волокном",
+            "Артикул": "AVRNY160200CP"
+          },
+          "scene": "comfort"
+        },
+        {
+          "id": "p9eabeb5d3c",
+          "name": "Comfort Pocket 180 × 200 см",
+          "photos": [
+            "goods/a5df0e23430545.jpg",
+            "goods/987a9cba71fff5.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/comfort-pocket-matras-180x200-sm-57713",
+          "specs": {
+            "Размер": "180 × 200 × 20 см",
+            "Толщина": "20 см",
+            "Жёсткость": "Средняя",
+            "Состав": "70% хлопок / 30% полиэстер",
+            "Чехол": "Съёмный / Моющийся чехол",
+            "Тип пружин": "Pocket",
+            "Материал": "Трикотажная ткань с силиконовым волокном",
+            "Артикул": "AVRNY180200CP"
+          },
+          "scene": "grand"
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/spalynya/tekstily-11/matrasi",
+      "compare": true
+    },
+    "pillows": {
+      "title": "Подушки",
+      "default": "p8efcca890f",
+      "items": [
+        {
+          "id": "p8efcca890f",
+          "name": "Подушка 50 × 70 см PREMIUM MICROFIBER, 550 гр/м2",
+          "photos": [
+            "goods/cb8b3691ea341c.png",
+            "goods/f25c0c683bdf6b.png",
+            "goods/3d907b29d30991.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podushka-50h70-sm-premium-microfiber--550-grm2",
+          "specs": {
+            "Размер": "50 × 70 см",
+            "Состав": "100% полиэстер – микроволокно",
+            "Артикул": "CM02S5070MKP",
+            "Плотность": "550 г/м²"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pd133876b52",
+          "name": "Подушка для детей 40 × 60 см ALOE VERA, 300 гр/м2",
+          "photos": [
+            "goods/a2e5280236a175.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podushka-dlya-detey-40x60-sm-aloe-vera--300-grm2",
+          "specs": {
+            "Размер": "40 × 60 см",
+            "Плотность": "300 г/м²",
+            "Код на сайте AVIRO": "47689"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pc37937e363",
+          "name": "Подушка 50 × 60 см PREMIUM MICROFIBER, 500 гр/м2",
+          "photos": [
+            "goods/cb8b3691ea341c.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podushka-50h60-sm-premium-microfiber--500-grm2",
+          "specs": {
+            "Размер": "50 × 60 см",
+            "Плотность": "500 г/м²",
+            "Код на сайте AVIRO": "48098"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pecbcf68573",
+          "name": "Подушка 50 × 60 см PREMIUM, 500 гр/м2",
+          "photos": [
+            "goods/e3a8f26463fe93.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podushka-50h60-sm-premium--500-grm2",
+          "specs": {
+            "Размер": "50 × 60 см",
+            "Плотность": "500 г/м²",
+            "Код на сайте AVIRO": "47686"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p762716aa7a",
+          "name": "Подушка 50 × 70 см PREMIUM, 550 гр/м2",
+          "photos": [
+            "goods/e3a8f26463fe93.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podushka-50h70-sm-premium--550-grm2",
+          "specs": {
+            "Размер": "50 × 70 см",
+            "Плотность": "550 г/м²",
+            "Код на сайте AVIRO": "47687"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p4d321f1d2e",
+          "name": "Подушка 60 × 80 см PREMIUM, 750 гр/м2",
+          "photos": [
+            "goods/e3a8f26463fe93.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podushka-60h80-sm-premium--750-grm2",
+          "specs": {
+            "Размер": "60 × 80 см",
+            "Плотность": "750 г/м²",
+            "Код на сайте AVIRO": "47688"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p546fc3e419",
+          "name": "Подушка 50 × 70 см THERMO DOWN PRO, 1000 гр/м2",
+          "photos": [
+            "goods/a59ae5db07f6a2.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podushka-50h70-sm-thermo-down-pro--1000-grm2",
+          "specs": {
+            "Размер": "50 × 70 см",
+            "Плотность": "1000 г/м²",
+            "Код на сайте AVIRO": "47691"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/spalynya/odeyala-i-podushki/in-house-kollekciya-podushek"
+    },
+    "duvets": {
+      "title": "Одеяла",
+      "default": "p8f89e64340",
+      "items": [
+        {
+          "id": "p8f89e64340",
+          "name": "Одеяло 140 × 200 см EASY LIGHT, вес 200 гр/м2",
+          "photos": [
+            "goods/a25e916965a9e7.jpg",
+            "goods/f38daf9ba8bbd4.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/odeyalo-140x200-sm-easy-light--ves-200-grm2",
+          "specs": {
+            "Размер": "140 × 200 см",
+            "Состав": "100% полиэстер – микрофибра",
+            "Артикул": "CM01SG140200EAS",
+            "Плотность": "200 г/м²"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p38b8f294e8",
+          "name": "Одеяло для детей 100 × 130 см ALOE VERA, вес 200 гр/м2",
+          "photos": [
+            "goods/c6d62980634cbb.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/odeyalo-dlya-detey-100x130-sm-aloe-vera--ves-200-grm2",
+          "specs": {
+            "Размер": "100 × 130 см",
+            "Плотность": "200 г/м²",
+            "Код на сайте AVIRO": "47676"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pe355a766fe",
+          "name": "Одеяло 140 × 200 см COMFORT, вес 200 гр/м2",
+          "photos": [
+            "goods/c853f6f2806b63.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/odeyalo-140h200-sm-comfort--ves-200-grm2",
+          "specs": {
+            "Размер": "140 × 200 см",
+            "Плотность": "200 г/м²",
+            "Код на сайте AVIRO": "47672"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p052e760af8",
+          "name": "Одеяло 140 × 200 см EASY, вес 300 гр/м2",
+          "photos": [
+            "goods/0f3815f47f816a.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/odeyalo-140h200-sm-easy--ves-300-grm2",
+          "specs": {
+            "Размер": "140 × 200 см",
+            "Плотность": "300 г/м²",
+            "Код на сайте AVIRO": "47674"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p9914f658e6",
+          "name": "Одеяло 200 × 200 см EASY, вес 300 гр/м2",
+          "photos": [
+            "goods/0f3815f47f816a.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/odeyalo-200x200-sm-easy--ves-300-grm2",
+          "specs": {
+            "Размер": "200 × 200 см",
+            "Плотность": "300 г/м²",
+            "Код на сайте AVIRO": "47675"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p5a37380bac",
+          "name": "Одеяло 200 × 200 см COMFORT, вес 200 гр/м2",
+          "photos": [
+            "goods/c853f6f2806b63.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/odeyalo-200h200-sm-comfort--ves-200-grm2",
+          "specs": {
+            "Размер": "200 × 200 см",
+            "Плотность": "200 г/м²",
+            "Код на сайте AVIRO": "47673"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p61d99f41ab",
+          "name": "Одеяло 140 × 200 см HOTEL DUCK DOWN, ткань 100% гребенной хлопок, наполнитель 70% утиный пух/30% утиное перо, наполнитель 560 гр., nineteen91'",
+          "photos": [
+            "goods/b1c9b71216038b.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/odeyalo-140x200-sm-hotel-duck-down--tkany-100-grebennoy-hlopok--napolnitely-70-utiniy-puh30-utinoe-pero--napolnitely-560-gr---nineteen91-45277",
+          "specs": {
+            "Размер": "140 × 200 см",
+            "Код на сайте AVIRO": "45277"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p9b517dc48a",
+          "name": "Одеяло 200 × 200 см HOTEL DUCK DOWN, ткань 100% гребенной хлопок, наполнитель 70% утиный пух/30% утиное перо, наполнитель 800 гр., nineteen91'",
+          "photos": [
+            "goods/b1c9b71216038b.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/odeyalo-200x200-sm-hotel-duck-down--tkany-100-grebennoy-hlopok--napolnitely-70-utiniy-puh30-utinoe-pero--napolnitely-800-gr---nineteen91-45268",
+          "specs": {
+            "Размер": "200 × 200 см",
+            "Код на сайте AVIRO": "45268"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p946bb813cf",
+          "name": "Одеяло 220 × 240 см HOTEL DUCK DOWN, ткань 100% гребенной хлопок, наполнитель 70% утиный пух/30% утиное перо, наполнитель 1056 гр., nineteen91'",
+          "photos": [
+            "goods/b1c9b71216038b.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/odeyalo-220x240-sm-hotel-duck-down--tkany-100-grebennoy-hlopok--napolnitely-70-utiniy-puh30-utinoe-pero--napolnitely-1056-gr---nineteen91-45272",
+          "specs": {
+            "Размер": "220 × 240 см",
+            "Код на сайте AVIRO": "45272"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/spalynya/odeyala-i-podushki/in-house-kollekciya-odeyal"
+    },
+    "linen": {
+      "title": "Постельное бельё",
+      "default": "pc059d793ab",
+      "items": [
+        {
+          "id": "pc059d793ab",
+          "name": "Наволочка 53 × 90 см, COMFORT 50/50, белая, в виде мешка",
+          "photos": [
+            "goods/4be6eb9e5db637.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/navolochka-53x90-sm--comfort-5050--belaya--v-vide-meshka",
+          "specs": {
+            "Размер": "53 × 90 см",
+            "Цвет": "белая",
+            "Код на сайте AVIRO": "47636"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p46d3000994",
+          "name": "Наволочка 53 × 73 см, COMFORT 50/50, белая, с клапаном 20 см",
+          "photos": [
+            "goods/4be6eb9e5db637.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/navolochka-53x73-sm--comfort-5050--belaya--s-klapanom-20-sm",
+          "specs": {
+            "Размер": "53 × 73 см",
+            "Цвет": "белая",
+            "Код на сайте AVIRO": "47635"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pd0a9d61cad",
+          "name": "Наволочка 53 × 65 см, COMFORT 50/50, белая, с клапаном 20 см",
+          "photos": [
+            "goods/4be6eb9e5db637.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/navolochka-53h65-sm--comfort-5050--belaya--s-klapanom-20-sm",
+          "specs": {
+            "Размер": "53 × 65 см",
+            "Цвет": "белая",
+            "Код на сайте AVIRO": "47634"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p3976b2a8a6",
+          "name": "Наволочка 63 × 110 см, COMFORT 50/50, белая, в виде мешка",
+          "photos": [
+            "goods/19792f574cdfea.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/navolochka-63x110-sm--comfort-5050--belaya--v-vide-meshka",
+          "specs": {
+            "Размер": "63 × 110 см",
+            "Цвет": "белая",
+            "Код на сайте AVIRO": "52017"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p7d44e8332a",
+          "name": "Простыня 160 × 240 см, COMFORT 50/50, белая, желтая нить",
+          "photos": [
+            "goods/478746cb6a1ab8.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/prostinya-160h240-sm--comfort-5050--belaya--zheltaya-nity",
+          "specs": {
+            "Размер": "160 × 240 см",
+            "Цвет": "белая",
+            "Код на сайте AVIRO": "47630"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p3744e9516f",
+          "name": "Простыня 160 × 305 см, COMFORT 50/50, белая, красная нить",
+          "photos": [
+            "goods/b44002bdd0a35f.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/prostinya-160h305-sm--comfort-5050--belaya--krasnaya-nity",
+          "specs": {
+            "Размер": "160 × 305 см",
+            "Цвет": "белая",
+            "Код на сайте AVIRO": "44842"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p1a52337a70",
+          "name": "Простыня с резинкой 90-100 × 200 × 32 см, COMFORT JERSEY",
+          "photos": [
+            "goods/b706d780c50a42.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/prostinya-s-rezinkoy-90-100h200h32-sm--comfort-jersey",
+          "specs": {
+            "Размер": "100 × 200 × 32 см",
+            "Код на сайте AVIRO": "47632"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pa6ea704b02",
+          "name": "Простыня 220 × 240 см, COMFORT 50/50, белая, синяя нить",
+          "photos": [
+            "goods/141b6d01a2d34b.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/prostinya-220h240-sm--comfort-5050--belaya--sinyaya-nity",
+          "specs": {
+            "Размер": "220 × 240 см",
+            "Цвет": "белая",
+            "Код на сайте AVIRO": "47631"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p53800ca675",
+          "name": "Простыня 240 × 305 см, COMFORT 50/50, белая, зеленая нить",
+          "photos": [
+            "goods/27c7f35eb0638b.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/prostinya-240h305-sm--comfort-5050--belaya--zelenaya-nity",
+          "specs": {
+            "Размер": "240 × 305 см",
+            "Цвет": "белая",
+            "Код на сайте AVIRO": "40619"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p6fd0a1c43e",
+          "name": "Простыня 240 × 320 см, COMFORT 50/50, белая",
+          "photos": [
+            "goods/de4420597440c9.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/prostinya-240h320-sm--comfort-5050--belaya",
+          "specs": {
+            "Размер": "240 × 320 см",
+            "Цвет": "белая",
+            "Код на сайте AVIRO": "28328"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p454341f624",
+          "name": "Простыня с резинкой 90 × 200 × 20 см, COMFORT 50/50, белая",
+          "photos": [
+            "goods/21a3dea74f25d3.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/prostinya-s-rezinkoy-90x200x20-sm--comfort-5050--belaya-48169",
+          "specs": {
+            "Размер": "90 × 200 × 20 см",
+            "Цвет": "белая",
+            "Код на сайте AVIRO": "48169"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pe3f890e22a",
+          "name": "Простыня 280 × 305 см, COMFORT 50/50, белая, черная нить",
+          "photos": [
+            "goods/66c8ea9e2c17f4.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/prostinya-280x305-sm--comfort-5050--belaya--chernaya-nity",
+          "specs": {
+            "Размер": "280 × 305 см",
+            "Цвет": "белая",
+            "Код на сайте AVIRO": "39979"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p1b1803d054",
+          "name": "Простыня 280 × 320 см, COMFORT 50/50, белая",
+          "photos": [
+            "goods/de4420597440c9.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/prostinya-280h320-sm--comfort-5050--belaya",
+          "specs": {
+            "Размер": "280 × 320 см",
+            "Цвет": "белая",
+            "Код на сайте AVIRO": "12534"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p2239839584",
+          "name": "Простыня с резинкой 160 × 200 × 32 см, COMFORT JERSEY",
+          "photos": [
+            "goods/b706d780c50a42.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/prostinya-s-rezinkoy-160h200h32-sm--comfort-jersey",
+          "specs": {
+            "Размер": "160 × 200 × 32 см",
+            "Код на сайте AVIRO": "55253"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pf549572fcc",
+          "name": "Пододеяльник 150 × 220 см, COMFORT 50/50, белый, в виде мешка, с отверстиями",
+          "photos": [
+            "goods/8238453f71e1d7.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pododeyalynik-150x220-sm--comfort-5050--beliy--v-vide-meshka--s-otverstiyami",
+          "specs": {
+            "Размер": "150 × 220 см",
+            "Цвет": "белый",
+            "Код на сайте AVIRO": "47637"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/spalynya/in-house-postelynoe-belye/comfort-beloe-postelynoe-belye"
+    },
+    "throws": {
+      "title": "Пледы",
+      "default": "p07ad03a404",
+      "items": [
+        {
+          "id": "p07ad03a404",
+          "name": "Флисовое одеяло с бахромой 130 × 170 см, James & Nicholson | JN 956",
+          "photos": [
+            "goods/f31c500749978a.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/flisovoe-odeyalo-s-bahromoy-130x170-sm--james--nicholson--jn-956---silver--onesize",
+          "specs": {
+            "Размер": "130 × 170 см",
+            "Код на сайте AVIRO": "49222"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p8fc0fc0625",
+          "name": "Вафельное полотенце 100 × 150 см",
+          "photos": [
+            "goods/5af6539321f92a.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/vafelynoe-polotence-100x150-sm--anthracite-41872",
+          "specs": {
+            "Размер": "100 × 150 см",
+            "Код на сайте AVIRO": "41872"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pea032af652",
+          "name": "Флисовое одеяло 130 × 170 см, James & Nicholson | JN 950",
+          "photos": [
+            "goods/6823f321b984f0.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pled-130x170-sm--james--nicholson--jn-950---dark-grey--onesize",
+          "specs": {
+            "Размер": "130 × 170 см",
+            "Код на сайте AVIRO": "49219"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p3f4c1a4a06",
+          "name": "Флисовое одеяло 150 × 200 см, James & Nicholson | JN 1902",
+          "photos": [
+            "goods/b3f121031d42c1.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pled-150x200-sm--james--nicholson--jn-1902---black--onesize",
+          "specs": {
+            "Размер": "150 × 200 см",
+            "Код на сайте AVIRO": "50817"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p0b3d6e5d50",
+          "name": "Плед 180 × 220 см, POLAR, 350 gr/m2",
+          "photos": [
+            "goods/117fdd214904d3.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pled-180x220-sm--polar--350-grm2--beige",
+          "specs": {
+            "Размер": "180 × 220 см",
+            "Код на сайте AVIRO": "47679"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p4b395f7c53",
+          "name": "Плед 220 × 240 см, POLAR, 350 gr/m2",
+          "photos": [
+            "goods/117fdd214904d3.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pled-220x240-sm--polar--350-grm2--beige",
+          "specs": {
+            "Размер": "220 × 240 см",
+            "Код на сайте AVIRO": "49308"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pdd18cb07ad",
+          "name": "Плед 240 × 260 см, POLAR, 350 gr/m2, (beige)",
+          "photos": [
+            "goods/117fdd214904d3.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pled-240x260-sm--polar--350-grm2--beige",
+          "specs": {
+            "Размер": "240 × 260 см",
+            "Код на сайте AVIRO": "49342"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/spalynya/tekstily-11/pledi"
+    },
+    "bars": {
+      "title": "Мини-бары",
+      "default": "pad168f560c",
+      "items": [
+        {
+          "id": "pad168f560c",
+          "name": "Минибар Peltier 24 L, c ключевым замком, черный, внутри черный",
+          "photos": [
+            "goods/6aca6473ef1d97.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/minibar-peltier-24-l--c-klyuchevim-zamkom--cherniy--vnutri-cherniy",
+          "specs": {
+            "Объём": "24 л",
+            "Цвет": "черный",
+            "Замок": "Ключевой",
+            "Код на сайте AVIRO": "46937"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p8f992c7192",
+          "name": "Минибар Peltier 30 L, c ключевым замком, черный, внутри черный",
+          "photos": [
+            "goods/5b0ca314357236.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/minibar-peltier-30-l--c-klyuchevim-zamkom--cherniy--vnutri-cherniy",
+          "specs": {
+            "Объём": "30 л",
+            "Цвет": "черный",
+            "Замок": "Ключевой",
+            "Код на сайте AVIRO": "46952"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p896168496a",
+          "name": "Минибар Peltier 24 L, SM271TH, черный, со стеклянной дверцей, внутри черный",
+          "photos": [
+            "goods/2b4cb194f1f485.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/minibar-peltier-24-l--sm271th--cherniy--so-steklyannoy-dvercey--vnutri-cherniy",
+          "specs": {
+            "Объём": "24 л",
+            "Цвет": "черный",
+            "Код на сайте AVIRO": "46954"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p9b10ed34a9",
+          "name": "Минибар Peltier 40 L, c ключевым замком, черный, внутри черный",
+          "photos": [
+            "goods/5b0ca314357236.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/minibar-peltier-40-l--c-klyuchevim-zamkom--cherniy--vnutri-cherniy",
+          "specs": {
+            "Объём": "40 л",
+            "Цвет": "черный",
+            "Замок": "Ключевой",
+            "Код на сайте AVIRO": "46943"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p54ea1fe253",
+          "name": "Минибар Peltier 30 L, SM301TH, черный со стеклянной дверцей, внутри черный",
+          "photos": [
+            "goods/2b4cb194f1f485.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/minibar-peltier-30-l--sm301th--cherniy-so-steklyannoy-dvercey--vnutri-cherniy",
+          "specs": {
+            "Объём": "30 л",
+            "Код на сайте AVIRO": "46945"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p6120366299",
+          "name": "Минибар Peltier 40 L, SM401TH, черный со стеклянной дверцей",
+          "photos": [
+            "goods/4db16924698415.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/minibar-peltier-40-l--sm401th--cherniy-so-steklyannoy-dvercey",
+          "specs": {
+            "Объём": "40 л",
+            "Код на сайте AVIRO": "15866"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pa6411f98a9",
+          "name": "Минибар Peltier 40 L, SM401, черный со стеклянной дверцей, внутри черный",
+          "photos": [
+            "goods/2b4cb194f1f485.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/minibar-peltier-40-l--sm401--cherniy-so-steklyannoy-dvercey--vnutri-cherniy",
+          "specs": {
+            "Объём": "40 л",
+            "Код на сайте AVIRO": "46941"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p0fddea6760",
+          "name": "Минибар Peltier Drawer 40 L, SM40DM, черный",
+          "photos": [
+            "goods/27dbb3b8f22159.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/minibar-peltier-drawer-40-l--sm40dm--cherniy",
+          "specs": {
+            "Объём": "40 л",
+            "Цвет": "черный",
+            "Код на сайте AVIRO": "46951"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pac7c6e46e5",
+          "name": "Петля соединения минибара с мебельной дверцей",
+          "photos": [
+            "goods/71844bef74972b.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/petlya-soedineniya-minibara-s-mebelynoy-dvercey",
+          "specs": {
+            "Код на сайте AVIRO": "46949"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p878db78025",
+          "name": "Вертикальный держатель для 6 бутылок, для 24 и 30-литрового мини-бара со стеклянной дверцей",
+          "photos": [
+            "goods/172b2aa9f81690.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/vertikalyniy-derzhately-dlya-6-butilok--dlya-24-i-30-litrovogo-mini-bara-so-steklyannoy-dvercey",
+          "specs": {
+            "Код на сайте AVIRO": "46956"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p0a2e0e7b83",
+          "name": "Вертикальный держатель для 7 бутылок, для 40-литрового мини-бара со стеклянной дверцей",
+          "photos": [
+            "goods/172b2aa9f81690.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/vertikalyniy-derzhately-dlya-7-butilok--dlya-40-litrovogo-mini-bara-so-steklyannoy-dvercey",
+          "specs": {
+            "Код на сайте AVIRO": "46947"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p2859c55c3f",
+          "name": "Стеклянные двери для 30 L минибара, черная рама",
+          "photos": [
+            "goods/077a664e3460ce.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/steklyannie-dveri-dlya-30-l-minibara--chernaya-rama",
+          "specs": {
+            "Объём": "30 л",
+            "Код на сайте AVIRO": "46939"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/spalynya/oborudovanie-12/in-house-minibari"
+    },
+    "hangers": {
+      "title": "Вешалки",
+      "default": "p73f0c06ada",
+      "items": [
+        {
+          "id": "pf275ebec62",
+          "name": "Металлическое кольцо для вешалок \"anti theft\"",
+          "photos": [
+            "goods/30ffa9e872e302.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/metallicheskoe-kolyco-dlya-veshalok-anti-theft-48015",
+          "specs": {
+            "Код на сайте AVIRO": "48015"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p73f0c06ada",
+          "name": "Вешалка для одежды, светлая, прямая, с деревянным стержнем",
+          "photos": [
+            "goods/4cb82f95c6e741.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/veshalka-dlya-odezhdi--svetlaya--pryamaya--s-derevyannim-sterzhnem-48017",
+          "specs": {
+            "Стержень": "Деревянный",
+            "Код на сайте AVIRO": "48017"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p11c97eeebb",
+          "name": "Вешалка для одежды, черная, прямая, с деревянным стержнем",
+          "photos": [
+            "goods/11d304b99ce530.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/veshalka-dlya-odezhdi--chernaya--pryamaya--s-derevyannim-sterzhnem",
+          "specs": {
+            "Цвет": "черная",
+            "Стержень": "Деревянный",
+            "Код на сайте AVIRO": "48021"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p21f3cfa067",
+          "name": "Вешалка с атласной отделкой, черная",
+          "photos": [
+            "goods/0f48f7d19c0b1e.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/veshalka-s-atlasnoy-otdelkoy--chernaya",
+          "specs": {
+            "Цвет": "черная",
+            "Код на сайте AVIRO": "47716"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p0bd622b296",
+          "name": "Вешалка с атласной отделкой, белая",
+          "photos": [
+            "goods/f11377f7687db8.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/veshalka-s-atlasnoy-otdelkoy--belaya",
+          "specs": {
+            "Цвет": "белая",
+            "Код на сайте AVIRO": "47718"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pc800722af2",
+          "name": "Вешалка для одежды ''anti theft\", светлая, с деревянным стержнем",
+          "photos": [
+            "goods/e26540381117f9.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/veshalka-dlya-odezhdi-anti-theft--svetlaya--s-derevyannim-sterzhnem-48011",
+          "specs": {
+            "Стержень": "Деревянный",
+            "Код на сайте AVIRO": "48011"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p4042b60538",
+          "name": "Вешалка для одежды, светлая, прямая, с металлическим стержнем и зажимами",
+          "photos": [
+            "goods/e26981c1f268b2.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/veshalka-dlya-odezhdi--svetlaya--pryamaya--s-metallicheskoy-sterzhnem-i-zazhimami-48019",
+          "specs": {
+            "Стержень": "металлический",
+            "Код на сайте AVIRO": "48019"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p5877611d3c",
+          "name": "Вешалка для одежды, черная, прямая, с металлическим стержнем и зажимами",
+          "photos": [
+            "goods/9402b5824c4dc5.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/veshalka-dlya-odezhdi--chernaya--pryamaya--s-metallicheskoy-sterzhnem-i-zazhimami-48023",
+          "specs": {
+            "Цвет": "черная",
+            "Стержень": "металлический",
+            "Код на сайте AVIRO": "48023"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p5fc579e337",
+          "name": "Вешалка для одежды \"anti theft\", светлая, с металлическим стержнем и зажимами",
+          "photos": [
+            "goods/077a79a2df37c0.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/veshalka-dlya-odezhdi-anti-theft--svetlaya--s-metallicheskoy-sterzhnem-i-zazhimami-48013",
+          "specs": {
+            "Стержень": "металлический",
+            "Код на сайте AVIRO": "48013"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/spalynya/oborudovanie-12/veshalki-dlya-odezhdi"
+    },
+    "flax": {
+      "title": "Льняное бельё",
+      "default": "p5aa34153f2",
+      "items": [
+        {
+          "id": "p5aa34153f2",
+          "name": "Наволочка 53 × 75 см, 100% лен, белая, с клапаном 25 см",
+          "photos": [
+            "goods/b1f193566ad489.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/navolochka-53x75-cm--100-len--belaya-bln000--s-klapanom-25-sm",
+          "specs": {
+            "Размер": "53 × 75 см",
+            "Состав": "100% лен",
+            "Цвет": "белая",
+            "Код на сайте AVIRO": "52601"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p390b51726f",
+          "name": "Пододеяльник 205 × 205 см, 100% лен, белый, сшитый, без отверстий",
+          "photos": [
+            "goods/35b8598c6a9812.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pododeyalynik-205x205-cm--100-len--beliy-bln000--sshitiy--bez-otverstiy",
+          "specs": {
+            "Размер": "205 × 205 см",
+            "Состав": "100% лен",
+            "Цвет": "белый",
+            "Код на сайте AVIRO": "52600"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/nineteen91-home/dlya-spalyni/lynyanoe-postelynoe-belye"
+    },
+    "towels": {
+      "title": "Полотенца",
+      "default": "p5d68bd9357",
+      "items": [
+        {
+          "id": "p5d68bd9357",
+          "name": "Полотенце Milano II, 50 × 100 см, белое, 450 г/м²",
+          "photos": [
+            "goods/87161926f48095.jpg",
+            "goods/1de55baa6f2b49.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-milano-ii--50x100-sm--beloe--450-gr--m2",
+          "specs": {
+            "Размер": "50 × 100 см",
+            "Состав": "100% хлопок",
+            "Артикул": "ST1DV50100MLN2",
+            "Плотность": "450 г/м²",
+            "Цвет": "белое"
+          },
+          "scene": "classic"
+        },
+        {
+          "id": "p344d3aa4cc",
+          "name": "Полотенце LEON, 30 × 30 см, белое, 320 г/м²",
+          "photos": [
+            "goods/562385e249bde0.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-leon--30x30-sm--beloe--320-gr--m2",
+          "specs": {
+            "Размер": "30 × 30 см",
+            "Плотность": "320 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "57818"
+          },
+          "scene": "classic"
+        },
+        {
+          "id": "p0df0d10a53",
+          "name": "Полотенце Milano II, 50 × 70 см, белое, 450 г/м²",
+          "photos": [
+            "goods/87161926f48095.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-milano-ii--50x70-sm--beloe--450-gr--m2",
+          "specs": {
+            "Размер": "50 × 70 см",
+            "Плотность": "450 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "47395"
+          },
+          "scene": "classic"
+        },
+        {
+          "id": "pa31c665ef6",
+          "name": "Полотенце PANAMA CENTIUM, 70 × 140 см, белое, 400 г/м²",
+          "photos": [
+            "goods/bb84d7e7f4c26d.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-panama-centium--70x140-sm--beloe--400-gr--m2",
+          "specs": {
+            "Размер": "70 × 140 см",
+            "Плотность": "400 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "47391"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "p0e3dfbd786",
+          "name": "Полотенце Milano II, 100 × 150 см, белое, 450 г/м²",
+          "photos": [
+            "goods/87161926f48095.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-milano-ii--100x150-sm--beloe--450-gr--m2",
+          "specs": {
+            "Размер": "100 × 150 см",
+            "Плотность": "450 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "47397"
+          },
+          "scene": "spa"
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/bannaya-komnata/kollekcii-polotenec/in-house-polotenca",
+      "options": [
+        {
+          "id": "embroidery",
+          "title": "Вышивка логотипа",
+          "noteLabel": "Пожелания к вышивке"
+        }
+      ]
+    },
+    "colored": {
+      "title": "Цветные полотенца",
+      "default": "p74ee6da95e",
+      "items": [
+        {
+          "id": "p74ee6da95e",
+          "name": "Полотенце SPA COMFORT, 70 × 140 см, тёмно-серый, 400 г/м²",
+          "photos": [
+            "goods/9b5356fef3558b.jpg",
+            "goods/c9610b7f1d968a.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-spa-comfort--70x140-cm--t--seriy--400-gr--m2",
+          "specs": {
+            "Размер": "70 × 140 см",
+            "Состав": "100% хлопок",
+            "Артикул": "AVSTSPACOM70140",
+            "Плотность": "400 г/м²",
+            "Цвет": "тёмно-серый"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "pa86f897dd6",
+          "name": "Полотенце SPA COMFORT, 30 × 30 см, тёмно-серый, 400 г/м²",
+          "photos": [
+            "goods/20112f9f3f1734.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-spa-comfort--30x30-sm--t--seriy--400-gr--m2-47427",
+          "specs": {
+            "Размер": "30 × 30 см",
+            "Состав": "100% хлопок",
+            "Артикул": "AVSTSPACOM3030",
+            "Плотность": "400 г/м²",
+            "Цвет": "тёмно-серый"
+          },
+          "scene": "classic"
+        },
+        {
+          "id": "pac87e3c1d5",
+          "name": "Полотенце TS 50 × 70 см, 450 г/м², бордовое (bordeux)",
+          "photos": [
+            "goods/790b35b10bd1de.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-ts-50x70-sm--450-gr--m2--bordovoe-bordeux-47526",
+          "specs": {
+            "Размер": "50 × 70 см",
+            "Плотность": "450 г/м²",
+            "Цвет": "бордовое",
+            "Код на сайте AVIRO": "47526"
+          },
+          "scene": "classic"
+        },
+        {
+          "id": "p750ebe160c",
+          "name": "Полотенце TS 50 × 70 см, 450 г/м², коричневое (brown)",
+          "photos": [
+            "goods/68d15fa105c8df.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-ts-50x70-sm--450-gr--m2--korichnevoe-brown-47483",
+          "specs": {
+            "Размер": "50 × 70 см",
+            "Плотность": "450 г/м²",
+            "Цвет": "коричневое",
+            "Код на сайте AVIRO": "47483"
+          },
+          "scene": "classic"
+        },
+        {
+          "id": "pa63ccaee60",
+          "name": "Полотенце TS 70 × 140 см, 450 г/м², темно-серое (anthracite)",
+          "photos": [
+            "goods/bea53399995ac2.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-ts-70x140-sm--450-gr--m2--temno-seroe-anthracite-47531",
+          "specs": {
+            "Размер": "70 × 140 см",
+            "Плотность": "450 г/м²",
+            "Цвет": "темно-серое",
+            "Код на сайте AVIRO": "47531"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "pbb218bf62e",
+          "name": "Полотенце SPA COMFORT, 100 × 180 см, тёмно-серый, 400 г/м²",
+          "photos": [
+            "goods/9b5356fef3558b.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-spa-comfort--100x180-cm--t--seriy--400-gr--m2",
+          "specs": {
+            "Размер": "100 × 180 см",
+            "Плотность": "400 г/м²",
+            "Цвет": "тёмно-серый",
+            "Код на сайте AVIRO": "44834"
+          },
+          "scene": "spa"
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/bannaya-komnata/kollekcii-polotenec/in-house-cvetnie-polotenca",
+      "options": [
+        {
+          "id": "embroidery",
+          "title": "Вышивка логотипа",
+          "noteLabel": "Пожелания к вышивке"
+        }
+      ]
+    },
+    "mats": {
+      "title": "Коврики",
+      "default": "p5dd4a37cf6",
+      "items": [
+        {
+          "id": "p5dd4a37cf6",
+          "name": "Коврик для ног Greek, 50 × 70 см, белый, 650 г/м²",
+          "photos": [
+            "goods/37b5f03a2a5ccf.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kovrik-dlya-nog-greek--50x70-sm--beliy--650-gr--m2",
+          "specs": {
+            "Размер": "50 × 70 см",
+            "Плотность": "650 г/м²",
+            "Цвет": "белый",
+            "Код на сайте AVIRO": "47422"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p18c681ceba",
+          "name": "Коврик для ног COMFORT, 50 × 70 см, белый, 600 г/м²",
+          "photos": [
+            "goods/6103a94b1f1981.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kovrik-dlya-nog-comfort--50x70-sm--beliy--600-gr--m2-45131",
+          "specs": {
+            "Размер": "50 × 70 см",
+            "Плотность": "600 г/м²",
+            "Цвет": "белый",
+            "Код на сайте AVIRO": "45131"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pa32e3227ac",
+          "name": "Коврик для ног COMFORT, 50 × 70 см, тёмно-серый, 600 г/м²",
+          "photos": [
+            "goods/0bdacf5189ef45.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kovrik-dlya-nog-comfort--50x70-sm--t--seriy--600-gr--m2",
+          "specs": {
+            "Размер": "50 × 70 см",
+            "Плотность": "600 г/м²",
+            "Цвет": "тёмно-серый",
+            "Код на сайте AVIRO": "47424"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p723052dba4",
+          "name": "Коврик для ног Monaco, 50 × 75 см, белый, 825 г/м²",
+          "photos": [
+            "goods/e554245e0cc801.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kovrik-dlya-nog-monaco--50x75-sm--beliy--825-gr--m2",
+          "specs": {
+            "Размер": "50 × 75 см",
+            "Плотность": "825 г/м²",
+            "Цвет": "белый",
+            "Код на сайте AVIRO": "48559"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pb4ec31f706",
+          "name": "Коврик для ног Diamond, 55 × 85 см, белый, 900 г/м²",
+          "photos": [
+            "goods/5b15b4ad819933.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kovrik-dlya-nog-diamond--55x85-sm--beliy--900-gr--m2",
+          "specs": {
+            "Размер": "55 × 85 см",
+            "Плотность": "900 г/м²",
+            "Цвет": "белый",
+            "Код на сайте AVIRO": "48573"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/bannaya-komnata/kollekcii-polotenec/kovriki-dlya-nog"
+    },
+    "mirrors": {
+      "title": "Зеркала",
+      "default": "p95675a7797",
+      "items": [
+        {
+          "id": "p95675a7797",
+          "name": "OMEGA: Двустороннее косметическое зеркало",
+          "photos": [
+            "goods/ddf59b80864fd5.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/omega-dvustoronnee-kosmeticheskoe-zerkalo-46987",
+          "specs": {
+            "Тип": "Двустороннее",
+            "Код на сайте AVIRO": "46987"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pf47688a2d7",
+          "name": "Двустороннее косметическое зеркало D=20",
+          "photos": [
+            "goods/9436e4291cc5b5.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/dvustoronnee-kosmeticheskoe-zerkalo-d20-41925",
+          "specs": {
+            "Тип": "Двустороннее",
+            "Код на сайте AVIRO": "41925"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p969ec9dd6f",
+          "name": "Двустороннее косметическое зеркало D=20",
+          "photos": [
+            "goods/0663df3d8c6aa9.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/dvustoronnee-kosmeticheskoe-zerkalo-d20-41934",
+          "specs": {
+            "Тип": "Двустороннее",
+            "Код на сайте AVIRO": "41934"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p0becf222f0",
+          "name": "OMEGA: Косметическое зеркало",
+          "photos": [
+            "goods/06be57dcd71073.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/omega-kosmeticheskoe-zerkalo-47001",
+          "specs": {
+            "Код на сайте AVIRO": "47001"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pb7dd566fc7",
+          "name": "Зеркало косметическое для склейки, склейки + магнит",
+          "photos": [
+            "goods/0708cd5c198020.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/zerkalo-kosmeticheskoe-dlya-skleyki--skleyki--magnit-47037",
+          "specs": {
+            "Код на сайте AVIRO": "47037"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p80a5ce9d9a",
+          "name": "DARK: Двустороннее косметическое зеркало,черное, D=20 см",
+          "photos": [
+            "goods/5a0d209d50596b.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/dark-dvustoronnee-kosmeticheskoe-zerkalo-chernoe--d20-cm-41821",
+          "specs": {
+            "Тип": "Двустороннее",
+            "Код на сайте AVIRO": "41821"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p95857d6d58",
+          "name": "Косметическое зеркало",
+          "photos": [
+            "goods/210667d51a3a51.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kosmeticheskoe-zerkalo-47173",
+          "specs": {
+            "Код на сайте AVIRO": "47173"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pfce24e867d",
+          "name": "Косметическое зеркало Ø180 мм",
+          "photos": [
+            "goods/bf2b54e8804bac.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kosmeticheskoe-zerkalo-o180-mm-47022",
+          "specs": {
+            "Код на сайте AVIRO": "47022"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p699db15ab5",
+          "name": "Косметическое зеркало",
+          "photos": [
+            "goods/96f2bea135cae8.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kosmeticheskoe-zerkalo-47189",
+          "specs": {
+            "Код на сайте AVIRO": "47189"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p9450584228",
+          "name": "WHITE: Косметическое зеркало D=20 cм",
+          "photos": [
+            "goods/2ad48a252a4436.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/white-kosmeticheskoe-zerkalo-d20-cm-41990",
+          "specs": {
+            "Код на сайте AVIRO": "41990"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p95b06f92ae",
+          "name": "Косметическое зеркало",
+          "photos": [
+            "goods/b918f1d60bede3.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kosmeticheskoe-zerkalo-47160",
+          "specs": {
+            "Код на сайте AVIRO": "47160"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p06708c8c3e",
+          "name": "OMEGA: Косметическое зеркало",
+          "photos": [
+            "goods/3f42a18f4732c5.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/omega-kosmeticheskoe-zerkalo-47025",
+          "specs": {
+            "Код на сайте AVIRO": "47025"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/bannaya-komnata/oborudovanie/zerkala"
+    },
+    "dryers": {
+      "title": "Фены",
+      "default": "p75436b9aa9",
+      "items": [
+        {
+          "id": "p75436b9aa9",
+          "name": "Фен для волос TOWER, 1200 - 2000 Вт",
+          "photos": [
+            "goods/1ac4b500576586.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fen-dlya-volos-tower--1200---2000-w",
+          "specs": {
+            "Мощность": "1200–2000 Вт",
+            "Код на сайте AVIRO": "57856"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p95e84fa1fd",
+          "name": "Фен для волос TOWER, цвет space grey, 1200 Вт, с насадками для укладки",
+          "photos": [
+            "goods/2ec70ffadcf661.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fen-dlya-volos-tower--cvet-space-grey--1200-w--s-nasadkami-dlya-ukladki",
+          "specs": {
+            "Мощность": "1200 Вт",
+            "Цвет": "space grey",
+            "Код на сайте AVIRO": "57857"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pfe0db75985",
+          "name": "Сумка для хранения фена, natural с вышивкой",
+          "photos": [
+            "goods/2757aa3a398b8e.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sumka-dlya-hraneniya-fena--natural-s-vishivkoy",
+          "specs": {
+            "Код на сайте AVIRO": "43449"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pdbe953bd80",
+          "name": "Сумка для фена, черная, с вышивкой",
+          "photos": [
+            "goods/a29915c2927f11.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sumka-dlya-hraneniya-fena--chernaya-40824",
+          "specs": {
+            "Цвет": "черная",
+            "Код на сайте AVIRO": "40824"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p25eb049607",
+          "name": "Фен TECHNO, черный, 1800 Вт, без монтажа",
+          "photos": [
+            "goods/740e5c41d35f5a.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fen-techno--cherniy--1800-w--bez-montazha",
+          "specs": {
+            "Мощность": "1800 Вт",
+            "Цвет": "черный",
+            "Код на сайте AVIRO": "50091"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pc1d62a356c",
+          "name": "Фен для волос CORTO, 1800 Вт, тёмно-серый",
+          "photos": [
+            "goods/56f74b9e37fe32.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fen-dlya-volos-corto--1800-vt--tiomno-seriy-44299",
+          "specs": {
+            "Мощность": "1800 Вт",
+            "Цвет": "тёмно-серый",
+            "Код на сайте AVIRO": "44299"
+          },
+          "scene": ""
+        },
+        {
+          "id": "peb8caeb623",
+          "name": "Фен TYPHOON, space grey, 1875 Вт, без монтажа, TOUCH",
+          "photos": [
+            "goods/55a43e9962a9cd.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fen-typhoon--space-grey--1875-w--bez-montazha--touch",
+          "specs": {
+            "Мощность": "1875 Вт",
+            "Цвет": "space grey",
+            "Код на сайте AVIRO": "43694"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p9339df02f6",
+          "name": "Фен INFINITY, белый, 1600 Вт, встроенный+ провод",
+          "photos": [
+            "goods/84fd4052317653.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fen-infinity--beliy--1600-w--vstroenniy-provod",
+          "specs": {
+            "Мощность": "1600 Вт",
+            "Цвет": "белый",
+            "Код на сайте AVIRO": "41180"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pe2039b6a05",
+          "name": "Фен INFINITY, черный, 1600 Вт, встроенный+ провод",
+          "photos": [
+            "goods/49fadb7d09624d.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fen-infinity--cherniy--1600-w--vstroenniy-provod",
+          "specs": {
+            "Мощность": "1600 Вт",
+            "Цвет": "черный",
+            "Код на сайте AVIRO": "41184"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p568e8704ce",
+          "name": "Фен TECHNO WALL, белый, 1800 Вт, встроенный + провод",
+          "photos": [
+            "goods/f136d2afe9983a.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fen-techno-wall--beliy--1800-w--vstroenniy--provod",
+          "specs": {
+            "Мощность": "1800 Вт",
+            "Цвет": "белый",
+            "Код на сайте AVIRO": "53199"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p3c6b6f9a66",
+          "name": "Фен TECHNO WALL, черный, 1800 Вт, встроенный + провод",
+          "photos": [
+            "goods/a2c7bdc5856676.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fen-techno-wall--cherniy--1800-w--vstroenniy--provod",
+          "specs": {
+            "Мощность": "1800 Вт",
+            "Цвет": "черный",
+            "Код на сайте AVIRO": "39968"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pbf90391d93",
+          "name": "Фен TYPHOON WALL, space grey, 1875 Вт, TOUCH",
+          "photos": [
+            "goods/ab0d653a8b5e87.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fen-typhoon-wall--space-grey--1875-w--touch",
+          "specs": {
+            "Мощность": "1875 Вт",
+            "Цвет": "space grey",
+            "Код на сайте AVIRO": "43698"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p203f32ba3f",
+          "name": "Фен TECHNO SIDEWALL, черный, 1800 Вт, крепление к стены",
+          "photos": [
+            "goods/f6e362e931a1f1.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fen-techno-sidewall--cherniy--1800-w---kreplenie-k-steni",
+          "specs": {
+            "Мощность": "1800 Вт",
+            "Цвет": "черный",
+            "Код на сайте AVIRO": "39964"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p131c308e1a",
+          "name": "Фен для волос ODIN, 1750–2100 Вт, черный",
+          "photos": [
+            "goods/ceb49622070221.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fen-dlya-volos-odin--17502100-vt--cherniy-44295",
+          "specs": {
+            "Мощность": "2100 Вт",
+            "Цвет": "черный",
+            "Код на сайте AVIRO": "44295"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pe3c58e5549",
+          "name": "Фен для волос MARIN, 2000 Вт, фиолетовый",
+          "photos": [
+            "goods/934ffaeb1a5413.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fen-dlya-volos-marin--2000-vt--fioletoviy-44304",
+          "specs": {
+            "Мощность": "2000 Вт",
+            "Код на сайте AVIRO": "44304"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/bannaya-komnata/oborudovanie/feni"
+    },
+    "care": {
+      "title": "Косметика ORIVA",
+      "default": "pd747a6b0c3",
+      "items": [
+        {
+          "id": "pd747a6b0c3",
+          "name": "Мыло \"flow-pack\" 12 гр, ORIVA",
+          "photos": [
+            "goods/66c67985106c27.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/milo-flow-pack-12-gr--oriva",
+          "specs": {
+            "Вес": "12 г",
+            "Код на сайте AVIRO": "47223"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p909b7a0e0e",
+          "name": "Шампунь - гель для душа в саше \"2 in 1\" 10 мл, ORIVA",
+          "photos": [
+            "goods/257c69a8590bdc.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/shampuny---gely-dlya-dusha-v-sashe-2-in-1-10-ml--oriva",
+          "specs": {
+            "Объём": "10 мл",
+            "Код на сайте AVIRO": "47225"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pf79fbd559b",
+          "name": "Круглое мыло \"pleat-wrap\" 12 гр, ORIVA",
+          "photos": [
+            "goods/e06c8f936720fe.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/krugloe-milo-pleat-wrap-12-gr--oriva-",
+          "specs": {
+            "Вес": "12 г",
+            "Код на сайте AVIRO": "40528"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p6bdcdafa27",
+          "name": "Круглое мыло \"pleat-wrap\" 25 гр, ORIVA",
+          "photos": [
+            "goods/07c1fded35edf1.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/krugloe-milo-pleat-wrap-25-gr--oriva",
+          "specs": {
+            "Вес": "25 г",
+            "Код на сайте AVIRO": "56823"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p13e0e78274",
+          "name": "Гель для душа и ванны 30 мл в бутылке, ORIVA DARK",
+          "photos": [
+            "goods/add221c280c17c.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/gely-dlya-dusha-i-vanni-30-ml-v-butilke--oriva-dark-45261",
+          "specs": {
+            "Объём": "30 мл",
+            "Код на сайте AVIRO": "45261"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p054107cf24",
+          "name": "Кондиционер 30 мл в бутылке, ORIVA DARK",
+          "photos": [
+            "goods/5e9e2e1d8cf474.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kondicioner-30-ml-v-butilke--oriva-dark-45262",
+          "specs": {
+            "Объём": "30 мл",
+            "Код на сайте AVIRO": "45262"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p5973720cfd",
+          "name": "Шампунь - гель для душа \"2 in 1\" 30 мл в бутылке, ORIVA DARK",
+          "photos": [
+            "goods/0e40f4258e675e.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/shampuny---gely-dlya-dusha-2-in-1-30-ml-v-butilke--oriva-dark-45265",
+          "specs": {
+            "Объём": "30 мл",
+            "Код на сайте AVIRO": "45265"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p1d67dd80f1",
+          "name": "Шампунь - гель для душа \"2 in 1\" 30 мл, ORIVA",
+          "photos": [
+            "goods/bb223417bc8748.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/shampuny---gely-dlya-dusha-2-in-1-30-ml--oriva",
+          "specs": {
+            "Объём": "30 мл",
+            "Код на сайте AVIRO": "47195"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p745fb5ace5",
+          "name": "Кондиционер 30 мл, ORIVA",
+          "photos": [
+            "goods/025acfb37577f8.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kondicioner-30-ml--oriva",
+          "specs": {
+            "Объём": "30 мл",
+            "Код на сайте AVIRO": "47197"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p819ad1f3c3",
+          "name": "Гель для душа и ванны 30 мл, ORIVA",
+          "photos": [
+            "goods/4ec662c9cf82ad.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/gely-dlya-dusha-i-vanni-30-ml--oriva",
+          "specs": {
+            "Объём": "30 мл",
+            "Код на сайте AVIRO": "47196"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p30f893e00a",
+          "name": "Лосьон для тела 30 мл, ORIVA",
+          "photos": [
+            "goods/87aea254a4d9be.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/losyon-dlya-tela-30-ml--oriva",
+          "specs": {
+            "Объём": "30 мл",
+            "Код на сайте AVIRO": "47222"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p83ea3d164e",
+          "name": "Лосьон для тела 30 мл в бутылке, ORIVA DARK",
+          "photos": [
+            "goods/42a9e33399b00e.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/losyon-dlya-tela-30-ml-v-butilke--oriva-dark-45263",
+          "specs": {
+            "Объём": "30 мл",
+            "Код на сайте AVIRO": "45263"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p66fa93ea93",
+          "name": "Помпа для канистры 5 литров",
+          "photos": [
+            "goods/5215f6b57f277d.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pompa-dlya-kanistri-5-litrov-64744",
+          "specs": {
+            "Объём": "5 л",
+            "Код на сайте AVIRO": "64744"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p0b0b4caba6",
+          "name": "MIRAGE двусторонний скотч для диспенсера, 1 шт.",
+          "photos": [
+            "goods/5b17cb1524054d.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/mirage-dvustoronniy-skotch-dlya-dispensera--1-sht--44920",
+          "specs": {
+            "Упаковка": "1 шт.",
+            "Код на сайте AVIRO": "44920"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p2debd509e4",
+          "name": "ORIVA DISPENSER Жидкое мыло 310 мл, MIRAGE",
+          "photos": [
+            "goods/7ac33a208ab52e.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/oriva-dispenser-zhidkoe-milo-310-ml--mirage-44925",
+          "specs": {
+            "Объём": "310 мл",
+            "Код на сайте AVIRO": "44925"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/in-house-gostinichnaya-kosmetika/home-brands/oriva-6"
+    },
+    "body": {
+      "title": "Уход C.O. Bigelow",
+      "default": "p50a773dc74",
+      "items": [
+        {
+          "id": "p50a773dc74",
+          "name": "C.O.BIGELOW LAVENDER & PEPPERMINT круглое мыло \"pleat-wrap\" 25 гр",
+          "photos": [
+            "goods/3db6c41f7be913.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/c-o-bigelow-lavender--peppermint-krugloe-milo-pleat-wrap-25-gr-52137",
+          "specs": {
+            "Вес": "25 г",
+            "Код на сайте AVIRO": "52137"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pdc223b0e65",
+          "name": "C.O.BIGELOW LAVENDER & PEPPERMINT шампунь 40 мл в бутылке",
+          "photos": [
+            "goods/0625f76cd7158e.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/c-o-bigelow-lavender--peppermint-shampuny-40-ml-v-butilke-52131",
+          "specs": {
+            "Объём": "40 мл",
+            "Код на сайте AVIRO": "52131"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p42335f4f2e",
+          "name": "C.O.BIGELOW LAVENDER & PEPPERMINT гель для душа 40 мл в бутылке",
+          "photos": [
+            "goods/0824b7b6a2e9f5.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/c-o-bigelow-lavender--peppermint-gely-dlya-dusha-40-ml-v-butilke-52129",
+          "specs": {
+            "Объём": "40 мл",
+            "Код на сайте AVIRO": "52129"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p9909d41a07",
+          "name": "C.O.BIGELOW LAVENDER & PEPPERMINT кондиционер 40 мл в бутылке",
+          "photos": [
+            "goods/c3554c8ff7ed41.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/c-o-bigelow-lavender--peppermint-kondicioner-40-ml-v-butilke-52133",
+          "specs": {
+            "Объём": "40 мл",
+            "Код на сайте AVIRO": "52133"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p8d014ec46a",
+          "name": "C.O.BIGELOW LAVENDER & PEPPERMINT лосьон для тела 40 мл в бутылке",
+          "photos": [
+            "goods/52d00b97ae960d.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/c-o-bigelow-lavender--peppermint-losyon-dlya-tela-40-ml-v-butilke-52135",
+          "specs": {
+            "Объём": "40 мл",
+            "Код на сайте AVIRO": "52135"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/in-house-gostinichnaya-kosmetika/home-brands/c-o-bigelow-lavender--peppermint-34"
+    },
+    "hands": {
+      "title": "Сушилки для рук",
+      "default": "p35abcb2828",
+      "items": [
+        {
+          "id": "p35abcb2828",
+          "name": "Сушитель для рук, пластик",
+          "photos": [
+            "goods/78f693a4605929.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sushitely-dlya-ruk--plastik",
+          "specs": {
+            "Код на сайте AVIRO": "51866"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p94610bf155",
+          "name": "Сушилка для рук 700 Вт, с датчиком",
+          "photos": [
+            "goods/75b0068de86894.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/avtomaticheskiy-sushitely-dlya-ruk-700-w",
+          "specs": {
+            "Мощность": "700 Вт",
+            "Управление": "С датчиком",
+            "Код на сайте AVIRO": "51863"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p7fe89c5b52",
+          "name": "Сушилка для рук 1350 Вт, с датчиком, LED",
+          "photos": [
+            "goods/3c36a9e372fd7c.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/avtomaticheskiy-sushitely-dlya-ruk--nerzhaveyka-blesk",
+          "specs": {
+            "Мощность": "1350 Вт",
+            "Управление": "С датчиком",
+            "Код на сайте AVIRO": "51860"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p57304d1f70",
+          "name": "Сушилка для рук 1350 Вт, с датчиком",
+          "photos": [
+            "goods/0dad39b2581f0d.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/avtomaticheskiy-sushitely-dlya-ruk--1350-w--s-datchikom--led",
+          "specs": {
+            "Мощность": "1350 Вт",
+            "Управление": "С датчиком",
+            "Код на сайте AVIRO": "42012"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p3e9abf51d7",
+          "name": "Автоматический сушитель для рук с фильтром HEPA 1000W, нержавейка блеск",
+          "photos": [
+            "goods/52b837dda2c80b.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/avtomaticheskiy-sushitely-dlya-ruk-s-filytrom-hepa-1000w--nerzhaveyka-blesk",
+          "specs": {
+            "Код на сайте AVIRO": "51858"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pdd3cf726c5",
+          "name": "Сушилка для рук 1000 Вт, с датчиком",
+          "photos": [
+            "goods/c73a0f326429e8.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/avtomaticheskiy-sushitely-dlya-ruk--nera-filytr",
+          "specs": {
+            "Мощность": "1000 Вт",
+            "Управление": "С датчиком",
+            "Код на сайте AVIRO": "42013"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p05734bcc7f",
+          "name": "Автоматический сушитель для рук - 2300W, нержавейка, матовый",
+          "photos": [
+            "goods/ec3db8fec9ef1d.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/avtomaticheskiy-sushitely-dlya-ruk---2300w--nerzhaveyka--matoviy",
+          "specs": {
+            "Код на сайте AVIRO": "43225"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pae46a2e486",
+          "name": "Сушилка для рук 2500 Вт, с датчиком",
+          "photos": [
+            "goods/91899ad06280ca.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sushitely-dlya-ruk",
+          "specs": {
+            "Мощность": "2500 Вт",
+            "Управление": "С датчиком",
+            "Код на сайте AVIRO": "51776"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p5354b47156",
+          "name": "Автоматический сушитель для рук с фильтром HEPA, пластик, белый",
+          "photos": [
+            "goods/233977bd8ad8be.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/avtomaticheskiy-sushitely-dlya-ruk-s-filytrom-hepa--plastik--beliy",
+          "specs": {
+            "Цвет": "белый",
+            "Код на сайте AVIRO": "51857"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/vannie-prinadlezhnosti/hotel/sushilki-dlya-ruk"
+    },
+    "chairs": {
+      "title": "Кресла",
+      "default": "p018eab62d4",
+      "items": [
+        {
+          "id": "p018eab62d4",
+          "name": "Кресло NOBLESSE, emerald green",
+          "photos": [
+            "goods/661b634c993f7f.jpg",
+            "goods/9f96e23897aacc.jpg",
+            "goods/bb015b3772f036.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kreslo-noblesse--emerald-green",
+          "specs": {
+            "Состав": "100% полиэстер",
+            "Материал": "Бархат",
+            "Артикул": "INVC40478",
+            "Цвет": "emerald green"
+          },
+          "scene": "lino"
+        },
+        {
+          "id": "p8d039759d4",
+          "name": "Кресло CHESTERFIELD, 110 × 85 × 75 см, brown",
+          "photos": [
+            "goods/30d3dda1b8c2cf.jpg",
+            "goods/eb31f1dbe9ff6b.jpg",
+            "goods/1742b1573ff8d1.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kreslo-chesterfield--110x85x75-sm--brown",
+          "specs": {
+            "Состав": "100% полиэстер",
+            "Материал": "Микрофибра",
+            "Артикул": "INVC17383",
+            "Размер": "110 × 85 × 75 см"
+          },
+          "scene": "forma"
+        },
+        {
+          "id": "p5dd7b2b7e3",
+          "name": "Кресло CHESTERFIELD, 85 × 70 × 105 см, brown",
+          "photos": [
+            "goods/eefa65f04cc324.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kreslo-chesterfield--85x70x105-sm--brown",
+          "specs": {
+            "Размер": "85 × 70 × 105 см",
+            "Код на сайте AVIRO": "59471"
+          },
+          "scene": "forma"
+        },
+        {
+          "id": "p727529e650",
+          "name": "Кресло CHESTERFIELD, vintage brown",
+          "photos": [
+            "goods/dad3fe6fdd7441.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kreslo-chesterfield--vintage-brown",
+          "specs": {
+            "Цвет": "vintage brown",
+            "Код на сайте AVIRO": "60411"
+          },
+          "scene": "forma"
+        },
+        {
+          "id": "p57a10a1ccd",
+          "name": "Кинокресло HOLLYWOOD, 185 × 94 × 104 см, dark grey",
+          "photos": [
+            "goods/273f280879ea58.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kinokreslo-hollywood--185x94x104-sm--dark-grey",
+          "specs": {
+            "Размер": "185 × 94 × 104 см",
+            "Код на сайте AVIRO": "59930"
+          },
+          "scene": "forma"
+        },
+        {
+          "id": "pe62edbf36a",
+          "name": "Кресло HEMINGWAY, whiskey brown",
+          "photos": [
+            "goods/401cf3181f9a88.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kreslo-hemingway--whiskey-brown",
+          "specs": {
+            "Цвет": "whiskey brown",
+            "Код на сайте AVIRO": "59760"
+          },
+          "scene": "forma"
+        },
+        {
+          "id": "p02642a23e9",
+          "name": "Кресло CHESTERFIELD, 105 × 85 × 70 см, grey",
+          "photos": [
+            "goods/d34ffc246766a8.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kreslo-chesterfield--105x85x70-sm--grey",
+          "specs": {
+            "Размер": "105 × 85 × 70 см",
+            "Цвет": "grey",
+            "Код на сайте AVIRO": "59197"
+          },
+          "scene": "forma"
+        },
+        {
+          "id": "p64e0eefbf6",
+          "name": "Кресло CHESTERFIELD, 85 × 75 × 105 см",
+          "photos": [
+            "goods/38f7728cb93384.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kreslo-chesterfield--85x75x105-sm",
+          "specs": {
+            "Размер": "85 × 75 × 105 см",
+            "Код на сайте AVIRO": "59232"
+          },
+          "scene": "forma"
+        },
+        {
+          "id": "pc80d463cf0",
+          "name": "Кинокресло HOLLYWOOD, 188 × 93 × 102 см, black",
+          "photos": [
+            "goods/83a8daa9d54d1e.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kinokreslo-hollywood--188x93x102-sm--black",
+          "specs": {
+            "Размер": "188 × 93 × 102 см",
+            "Цвет": "black",
+            "Код на сайте AVIRO": "60040"
+          },
+          "scene": "forma"
+        },
+        {
+          "id": "pf9ee651882",
+          "name": "Кресло CHESTERFIELD, 110 × 86 × 70 см",
+          "photos": [
+            "goods/c9193aac9eb262.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kreslo-chesterfield--110x86x70-sm",
+          "specs": {
+            "Размер": "110 × 86 × 70 см",
+            "Код на сайте AVIRO": "61384"
+          },
+          "scene": "forma"
+        },
+        {
+          "id": "p694aa1a942",
+          "name": "Кресло CHESTERFIELD, mustard yellow",
+          "photos": [
+            "goods/b4917e92d09a14.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kreslo-chesterfield--mustard-yellow",
+          "specs": {
+            "Цвет": "mustard yellow",
+            "Код на сайте AVIRO": "60763"
+          },
+          "scene": "forma"
+        },
+        {
+          "id": "p0f55e61d94",
+          "name": "Кресло CHESTERFIELD, black",
+          "photos": [
+            "goods/63fe92c33539ab.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kreslo-chesterfield--black",
+          "specs": {
+            "Цвет": "black",
+            "Код на сайте AVIRO": "60771"
+          },
+          "scene": "forma"
+        },
+        {
+          "id": "pa5279e8518",
+          "name": "Кресло NOBLESSE, 105 × 90 × 80 см",
+          "photos": [
+            "goods/661b634c993f7f.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kreslo-noblesse--105x90x80-sm",
+          "specs": {
+            "Размер": "105 × 90 × 80 см",
+            "Код на сайте AVIRO": "61752"
+          },
+          "scene": "forma"
+        },
+        {
+          "id": "p8c3a40fa6f",
+          "name": "Кресло SCANDINAVIA, green",
+          "photos": [
+            "goods/e4940d8d82b596.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kreslo-scandinavia--green",
+          "specs": {
+            "Цвет": "green",
+            "Код на сайте AVIRO": "62651"
+          },
+          "scene": "forma"
+        },
+        {
+          "id": "pfb047f2d06",
+          "name": "Кресло SCANDINAVIA, rust brown",
+          "photos": [
+            "goods/cc67edc92c2a7c.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kreslo-scandinavia--rust-brown",
+          "specs": {
+            "Цвет": "rust brown",
+            "Код на сайте AVIRO": "62653"
+          },
+          "scene": "forma"
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/mebely/indoor-mebely-/kresla"
+    },
+    "desks": {
+      "title": "Офисная мебель",
+      "default": "p51be664c24",
+      "items": [
+        {
+          "id": "p51be664c24",
+          "name": "Письменный стол RETRO, 117 × 60 × 76 см, natural",
+          "photos": [
+            "goods/5ce7d5fde0006b.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pisymenniy-stol-retro--117x60x76-sm--natural",
+          "specs": {
+            "Размер": "117 × 60 × 76 см",
+            "Цвет": "natural",
+            "Код на сайте AVIRO": "59183"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p79504b7ff0",
+          "name": "Письменный стол, 120 см, white (high gloss)",
+          "photos": [
+            "goods/b2699d31d4e9ea.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pisymenniy-stol--120-sm--white-high-gloss",
+          "specs": {
+            "Цвет": "white",
+            "Код на сайте AVIRO": "59440"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p32e3ccce04",
+          "name": "Офисная тумба BIG DEAL, white",
+          "photos": [
+            "goods/aaacd8608702f2.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/ofisnaya-tumba-big-deal--white",
+          "specs": {
+            "Цвет": "white",
+            "Код на сайте AVIRO": "59442"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p731de52c78",
+          "name": "Письменный стол HEMINGWAY, 115 см, natural",
+          "photos": [
+            "goods/67ecb3a530e6a5.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pisymenniy-stol-hemingway--115-sm--natural",
+          "specs": {
+            "Цвет": "natural",
+            "Код на сайте AVIRO": "59447"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p80e2f80b29",
+          "name": "Письменный стол WHITE DESK, 140 × 60 см, white (high gloss)",
+          "photos": [
+            "goods/b4f39379adffcb.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pisymenniy-stol-white-desk--140x60-sm--white-high-gloss",
+          "specs": {
+            "Размер": "140 × 60 см",
+            "Цвет": "white",
+            "Код на сайте AVIRO": "59482"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p01cc6983e0",
+          "name": "Письменный стол WHITE DESK, 160 × 60 см, white (high gloss)",
+          "photos": [
+            "goods/b4f39379adffcb.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pisymenniy-stol-white-desk--160x60-sm--white-high-gloss",
+          "specs": {
+            "Размер": "160 × 60 см",
+            "Цвет": "white",
+            "Код на сайте AVIRO": "59486"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p16c73cc98c",
+          "name": "Письменный стол, 120 см, transparent",
+          "photos": [
+            "goods/0b2ed11f6b11a5.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pisymenniy-stol--120-sm--transparent",
+          "specs": {
+            "Код на сайте AVIRO": "59506"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p5fc637e381",
+          "name": "Письменный стол, 100 см, transparent",
+          "photos": [
+            "goods/9ccfc36f2972d8.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pisymenniy-stol--100-sm--transparent",
+          "specs": {
+            "Код на сайте AVIRO": "59511"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p4b1cc30c03",
+          "name": "Письменный стол MAKASSAR, 100 × 40 × 75 см, дерево шишам, natural (30148)",
+          "photos": [
+            "goods/420d01abf431e6.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pisymenniy-stol-makassar--100x40x75-sm--derevo-shisham--natural-30148",
+          "specs": {
+            "Размер": "100 × 40 × 75 см",
+            "Цвет": "natural",
+            "Код на сайте AVIRO": "59513"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p8da693af0f",
+          "name": "Офисная тумба GOA, 60 см, brown stone finish",
+          "photos": [
+            "goods/5232dc1205b8d0.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/ofisnaya-tumba-goa--60-sm--brown-stone-finish",
+          "specs": {
+            "Код на сайте AVIRO": "59138"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pbfd8b92cd3",
+          "name": "Письменный стол FAST TRADE, 140 см, white (high gloss)",
+          "photos": [
+            "goods/4e66620a4f9d53.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pisymenniy-stol-fast-trade--140-sm--white-high-gloss",
+          "specs": {
+            "Цвет": "white",
+            "Код на сайте AVIRO": "59146"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pd3cb0d97b5",
+          "name": "Письменный стол FAST TRADE, 160 см, white (high gloss)",
+          "photos": [
+            "goods/4e66620a4f9d53.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pisymenniy-stol-fast-trade--160-sm--white-high-gloss",
+          "specs": {
+            "Цвет": "white",
+            "Код на сайте AVIRO": "59148"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p2534925cb6",
+          "name": "Письменный стол MAKASSAR, 100 × 40 × 75 см, дерево шишам, natural (36330)",
+          "photos": [
+            "goods/65650cbe4fc1eb.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pisymenniy-stol-makassar--100x40x75-sm--derevo-shisham--natural-36330",
+          "specs": {
+            "Размер": "100 × 40 × 75 см",
+            "Цвет": "natural",
+            "Код на сайте AVIRO": "59168"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p17ac4d10c2",
+          "name": "Письменный стол HEMINGWAY, 90 см, natural",
+          "photos": [
+            "goods/b57031fecf460f.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/pisymenniy-stol-hemingway--90-sm--natural",
+          "specs": {
+            "Цвет": "natural",
+            "Код на сайте AVIRO": "59184"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p50b56c9d68",
+          "name": "Офисная тумба STUDIO, Oak",
+          "photos": [
+            "goods/d7bedf9cd59324.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/ofisnaya-tumba-studio--oak",
+          "specs": {
+            "Код на сайте AVIRO": "61020"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/mebely/indoor-mebely-/ofisnaya-mebely"
+    },
+    "paper": {
+      "title": "Аксессуары",
+      "default": "pfb0762797b",
+      "items": [
+        {
+          "id": "pfb0762797b",
+          "name": "Двусторонний информационный держатель Т-образной формы из оргстекла формата А5",
+          "photos": [
+            "goods/2000a4bc43d0ff.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/dvustoronniy-informacionniy-derzhately-t-obraznoy-formi-iz-orgstekla-formata-a5",
+          "specs": {
+            "Код на сайте AVIRO": "44900"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p8293c17010",
+          "name": "Шариковая ручка с синими чернилами, черная",
+          "photos": [
+            "goods/34e77539268802.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sharikovaya-ruchka-s-sinimi-chernilami--chernaya",
+          "specs": {
+            "Цвет": "черная",
+            "Код на сайте AVIRO": "48250"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/ofisnie-prinadlezhnosti-i-hoztovari/prinadlezhnosti-dlya-pisyma/ruchki-i-karandashi"
+    },
+    "reception": {
+      "title": "Для ресепшена",
+      "default": "p17d03a97c4",
+      "items": [
+        {
+          "id": "p17d03a97c4",
+          "name": "Звонок на ресепшене, хромированный",
+          "photos": [
+            "goods/7e6653291bb534.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/zvonok-na-resepshene--hromirovanniy",
+          "specs": {
+            "Код на сайте AVIRO": "47897"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/oborudovanie/dlya-recepcii-otelya/zvonok-nastolyniy-dlya-recepcii"
+    },
+    "conference": {
+      "title": "Банкетные стулья",
+      "default": "paf6c668638",
+      "items": [
+        {
+          "id": "paf6c668638",
+          "name": "Банкетный стул BANQUET CROWN ST на прочной стальной раме, черный",
+          "photos": [
+            "goods/3dab7591a12a58.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/banketniy-stul-banquet-crown-st-na-prochnoy-stalynoy-rame--cherniy",
+          "specs": {
+            "Цвет": "черный",
+            "Код на сайте AVIRO": "48779"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pf1c549d925",
+          "name": "Банкетный стул BANQUET CROWN ST на прочной стальной раме, карамельный цвет",
+          "photos": [
+            "goods/7394e413bb4e15.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/banketniy-stul-banquet-crown-st-na-prochnoy-stalynoy-rame--karramelyniy-cvet",
+          "specs": {
+            "Цвет": "карамельный",
+            "Код на сайте AVIRO": "48780"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pe2ed1750e9",
+          "name": "Банкетный стул BANQUET CROWN ST на прочной стальной раме, серебряный цвет",
+          "photos": [
+            "goods/1955ea8d03dab8.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/banketniy-stul-banquet-crown-st-na-prochnoy-stalynoy-rame--serebryaniy-cvet",
+          "specs": {
+            "Код на сайте AVIRO": "48782"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p4e24331c26",
+          "name": "Банкетный стул BANQUET CROWN ST на прочной стальной раме, серый",
+          "photos": [
+            "goods/77f0c3be27fa67.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/banketniy-stul-banquet-crown-st-na-prochnoy-stalynoy-rame--seriy",
+          "specs": {
+            "Код на сайте AVIRO": "48783"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p9910165a8c",
+          "name": "Банкетный огнеупорные стул BANQUET CROWN FR на прочной стальной раме, красный",
+          "photos": [
+            "goods/4df0d771e28368.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/banketniy-ogneupornie-stul-banquet-crown-fr-na-prochnoy-stalynoy-rame--krasniy",
+          "specs": {
+            "Код на сайте AVIRO": "48784"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p99a61d7b34",
+          "name": "Банкетный огнеупорные стул BANQUET CROWN FR на прочной стальной раме, синий",
+          "photos": [
+            "goods/d4cf9f63e955a4.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/banketniy-ogneupornie-stul-banquet-crown-fr-na-prochnoy-stalynoy-rame--siniy",
+          "specs": {
+            "Код на сайте AVIRO": "48785"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p141b0ee659",
+          "name": "Банкетный огнеупорные стул BANQUET CROWN FR на прочной стальной раме, серебряный цвет",
+          "photos": [
+            "goods/6364486944067c.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/banketniy-ogneupornie-stul-banquet-crown-fr-na-prochnoy-stalynoy-rame--serebryaniy-cvet",
+          "specs": {
+            "Код на сайте AVIRO": "48786"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pa0c9936e9e",
+          "name": "Банкетный огнеупорные стул BANQUET CROWN FR на прочной стальной раме, серый",
+          "photos": [
+            "goods/e3f774660798a4.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/banketniy-ogneupornie-stul-banquet-crown-fr-na-prochnoy-stalynoy-rame--seriy",
+          "specs": {
+            "Код на сайте AVIRO": "48787"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p9a5ba47675",
+          "name": "Банкетный огнеупорные стул BANQUET CROWN FR на прочной стальной раме, бежевый",
+          "photos": [
+            "goods/4076a16c1fe7b8.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/banketniy-ogneupornie-stul-banquet-crown-fr-na-prochnoy-stalynoy-rame--bezheviy",
+          "specs": {
+            "Код на сайте AVIRO": "48788"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pdffeed959c",
+          "name": "Банкетный огнеупорные стул BANQUET CROWN FR на прочной стальной раме, серый",
+          "photos": [
+            "goods/dbce0686fb0015.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/banketniy-ogneupornie-stul-banquet-crown-fr-na-prochnoy-stalynoy-rame--seriy-48789",
+          "specs": {
+            "Код на сайте AVIRO": "48789"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pc6ce1f108c",
+          "name": "Банкетный огнеупорные стул BANQUET CROWN FR на прочной стальной раме, красный",
+          "photos": [
+            "goods/d75a5533c56255.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/banketniy-ogneupornie-stul-banquet-crown-fr-na-prochnoy-stalynoy-rame--krasniy-48790",
+          "specs": {
+            "Код на сайте AVIRO": "48790"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p79a6762f6b",
+          "name": "Стул для конференций CLASSIC, на прочной стальной раме, черный",
+          "photos": [
+            "goods/43698db9beabb9.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/stul-dlya-konferenciy-classic--na-prochnoy-stalynoy-rame--cherniy",
+          "specs": {
+            "Цвет": "черный",
+            "Код на сайте AVIRO": "48813"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p91457f4133",
+          "name": "Стул для конференций CLASSIC, на прочной стальной раме, синий",
+          "photos": [
+            "goods/ff83494645e65c.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/stul-dlya-konferenciy-classic--na-prochnoy-stalynoy-rame--siniy",
+          "specs": {
+            "Код на сайте AVIRO": "48814"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p57456623b5",
+          "name": "Стул для конференций CLASSIC, на прочной стальной раме, темно-серый",
+          "photos": [
+            "goods/627eb455ce3372.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/stul-dlya-konferenciy-classic--na-prochnoy-stalynoy-rame--temno-seriy",
+          "specs": {
+            "Цвет": "темно-серый",
+            "Код на сайте AVIRO": "48815"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pc389fd8a6a",
+          "name": "Стул для конференций CLASSIC, на прочной стальной раме, красный",
+          "photos": [
+            "goods/54bb98fa9e5365.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/stul-dlya-konferenciy-classic--na-prochnoy-stalynoy-rame--krasniy",
+          "specs": {
+            "Код на сайте AVIRO": "48816"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/mebely/indoor-mebely-/stulyya-dlya-banketov-i-konferenciy"
+    },
+    "machines": {
+      "title": "Кофемашины",
+      "default": "pfa9c1279da",
+      "items": [
+        {
+          "id": "pfa9c1279da",
+          "name": "Эспрессо-машина MILANO, black/silver, 700 мл, давление 19 бар",
+          "photos": [
+            "goods/859a4d8de0907d.jpg",
+            "goods/b66cbdc2e102bc.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/espresso-mashina-milano--blacksilver--700-ml--davlenie-19-bar",
+          "specs": {
+            "Мощность": "1300 Вт",
+            "Ёмкость": "700 мл",
+            "Давление": "19 бар",
+            "Артикул": "AEMILANONCBS",
+            "Объём": "700 мл",
+            "Цвет": "black/silver"
+          },
+          "scene": "mini"
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/spalynya/kofe/kofemashini"
+    },
+    "capsules": {
+      "title": "Капсулы",
+      "default": "p2c34c95c2f",
+      "items": [
+        {
+          "id": "p2c34c95c2f",
+          "name": "Кофейные капсулы BELMIO ESPRESSO FORTISSIMO, в упаковке по 10 шт.",
+          "photos": [
+            "goods/ac05bd3879f60e.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kofeynie-kapsuli-belmio-espresso-fortissimo--v-upakovke-po-10-sht-",
+          "specs": {
+            "Упаковка": "10 шт.",
+            "Код на сайте AVIRO": "43229"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p9cb5220681",
+          "name": "Кофейные капсулы BELMIO ESPRESSO DECAFFEINATO, в упаковке по 10 шт.",
+          "photos": [
+            "goods/5bbf652f08f148.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kofeynie-kapsuli-belmio-espresso-decaffeinato--v-upakovke-po-10-sht-",
+          "specs": {
+            "Упаковка": "10 шт.",
+            "Код на сайте AVIRO": "43230"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pe88a2dbc8c",
+          "name": "Кофейные капсулы BELMIO RISTRETTO, в упаковке по 10 шт.",
+          "photos": [
+            "goods/962db77839cb4a.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kofeynie-kapsuli-belmio-ristretto--v-upakovke-po-10-sht-",
+          "specs": {
+            "Упаковка": "10 шт.",
+            "Код на сайте AVIRO": "43231"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p2a9f75db76",
+          "name": "Кофейные капсулы BELMIO LUNGO FORTISSIMO, в упаковке по 10 шт.",
+          "photos": [
+            "goods/28adf323e64697.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kofeynie-kapsuli-belmio-lungo-fortissimo--v-upakovke-po-10-sht-",
+          "specs": {
+            "Упаковка": "10 шт.",
+            "Код на сайте AVIRO": "43232"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p723fd2a4ee",
+          "name": "Кофейные капсулы BELMIO COLOMBIA, в упаковке по 10 шт.",
+          "photos": [
+            "goods/f938b34fda55b8.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kofeynie-kapsuli-belmio-colombia--v-upakovke-po-10-sht-",
+          "specs": {
+            "Упаковка": "10 шт.",
+            "Код на сайте AVIRO": "43233"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/spalynya/kofe/kofeynie-kapsuli"
+    },
+    "kettles": {
+      "title": "Чайники",
+      "default": "p5e579b9e7c",
+      "items": [
+        {
+          "id": "p5e579b9e7c",
+          "name": "Чайник 0,7 литра ALFA, titanium, 1100 Вт",
+          "photos": [
+            "goods/c194661a29dd43.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/chaynik-0-7-litra-alfa--titanium--1100-w-vt",
+          "specs": {
+            "Объём": "0,7 л",
+            "Мощность": "1100 Вт",
+            "Цвет": "titanium",
+            "Код на сайте AVIRO": "44697"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p48cec642fa",
+          "name": "Чайник 0,7 литра ALFA, черный, 1100 Вт",
+          "photos": [
+            "goods/50f877abf1a8b7.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/chaynik-0-7-litra-alfa--cherniy--1100-w-vt",
+          "specs": {
+            "Объём": "0,7 л",
+            "Мощность": "1100 Вт",
+            "Цвет": "черный",
+            "Код на сайте AVIRO": "56843"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pf5235a2e59",
+          "name": "Чайник 0,6 литра ALEA, нержавеющая сталь, 1000 Вт",
+          "photos": [
+            "goods/b0bdbb4a36e0c2.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/chaynik-0-6-litra-alea--nerzhaveyushtaya-staly--1000-vt",
+          "specs": {
+            "Объём": "0,6 л",
+            "Мощность": "1000 Вт",
+            "Код на сайте AVIRO": "44459"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p4f7f7914a8",
+          "name": "Чайник 0,6 литра ALEA, черный, 1000 Вт",
+          "photos": [
+            "goods/eac87c5cc49265.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/chaynik-0-6-litra-alea--cherniy--1000-vt",
+          "specs": {
+            "Объём": "0,6 л",
+            "Мощность": "1000 Вт",
+            "Цвет": "черный",
+            "Код на сайте AVIRO": "47727"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pa34aea7f97",
+          "name": "Чайник 0,6 литра ALEA, белый, 1000 Вт",
+          "photos": [
+            "goods/75ec8dcbdbcd8b.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/chaynik-0-6-litra-alea--beliy--1000-vt",
+          "specs": {
+            "Объём": "0,6 л",
+            "Мощность": "1000 Вт",
+            "Цвет": "белый",
+            "Код на сайте AVIRO": "48000"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p654ce4a531",
+          "name": "Чайник GEISHA 0,6 литра, черный, 1350 Вт",
+          "photos": [
+            "goods/66a0521fcefdb4.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/chaynik-geisha-0-6-litra--cherniy--1350-vt",
+          "specs": {
+            "Объём": "0,6 л",
+            "Мощность": "1350 Вт",
+            "Цвет": "черный",
+            "Код на сайте AVIRO": "44376"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/spalynya/oborudovanie-12/chayniki-dlya-gostinic"
+    },
+    "paper-towels": {
+      "title": "Бумажные салфетки",
+      "default": "p665d2c89e1",
+      "items": [
+        {
+          "id": "p665d2c89e1",
+          "name": "Бумажные салфетки ПРЯМОУГОЛЬНИК, 2 слоя, 100 листов",
+          "photos": [
+            "goods/654d0168855643.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/bumazhnie-salfetki-pryamougolynik--2-sloya--100-listov",
+          "specs": {
+            "Упаковка": "100 листов",
+            "Код на сайте AVIRO": "47623"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p9726cd292c",
+          "name": "Бумажные салфетки КУБ, 2 слоя, 80 листов",
+          "photos": [
+            "goods/f7b4e88080f912.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/bumazhnie-salfetki-kub--2-sloya--80-listov",
+          "specs": {
+            "Упаковка": "80 листов",
+            "Код на сайте AVIRO": "47625"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pbf3fec32a4",
+          "name": "Бумажные полотенца Z-type, 2 слоя, 150 листов, размер листа 20,5 × 23,5 см",
+          "photos": [
+            "goods/0c36bb1b8dee90.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/bumazhnie-polotenca-z-type--2-sloya--150-listov--razmer-lista-20-5-x-23-5-sm",
+          "specs": {
+            "Упаковка": "150 листов",
+            "Размер": "20,5 × 23,5 см",
+            "Код на сайте AVIRO": "50618"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p9504232746",
+          "name": "Бумажные полотенца AMOOS BIG ROLL, 2 слоя, 364 листов, длина 91 m",
+          "photos": [
+            "goods/899c8f31a63145.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/bumazhnie-polotenca-amoos-big-roll--2-sloya--364-listov--dlina-91-m",
+          "specs": {
+            "Упаковка": "364 листов",
+            "Код на сайте AVIRO": "40595"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pc7c7938b15",
+          "name": "Бумажные полотенца синего цвета BOBBINA BLU, 3 слоя, 800 листов, длина 192 m, 2 рулона",
+          "photos": [
+            "goods/98bd11b7a5279f.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/bumazhnie-polotenca-sinego-cveta-bobbina-blu--3-sloya--800-listov--dlina-192-m--2-rulona",
+          "specs": {
+            "Упаковка": "800 листов",
+            "Код на сайте AVIRO": "49159"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/ofisnie-prinadlezhnosti-i-hoztovari/hozyaystvennie-tovari/bumazhnie-salfetki-i-polotenca"
+    },
+    "napkins": {
+      "title": "Салфетки",
+      "default": "p3c270c6f3a",
+      "items": [
+        {
+          "id": "p3c270c6f3a",
+          "name": "Салфетка 50 × 50 см, с декоративной кромкой, 100% хлопок, белая, 2 сшитых края",
+          "photos": [
+            "goods/d1e9910e7525df.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/salfetka-50x50-sm--s-dekorativnoy-kromkoy--100-hlopok--belaya--2-sshitih-kraya",
+          "specs": {
+            "Размер": "50 × 50 см",
+            "Состав": "100% хлопок",
+            "Цвет": "белая",
+            "Код на сайте AVIRO": "47790"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p9957d94bb1",
+          "name": "Салфетка 50 × 50 см, с декоративной кромкой, 100% хлопок, белая, 4 сшитых края",
+          "photos": [
+            "goods/b225cc64baddc9.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/salfetka-50x50-sm--s-dekorativnoy-kromkoy--100-hlopok--belaya--4-sshitih-kraya",
+          "specs": {
+            "Размер": "50 × 50 см",
+            "Состав": "100% хлопок",
+            "Цвет": "белая",
+            "Код на сайте AVIRO": "47793"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p8fb02b84cd",
+          "name": "Салфетка 50 × 50 см, NAPPA 50/50 (blanco), декоративный уголок 2 см",
+          "photos": [
+            "goods/b0ae1df6af0e24.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/salfetka-50x50-sm--nappa-5050-blanco--dekorativniy-ugolok-2-sm-43664",
+          "specs": {
+            "Размер": "50 × 50 см",
+            "Код на сайте AVIRO": "43664"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pc4a21e680f",
+          "name": "Салфетка 50 × 50 см, FIESTA (ivory), стандартные края",
+          "photos": [
+            "goods/8e2c6f602a83da.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/salfetka-50x50-sm--fiesta-ivory--standartnie-kraya-48385",
+          "specs": {
+            "Размер": "50 × 50 см",
+            "Код на сайте AVIRO": "48385"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p714c5337be",
+          "name": "Салфетка 40 × 40 см, FIESTA (red), стандартные края",
+          "photos": [
+            "goods/bb21307e5032fe.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/salfetka-40x40-sm--fiesta-red--standartnie-kraya-47989",
+          "specs": {
+            "Размер": "40 × 40 см",
+            "Код на сайте AVIRO": "47989"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p35857d0b87",
+          "name": "Салфетка 40 × 40 см, FIESTA (mouse), стандартные края",
+          "photos": [
+            "goods/153aa1ef47264e.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/salfetka-40x40-sm--fiesta-mouse--standartnie-kraya-47986",
+          "specs": {
+            "Размер": "40 × 40 см",
+            "Код на сайте AVIRO": "47986"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p84f90b6beb",
+          "name": "Салфетка 45 × 45 см, FIESTA (white), стандартные края",
+          "photos": [
+            "goods/808c0c0d5cd2cb.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/salfetka-45x45-sm--fiesta-white--standartnie-kraya-48041",
+          "specs": {
+            "Размер": "45 × 45 см",
+            "Код на сайте AVIRO": "48041"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p12071f1201",
+          "name": "Салфетка 50 × 50 см, FIESTA (white), стандартные края",
+          "photos": [
+            "goods/808c0c0d5cd2cb.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/salfetka-50x50-sm--fiesta-white--standartnie-kraya-47784",
+          "specs": {
+            "Размер": "50 × 50 см",
+            "Код на сайте AVIRO": "47784"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/restoran/salfetki/in-house-salfetki"
+    },
+    "cloth": {
+      "title": "Скатерти",
+      "default": "p5ceef8796e",
+      "items": [
+        {
+          "id": "p5ceef8796e",
+          "name": "Скатерть 140 × 140 см, PARIS 50/50, белая (blanco), станд.",
+          "photos": [
+            "goods/d603cc836919d8.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/skaterty-140x140-sm--paris-5050--belaya-blanco--stand--45483",
+          "specs": {
+            "Артикул": "PAR5001G140140N1",
+            "Размер": "140 × 140 см",
+            "Цвет": "белая"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pa9dff1a191",
+          "name": "Скатерть 150 × 220 см, PARIS 50/50, белая (blanco), станд.",
+          "photos": [
+            "goods/d603cc836919d8.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/skaterty-150x220-sm--paris-5050--belaya-blanco--stand--45258",
+          "specs": {
+            "Размер": "150 × 220 см",
+            "Цвет": "белая",
+            "Код на сайте AVIRO": "45258"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/restoran/skaterti-i-dorozhki-na-stol/in-house-skaterti-i-dorozhki-na-stol"
+    },
+    "lamps": {
+      "title": "Лампы",
+      "default": "pc7fca43625",
+      "items": [
+        {
+          "id": "pc7fca43625",
+          "name": "Настольная лампа STROLL с регулируемой яркостью, перезаряжаемая, матово-белая (сенсорное управление)",
+          "photos": [
+            "goods/036194ef04f704.jpg",
+            "goods/6344c1f9f8064f.jpg",
+            "goods/de7f48ab5fe326.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/nastolynaya-lampa-stroll-s-reguliruemoy-yarkostyyu--perezaryazhaemaya--matovo-belaya-sensornoe-upravlenie",
+          "specs": {
+            "Размер": "8.7 × 30.5 × 10 см",
+            "Мощность": "3W",
+            "Материал": "ALUMINIUM - PC - ABS",
+            "Артикул": "ACBS8218030B",
+            "Яркость": "Регулируемая"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pa32ee1db59",
+          "name": "Настольная лампа STROLL с регулируемой яркостью, перезаряжаемая, песочно-коричневая (сенсорное управление)",
+          "photos": [
+            "goods/682506a94f0bd4.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/nastolynaya-lampa-stroll-s-reguliruemoy-yarkostyyu--perezaryazhaemaya--pesochno-korichnevaya-sensornoe-upravlenie",
+          "specs": {
+            "Цвет": "песочно-коричневая",
+            "Яркость": "Регулируемая",
+            "Код на сайте AVIRO": "40226"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pf925b328ef",
+          "name": "Настольная лампа STROLL с регулируемой яркостью, перезаряжаемая, серо-зелёная (сенсорное управление)",
+          "photos": [
+            "goods/5b6cea4bf7afa3.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/nastolynaya-lampa-stroll-s-reguliruemoy-yarkostyyu--perezaryazhaemaya--sero-zelionaya-sensornoe-upravlenie",
+          "specs": {
+            "Яркость": "Регулируемая",
+            "Код на сайте AVIRO": "40227"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p21624c6f21",
+          "name": "Настольная лампа ASAHI с регулируемой яркостью, перезаряжаемая, белая (сенсорное управление)",
+          "photos": [
+            "goods/1de698fcc6488c.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/nastolynaya-lampa-asahi-s-reguliruemoy-yarkostyyu--perezaryazhaemaya--belaya-sensornoe-upravlenie",
+          "specs": {
+            "Цвет": "белая",
+            "Яркость": "Регулируемая",
+            "Код на сайте AVIRO": "40228"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p4aa50c4faf",
+          "name": "Настольная лампа STROLL с регулируемой яркостью, перезаряжаемая, песочного цвета (сенсорное управление)",
+          "photos": [
+            "goods/cb43333ac3bb4d.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/nastolynaya-lampa-stroll-s-reguliruemoy-yarkostyyu--perezaryazhaemaya--pesochnogo-cveta-sensornoe-upravlenie",
+          "specs": {
+            "Яркость": "Регулируемая",
+            "Код на сайте AVIRO": "43606"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p5d41c86825",
+          "name": "Настольная лампа STROLL с регулируемой яркостью, перезаряжаемая, бледно-зелёная (сенсорное управление)",
+          "photos": [
+            "goods/1f2beceda76b33.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/nastolynaya-lampa-stroll-s-reguliruemoy-yarkostyyu--perezaryazhaemaya--bledno-zelionaya-sensornoe-upravlenie",
+          "specs": {
+            "Яркость": "Регулируемая",
+            "Код на сайте AVIRO": "43607"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p04ac0c72a8",
+          "name": "Комплект для зарядки нескольких устройств Stroll, черный",
+          "photos": [
+            "goods/44602b979b0c88.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/komplekt-dlya-zaryadki-neskolykih-ustroystv-stroll--cherniy",
+          "specs": {
+            "Цвет": "черный",
+            "Код на сайте AVIRO": "43937"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/restoran/oborudovanie-146/lampi"
+    },
+    "cutlery": {
+      "title": "Столовые приборы",
+      "default": "pca9f721378",
+      "items": [
+        {
+          "id": "pca9f721378",
+          "name": "Ложка для эспрессо LIMA",
+          "photos": [
+            "goods/540f5a8e5886de.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/lozhka-dlya-espresso-lima-43674",
+          "specs": {
+            "Серия": "LIMA",
+            "Код на сайте AVIRO": "43674"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p37efff0ffa",
+          "name": "Ложка коктейльная LIMA",
+          "photos": [
+            "goods/ab8f7b3d154ca0.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/lozhka-kokteylynaya-lima--43671",
+          "specs": {
+            "Серия": "LIMA",
+            "Код на сайте AVIRO": "43671"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p698826ff9e",
+          "name": "Вилка для закусок LIMA",
+          "photos": [
+            "goods/f09d0d0e7112a4.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/vilka-dlya-zakusok-lima--43672",
+          "specs": {
+            "Серия": "LIMA",
+            "Код на сайте AVIRO": "43672"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pefd9a6e5ce",
+          "name": "Чайная ложка LIMA",
+          "photos": [
+            "goods/02c10500df195e.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/chaynaya-lozhka-lima--43673",
+          "specs": {
+            "Серия": "LIMA",
+            "Код на сайте AVIRO": "43673"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p104f0b6bd6",
+          "name": "Ложка для коктейлей / лонгдринков LIMA",
+          "photos": [
+            "goods/85854c59c708e3.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/lozhka-dlya-kokteyley--longdrinkov-lima-43683",
+          "specs": {
+            "Серия": "LIMA",
+            "Код на сайте AVIRO": "43683"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p70ce63e650",
+          "name": "Ложка столовая LIMA",
+          "photos": [
+            "goods/9f25a804d130b7.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/lozhka-stolovaya-lima--43676",
+          "specs": {
+            "Серия": "LIMA",
+            "Код на сайте AVIRO": "43676"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p0ce99a67df",
+          "name": "Вилка настольная LIMA",
+          "photos": [
+            "goods/9de0df87c783c6.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/vilka-nastolynaya-lima--43669",
+          "specs": {
+            "Серия": "LIMA",
+            "Код на сайте AVIRO": "43669"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p8d861e1e1d",
+          "name": "Нож столовый LIMA",
+          "photos": [
+            "goods/bcac00a54a14fd.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/nozh-stoloviy-lima--43677",
+          "specs": {
+            "Серия": "LIMA",
+            "Код на сайте AVIRO": "43677"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p4f3d52c075",
+          "name": "Вилка для салата LIMA",
+          "photos": [
+            "goods/df9c19ab5a3d13.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/vilka-dlya-salata-lima--43690",
+          "specs": {
+            "Серия": "LIMA",
+            "Код на сайте AVIRO": "43690"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pba2546007b",
+          "name": "Ложка для салата LIMA",
+          "photos": [
+            "goods/5012b02623eabb.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/lozhka-dlya-salata-lima--43691",
+          "specs": {
+            "Серия": "LIMA",
+            "Код на сайте AVIRO": "43691"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/restoran/stolovie-pribori/in-house-kollekciya"
+    },
+    "kitchen": {
+      "title": "Кухонный текстиль",
+      "default": "p47239dde90",
+      "items": [
+        {
+          "id": "p47239dde90",
+          "name": "Кухонное полотенце VARNA, 50 × 77 см, белое с красной полосой",
+          "photos": [
+            "goods/f8ba7eac1bb3f8.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kuhonnoe-polotence-varna--50x77-sm--beloe-s-krasnoy-polosoy",
+          "specs": {
+            "Размер": "50 × 77 см",
+            "Код на сайте AVIRO": "47430"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pe7fc5ab30b",
+          "name": "Вафельное кухонное полотенце 50 × 70 см",
+          "photos": [
+            "goods/7d871b4f86a585.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/vafelynoe-kuhonnoe-polotence-50x70-sm--beloe-47478",
+          "specs": {
+            "Размер": "50 × 70 см",
+            "Код на сайте AVIRO": "47478"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p6fa586603e",
+          "name": "Кухонное полотенце LINNEN, 50 × 70 см, 55% лен / 45% хлопок, белое с красными квадратами",
+          "photos": [
+            "goods/7ed1e5b4827fdd.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kuhonnoe-polotence-linnen--50x70-sm--55-len--45-hlopok--beloe-s-krasnimi-kvadratami",
+          "specs": {
+            "Размер": "50 × 70 см",
+            "Код на сайте AVIRO": "48025"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/restoran/kuhonnie-polotenca"
+    },
+    "aprons": {
+      "title": "Фартуки",
+      "default": "p6c07e2c53b",
+      "items": [
+        {
+          "id": "p6c07e2c53b",
+          "name": "Фартук, Colours Short, 60 × 33 см",
+          "photos": [
+            "goods/985c7220529a51.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuk--colours-short--60x33cm---black--onesize-57822",
+          "specs": {
+            "Размер": "60 × 33 см",
+            "Код на сайте AVIRO": "57822"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pa64781071c",
+          "name": "Фартук, Bib Short, 50 × 70 см, Colours | PR151 - dark grey, onesize",
+          "photos": [
+            "goods/71e47fc79812bf.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuk--bib-short--50x70cm--colours--pr151---dark-grey--onesize-57820",
+          "specs": {
+            "Размер": "50 × 70 см",
+            "Код на сайте AVIRO": "57820"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p00cb46392b",
+          "name": "Фартуки с грудкой, 86 × 72 см, | PR154",
+          "photos": [
+            "goods/316f798d265059.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuki-s-grudkoy--86x72cm---pr154---dark-grey--onesize-45527",
+          "specs": {
+            "Размер": "86 × 72 см",
+            "Код на сайте AVIRO": "45527"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pfbaf5d258f",
+          "name": "Фартуки с грудкой, 86 × 72 см, | PR154",
+          "photos": [
+            "goods/041d75b3ba2f3a.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuki-s-grudkoy--86x72cm---pr154---black--onesize-45526",
+          "specs": {
+            "Размер": "86 × 72 см",
+            "Код на сайте AVIRO": "45526"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pd67c746bb8",
+          "name": "Фартуки с грудкой, Edgar | NEOBLUE",
+          "photos": [
+            "goods/dee96ad3f49327.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuki-s-grudkoy--edgar--neoblue---deep-black--onesize-58050",
+          "specs": {
+            "Код на сайте AVIRO": "58050"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/rabochaya-odezhda/in-house-rabochaya-odezhda/in-house-fartuki"
+    },
+    "seats": {
+      "title": "Стулья",
+      "default": "pde8190a471",
+      "items": [
+        {
+          "id": "pde8190a471",
+          "name": "Стул NOBLESSE, beige",
+          "photos": [
+            "goods/b119358b138bd3.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/stul-noblesse--beige",
+          "specs": {
+            "Цвет": "beige",
+            "Код на сайте AVIRO": "63462"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p30715765ac",
+          "name": "Стул NOBLESSE, grey",
+          "photos": [
+            "goods/ffff3db17fa817.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/stul-noblesse--grey",
+          "specs": {
+            "Цвет": "grey",
+            "Код на сайте AVIRO": "63464"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p519c1a5097",
+          "name": "Стул MODENA, taupe",
+          "photos": [
+            "goods/eb6f72d77a417f.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/stul-modena--taupe",
+          "specs": {
+            "Цвет": "taupe",
+            "Код на сайте AVIRO": "60390"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p68b2fda555",
+          "name": "Стул MAKASSAR, 45 × 45 × 100 см, natural",
+          "photos": [
+            "goods/3be2685cfd5155.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/stul-makassar--45x45x100-sm--natural",
+          "specs": {
+            "Размер": "45 × 45 × 100 см",
+            "Цвет": "natural",
+            "Код на сайте AVIRO": "59463"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p376774e15c",
+          "name": "Стул JAKARTA, 95 см, colourful",
+          "photos": [
+            "goods/d8b26cc2ddca8c.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/stul-jakarta--95-sm--colourful",
+          "specs": {
+            "Код на сайте AVIRO": "59475"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p7fd891a07a",
+          "name": "Стул CASA",
+          "photos": [
+            "goods/067cee8dd34b94.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/stul-casa",
+          "specs": {
+            "Код на сайте AVIRO": "59484"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p41696a9fa2",
+          "name": "Консольный стул SAMSON, grey",
+          "photos": [
+            "goods/305b1b46d5e2b5.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/konsolyniy-stul-samson--grey",
+          "specs": {
+            "Цвет": "grey",
+            "Код на сайте AVIRO": "59127"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pfec3efb47f",
+          "name": "Стул SCANDINAVIA MASTERPIECE, 50 × 55 × 85 см, white",
+          "photos": [
+            "goods/6460cdab11c7b9.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/stul-scandinavia-masterpiece--50x55x85-sm--white",
+          "specs": {
+            "Размер": "50 × 55 × 85 см",
+            "Цвет": "white",
+            "Код на сайте AVIRO": "59129"
+          },
+          "scene": ""
+        },
+        {
+          "id": "paae1f36c4e",
+          "name": "B-Стул SCANDINAVIA",
+          "photos": [
+            "goods/6460cdab11c7b9.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/b-stul-scandinavia",
+          "specs": {
+            "Код на сайте AVIRO": "59131"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p458ee3aa64",
+          "name": "Стул LAGOS, natural",
+          "photos": [
+            "goods/3b5c8167f53114.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/stul-lagos--natural",
+          "specs": {
+            "Цвет": "natural",
+            "Код на сайте AVIRO": "59133"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p276fc1d7b1",
+          "name": "Стул SCANDINAVIA MASTERPIECE, 50 × 60 × 85 см, синтетический материал, black",
+          "photos": [
+            "goods/6e6ff346630485.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/stul-scandinavia-masterpiece--50x60x85-sm--sinteticheskiy-material--black",
+          "specs": {
+            "Размер": "50 × 60 × 85 см",
+            "Цвет": "black",
+            "Код на сайте AVIRO": "59152"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p446ee3fae6",
+          "name": "Стул SCANDINAVIA MASTERPIECE, 50 × 60 × 85 см, black",
+          "photos": [
+            "goods/9b3a55b64ffc0d.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/stul-scandinavia-masterpiece--50x60x85-sm--black",
+          "specs": {
+            "Размер": "50 × 60 × 85 см",
+            "Цвет": "black",
+            "Код на сайте AVIRO": "59154"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/mebely/indoor-mebely-/stulyya"
+    },
+    "fiesta": {
+      "title": "Салфетки Fiesta",
+      "default": "p6db41f76db",
+      "items": [
+        {
+          "id": "p6db41f76db",
+          "name": "Cалфетка 40 × 40 см, FIESTA (beige), стандартный угол",
+          "photos": [
+            "goods/45b2d5bb9511c6.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/calfetka-40x40-sm--fiesta-beige--standartniy-ugol",
+          "specs": {
+            "Размер": "40 × 40 см",
+            "Код на сайте AVIRO": "48381"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p749a8f65c6",
+          "name": "Cалфетка 40 × 40 см, FIESTA (sand), стандартный угол",
+          "photos": [
+            "goods/f5985baa82e533.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/calfetka-40x40-sm--fiesta-sand--standartniy-ugol",
+          "specs": {
+            "Размер": "40 × 40 см",
+            "Код на сайте AVIRO": "47997"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p165d5a0bf2",
+          "name": "Cалфетка 40 × 40 см, FIESTA (pearl), стандартный угол",
+          "photos": [
+            "goods/f14cac4ab9dc71.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/calfetka-40x40-sm--fiesta-pearl--standartniy-ugol",
+          "specs": {
+            "Размер": "40 × 40 см",
+            "Код на сайте AVIRO": "48043"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pccfe25704e",
+          "name": "Cалфетка 40 × 40 см, FIESTA (camel), стандартный угол",
+          "photos": [
+            "goods/d24bf075bf6270.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/calfetka-40x40-sm--fiesta-camel--standartniy-ugol",
+          "specs": {
+            "Размер": "40 × 40 см",
+            "Код на сайте AVIRO": "48376"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p3ae2779dde",
+          "name": "Cалфетка 40 × 40 см, FIESTA (tobacco), стандартный угол",
+          "photos": [
+            "goods/7269b3cca5eacc.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/calfetka-40x40-sm--fiesta-tobacco--standartniy-ugol",
+          "specs": {
+            "Размер": "40 × 40 см",
+            "Код на сайте AVIRO": "48038"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p104d672bb2",
+          "name": "Cалфетка 40 × 40 см, FIESTA (maroon), стандартный угол",
+          "photos": [
+            "goods/bf7cc63d7947b1.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/calfetka-40x40-sm--fiesta-maroon--standartniy-ugol",
+          "specs": {
+            "Размер": "40 × 40 см",
+            "Код на сайте AVIRO": "47987"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pd0f98cbef1",
+          "name": "Cалфетка 40 × 40 см, FIESTA (black), стандартный угол",
+          "photos": [
+            "goods/d27fe5cc02b863.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/calfetka-40x40-sm--fiesta-black--standartniy-ugol",
+          "specs": {
+            "Размер": "40 × 40 см",
+            "Код на сайте AVIRO": "47990"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p43da27ad57",
+          "name": "Салфетка 50 × 50 см, FIESTA (ivory), стандартные края",
+          "photos": [
+            "goods/8e2c6f602a83da.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/salfetka-50x50-sm--fiesta-ivory--standartnie-kraya",
+          "specs": {
+            "Размер": "50 × 50 см",
+            "Код на сайте AVIRO": "48384"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p5fba067c72",
+          "name": "Cалфетка 45 × 45 см, FIESTA (sand), стандартный угол",
+          "photos": [
+            "goods/f5985baa82e533.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/calfetka-45x45-sm--fiesta-sand--standartniy-ugol",
+          "specs": {
+            "Размер": "45 × 45 см",
+            "Код на сайте AVIRO": "48375"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p610b0c2cab",
+          "name": "Cалфетка 45 × 45 см, FIESTA (ficelle), стандартный угол",
+          "photos": [
+            "goods/9ed4af6cf16e7d.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/calfetka-45x45-sm--fiesta-ficelle--standartniy-ugol",
+          "specs": {
+            "Размер": "45 × 45 см",
+            "Код на сайте AVIRO": "48380"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p5a31207db1",
+          "name": "Cалфетка 45 × 45 см, FIESTA (beige), стандартный угол",
+          "photos": [
+            "goods/45b2d5bb9511c6.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/calfetka-45x45-sm--fiesta-beige--standartniy-ugol",
+          "specs": {
+            "Размер": "45 × 45 см",
+            "Код на сайте AVIRO": "48382"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p665f0219eb",
+          "name": "Cалфетка 45 × 45 см, FIESTA (ivory), стандартный угол",
+          "photos": [
+            "goods/8e2c6f602a83da.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/calfetka-45x45-sm--fiesta-ivory--standartniy-ugol",
+          "specs": {
+            "Размер": "45 × 45 см",
+            "Код на сайте AVIRO": "48383"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p18c99a15fa",
+          "name": "Cалфетка 45 × 45 см, FIESTA (tobacco), стандартный угол",
+          "photos": [
+            "goods/7269b3cca5eacc.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/calfetka-45x45-sm--fiesta-tobacco--standartniy-ugol",
+          "specs": {
+            "Размер": "45 × 45 см",
+            "Код на сайте AVIRO": "48370"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pdf2a808374",
+          "name": "Cалфетка 45 × 45 см, FIESTA (camel), стандартный угол",
+          "photos": [
+            "goods/d24bf075bf6270.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/calfetka-45x45-sm--fiesta-camel--standartniy-ugol",
+          "specs": {
+            "Размер": "45 × 45 см",
+            "Код на сайте AVIRO": "48377"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p49d41744d9",
+          "name": "Cалфетка 40 × 40 см, FIESTA (ivory), стандартный угол",
+          "photos": [
+            "goods/8e2c6f602a83da.png"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/calfetka-40x40-sm--fiesta-ivory--standartniy-ugol",
+          "specs": {
+            "Размер": "40 × 40 см",
+            "Код на сайте AVIRO": "47991"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/restoran/salfetki/salfetki-fiesta"
+    },
+    "trays": {
+      "title": "Подносы",
+      "default": "p7e0cbec1b6",
+      "items": [
+        {
+          "id": "p7e0cbec1b6",
+          "name": "Поднос для еды MINI SQUARE",
+          "photos": [
+            "goods/b47b1fbc21332e.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podnos-dlya-edi-mini-square--avorio-chiaro",
+          "specs": {
+            "Модель": "MINI SQUARE",
+            "Код на сайте AVIRO": "50834"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p29a18dc8d4",
+          "name": "Поднос для еды MINI TRIANGULAR",
+          "photos": [
+            "goods/bd84eff1c0f9e1.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podnos-dlya-edi-mini-triangular--avorio-chiaro",
+          "specs": {
+            "Модель": "MINI TRIANGULAR",
+            "Код на сайте AVIRO": "50835"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p2239dc9026",
+          "name": "Поднос для еды PIZZA",
+          "photos": [
+            "goods/71d58d9af50e9f.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podnos-dlya-edi-pizza--bianco-puro",
+          "specs": {
+            "Модель": "PIZZA",
+            "Код на сайте AVIRO": "50798"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pd3244ff4a2",
+          "name": "Поднос для еды FAST - FOOD TRAY",
+          "photos": [
+            "goods/5cfad224f5326b.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podnos-dlya-edi-fast---food-tray--oro-glitter",
+          "specs": {
+            "Модель": "FAST - FOOD TRAY",
+            "Код на сайте AVIRO": "52605"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p45b54e4cb6",
+          "name": "Поднос для еды TRAPEZIUM FAST - FOOD",
+          "photos": [
+            "goods/24643440f05f57.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podnos-dlya-edi-trapezium-fast---food--turchese-pastello",
+          "specs": {
+            "Модель": "TRAPEZIUM FAST - FOOD",
+            "Код на сайте AVIRO": "50837"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p68361f4167",
+          "name": "Поднос для еды MINI PARTY",
+          "photos": [
+            "goods/d065f933fd58a9.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podnos-dlya-edi-mini-party--avorio-chiaro",
+          "specs": {
+            "Модель": "MINI PARTY",
+            "Код на сайте AVIRO": "50836"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pb17051e81c",
+          "name": "Поднос для еды CAFETERIA ERGONOMIC",
+          "photos": [
+            "goods/f44612aa2b00aa.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podnos-dlya-edi-cafeteria-ergonomic--bianco-puro",
+          "specs": {
+            "Модель": "CAFETERIA ERGONOMIC",
+            "Код на сайте AVIRO": "50831"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p5e559832b8",
+          "name": "Поднос для еды CAFETERIA",
+          "photos": [
+            "goods/e2385f5a129503.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podnos-dlya-edi-cafeteria--alluminio-grigiastro",
+          "specs": {
+            "Модель": "CAFETERIA",
+            "Код на сайте AVIRO": "50827"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p235f3dc568",
+          "name": "Поднос для еды GASTRONORM ERGONOMIC TRAY",
+          "photos": [
+            "goods/d156e33543c709.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podnos-dlya-edi-gastronorm-ergonomic-tray--bianco-papiro",
+          "specs": {
+            "Модель": "GASTRONORM ERGONOMIC TRAY",
+            "Код на сайте AVIRO": "50832"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p18dee4db47",
+          "name": "Поднос для еды TRAPEZIUM GASTRONORM",
+          "photos": [
+            "goods/9205bd44c7a7a1.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podnos-dlya-edi-trapezium-gastronorm--bianco-papiro",
+          "specs": {
+            "Модель": "TRAPEZIUM GASTRONORM",
+            "Код на сайте AVIRO": "50838"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pc9fa684e1f",
+          "name": "Поднос для еды GASTRONORM",
+          "photos": [
+            "goods/f468f679a0080f.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podnos-dlya-edi-gastronorm--bianco-puro",
+          "specs": {
+            "Модель": "GASTRONORM",
+            "Код на сайте AVIRO": "50828"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p39e806443d",
+          "name": "Поднос для еды EURONORM ERGONOMIC",
+          "photos": [
+            "goods/91036380cb7ad0.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podnos-dlya-edi-euronorm-ergonomic--avorio-chiaro",
+          "specs": {
+            "Модель": "EURONORM ERGONOMIC",
+            "Код на сайте AVIRO": "50833"
+          },
+          "scene": ""
+        },
+        {
+          "id": "paa58325aee",
+          "name": "Поднос для еды EURONORM",
+          "photos": [
+            "goods/d35b7524c6ee0a.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podnos-dlya-edi-euronorm--balta-bianco-puro",
+          "specs": {
+            "Модель": "EURONORM",
+            "Код на сайте AVIRO": "50829"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/restoran/oborudovanie-146/podnosi-dlya-edi"
+    },
+    "chefs": {
+      "title": "Поварские куртки",
+      "default": "p36ebe2ec2f",
+      "items": [
+        {
+          "id": "p36ebe2ec2f",
+          "name": "Куртка поварская, INOX, длинные рукава",
+          "photos": [
+            "goods/651e7669168d62.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kurtka-povarskaya--inox-0-xs--dlinnie-rukava--belaya",
+          "specs": {
+            "Рукава": "длинные",
+            "Код на сайте AVIRO": "46855"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p9b8b25a6ce",
+          "name": "Куртка поварская, INOX, короткие рукава",
+          "photos": [
+            "goods/38ec47a0135b91.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kurtka-povarskaya--inox-0-xs--korotkie-rukava--belaya",
+          "specs": {
+            "Рукава": "короткие",
+            "Код на сайте AVIRO": "46859"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pd097c80678",
+          "name": "Куртка поварская, INOX, длинные рукава",
+          "photos": [
+            "goods/fde9eacfc56696.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kurtka-povarskaya--inox-0-xs--dlinnie-rukava--chernaya",
+          "specs": {
+            "Рукава": "длинные",
+            "Код на сайте AVIRO": "46857"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p6d878fdf87",
+          "name": "Куртка поварская, INOX, короткие рукава",
+          "photos": [
+            "goods/eeb4aab3717259.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/kurtka-povarskaya--inox-0-xs--korotkie-rukava--chernaya",
+          "specs": {
+            "Рукава": "короткие",
+            "Код на сайте AVIRO": "46861"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/rabochaya-odezhda/dlya-povarov/kurtki-ot-shef-povara-unisex"
+    },
+    "ties": {
+      "title": "Фартуки и завязки",
+      "default": "peb89aa7851",
+      "items": [
+        {
+          "id": "peb89aa7851",
+          "name": "Завязки для фартука, Swap and Pop",
+          "photos": [
+            "goods/5fc0a0c7ad3b22.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/zavyazki-dlya-fartuka--swap-and-pop--pink--onesize",
+          "specs": {
+            "Код на сайте AVIRO": "56816"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pe5785ffaac",
+          "name": "Фартук, Colours Short, 60 × 33 см",
+          "photos": [
+            "goods/7b100319bda0e9.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuk--colours-short--60x33cm--olive--onesize",
+          "specs": {
+            "Размер": "60 × 33 см",
+            "Код на сайте AVIRO": "56813"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p343285909e",
+          "name": "Фартук с грудкой, Swap and Pop",
+          "photos": [
+            "goods/36ea97c6de8e8c.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuk-s-nagrudnikom--swap-and-pop--black--onesize",
+          "specs": {
+            "Код на сайте AVIRO": "56815"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p923304f830",
+          "name": "Фартук, Bib Short, 50 × 70 см, Colours | PR151 - dark grey, onesize",
+          "photos": [
+            "goods/71e47fc79812bf.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuk--bib-short--50x70cm--colours--pr151---dark-grey--onesize",
+          "specs": {
+            "Размер": "50 × 70 см",
+            "Код на сайте AVIRO": "58052"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pc30d1beff7",
+          "name": "Детский фартук с грудкой, Kids, 44 × 60 см",
+          "photos": [
+            "goods/9f1708a156a124.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/detskiy-fartuk-s-grudkoy--kids--44x60cm---white--onesize",
+          "specs": {
+            "Размер": "44 × 60 см",
+            "Код на сайте AVIRO": "58541"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p6d4d02bd9b",
+          "name": "Фартук, Bar, 90 × 62.5 см",
+          "photos": [
+            "goods/94d8334e7d4b7f.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuk--bar--90x62-5cm---white--onesize",
+          "specs": {
+            "Размер": "90 × 62.5 см",
+            "Код на сайте AVIRO": "58602"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p0a5a1c5b04",
+          "name": "Фартуки с грудкой, 86 × 72 см, | PR154",
+          "photos": [
+            "goods/2e22d4d02d099f.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuki-s-grudkoy--86x72cm---pr154---latte--onesize",
+          "specs": {
+            "Размер": "86 × 72 см",
+            "Код на сайте AVIRO": "39176"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p8ce0187423",
+          "name": "Фартуки с грудкой, 86 × 72 см, | PR154",
+          "photos": [
+            "goods/316f798d265059.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuki-s-grudkoy--86x72cm---pr154---dark-grey--onesize",
+          "specs": {
+            "Размер": "86 × 72 см",
+            "Код на сайте AVIRO": "39206"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pf06b270f7a",
+          "name": "Фартуки с грудкой, 86 × 72 см, | PR154",
+          "photos": [
+            "goods/041d75b3ba2f3a.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuki-s-grudkoy--86x72cm---pr154---black--onesize",
+          "specs": {
+            "Размер": "86 × 72 см",
+            "Код на сайте AVIRO": "39221"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pef4134b117",
+          "name": "Фартук, Colours Long, 90 × 80 см",
+          "photos": [
+            "goods/172ac883d7b2ce.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuk--colours-long--90x80cm---navy--onesize",
+          "specs": {
+            "Размер": "90 × 80 см",
+            "Код на сайте AVIRO": "58519"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p1df1e4b25a",
+          "name": "Фартуки с грудкой STRIPES, 77 × 110, (black-white stripes)",
+          "photos": [
+            "goods/f24f2f29175c98.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuki-s-grudkoy-stripes--77x110--black-white-stripes",
+          "specs": {
+            "Код на сайте AVIRO": "47833"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p860bb60922",
+          "name": "Фартуки с грудкой, Edgar | NEOBLUE",
+          "photos": [
+            "goods/dee96ad3f49327.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuki-s-grudkoy--edgar--neoblue---deep-black--onesize",
+          "specs": {
+            "Код на сайте AVIRO": "43796"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pe424f9fb38",
+          "name": "Фартуки с грудкой, Classic, 90 × 76 см",
+          "photos": [
+            "goods/63132ec42bec40.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuki-s-grudkoy--classic--90x76cm---white--onesize",
+          "specs": {
+            "Размер": "90 × 76 см",
+            "Код на сайте AVIRO": "58588"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p9fcf812997",
+          "name": "Фартук, Denim Short, 70 × 39.5 см",
+          "photos": [
+            "goods/897fe3eb9bb19e.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuk--denim-short--70x39-5cm---black-denim--onesize",
+          "specs": {
+            "Размер": "70 × 39.5 см",
+            "Код на сайте AVIRO": "58506"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pd763b3590a",
+          "name": "Фартуки с грудкой, 86 × 72 см, | PR154",
+          "photos": [
+            "goods/db1f0f6c6286b8.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/fartuki-s-grudkoy--espresso--86x72cm--blackbrown--onesize",
+          "specs": {
+            "Размер": "86 × 72 см",
+            "Код на сайте AVIRO": "58488"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/rabochaya-odezhda/fartuki"
+    },
+    "robes": {
+      "title": "Халаты",
+      "default": "pa8d90bac3a",
+      "items": [
+        {
+          "id": "pa8d90bac3a",
+          "name": "Халат Honeycomb LUX, XL",
+          "photos": [
+            "goods/bf622ed2e428f7.jpg",
+            "goods/52c70ff179d835.jpg",
+            "goods/1aeceb1a2b1386.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/vafelyniy-halat-honeycomb-lux--tiomno-seriy--230-grm2--xl-47553",
+          "specs": {
+            "Размер": "XL",
+            "Состав": "100% хлопок",
+            "Артикул": "AV2HAL200XL"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pba36f5b090",
+          "name": "Халат Honeycomb LUX, XXL",
+          "photos": [
+            "goods/77aaa585945836.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/vafelyniy-halat-honeycomb-lux--t--seriy--230-grm2--xxl-47556",
+          "specs": {
+            "Размер": "XXL",
+            "Код на сайте AVIRO": "47556"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pfa2983dfdf",
+          "name": "Халат Honeycomb LUX, XL",
+          "photos": [
+            "goods/018b82d74cce4b.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/vafelyniy-halat-honeycomb-lux--beliy--230-grm2--xl-47560",
+          "specs": {
+            "Размер": "XL",
+            "Код на сайте AVIRO": "47560"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pcc05493b4a",
+          "name": "Халат Honeycomb LUX, XXL",
+          "photos": [
+            "goods/50b0e6669d428e.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/vafelyniy-halat-honeycomb-lux--beliy--230-grm2--xxl-47566",
+          "specs": {
+            "Размер": "XXL",
+            "Код на сайте AVIRO": "47566"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p7d1b578ad7",
+          "name": "Халат Prestige, XL",
+          "photos": [
+            "goods/8022ecff26ee4f.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/hlopkoviy-velyuroviy-halat-prestige--beliy--380-gm2--xl-47571",
+          "specs": {
+            "Размер": "XL",
+            "Код на сайте AVIRO": "47571"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p18874abc29",
+          "name": "Халат Prestige, XXL",
+          "photos": [
+            "goods/8022ecff26ee4f.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/hlopkoviy-velyuroviy-halat-prestige--beliy--380-gm2--xxl-47577",
+          "specs": {
+            "Размер": "XXL",
+            "Код на сайте AVIRO": "47577"
+          },
+          "scene": ""
+        },
+        {
+          "id": "peb7050a95b",
+          "name": "Халат NOBLE, L",
+          "photos": [
+            "goods/ab8540074bd9be.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/halat-noble--cherniy--l--nineteen91-40489",
+          "specs": {
+            "Размер": "L",
+            "Код на сайте AVIRO": "40489"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p1ded26f421",
+          "name": "Халат NOBLE, XL",
+          "photos": [
+            "goods/ab8540074bd9be.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/halat-noble--cherniy--xl--nineteen91-40496",
+          "specs": {
+            "Размер": "XL",
+            "Код на сайте AVIRO": "40496"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p6e189d0dd3",
+          "name": "Дополнительный белый пояс для халата \"Honeycomb\", 215 см",
+          "photos": [
+            "goods/eef8a2f64d9d89.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/dopolnitelyniy-beliy-poyas-dlya-halata-honeycomb--215-sm-47855",
+          "specs": {
+            "Код на сайте AVIRO": "47855"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p45697439cc",
+          "name": "Дополнительный белый пояс для халата \"Honeycomb LUX\", 200 см",
+          "photos": [
+            "goods/eef8a2f64d9d89.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/dopolnitelyniy-beliy-poyas-dlya-halata-honeycomb-lux--200-sm-47852",
+          "specs": {
+            "Код на сайте AVIRO": "47852"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/spalynya/tekstily-11/halati-in-house",
+      "options": [
+        {
+          "id": "embroidery",
+          "title": "Вышивка логотипа",
+          "noteLabel": "Пожелания к вышивке"
+        }
+      ]
+    },
+    "soft": {
+      "title": "Полотенца для спа",
+      "default": "p96ed78ed90",
+      "items": [
+        {
+          "id": "p96ed78ed90",
+          "name": "Полотенце Paris, 50 × 100 см, белое, 550 г/м²",
+          "photos": [
+            "goods/2d17e86b80fdb0.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-paris--50x100-sm--beloe--550-gr--m2",
+          "specs": {
+            "Размер": "50 × 100 см",
+            "Плотность": "550 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "47410"
+          },
+          "scene": "classic"
+        },
+        {
+          "id": "p5d949060ab",
+          "name": "Полотенце Hellocat, 50 × 100 см, белое, 500 г/м²",
+          "photos": [
+            "goods/77e02f7dbcf7a9.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-hellocat--50x100-sm--beloe--500-gr--m2",
+          "specs": {
+            "Размер": "50 × 100 см",
+            "Плотность": "500 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "48533"
+          },
+          "scene": "classic"
+        },
+        {
+          "id": "p699146068f",
+          "name": "Полотенце Grand Luxe, 50 × 70 см, белое, 500 г/м²",
+          "photos": [
+            "goods/17f02dc65d188e.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-grand-luxe--50x70-sm--beloe--500-gr--m2",
+          "specs": {
+            "Размер": "50 × 70 см",
+            "Плотность": "500 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "47932"
+          },
+          "scene": "classic"
+        },
+        {
+          "id": "p9c0b76dbb3",
+          "name": "Полотенце Scala, 50 × 100 см, белое, 525 г/м²",
+          "photos": [
+            "goods/f1a7964374b8c3.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-scala--50x100-sm--beloe--525-gr--m2",
+          "specs": {
+            "Размер": "50 × 100 см",
+            "Плотность": "525 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "48553"
+          },
+          "scene": "classic"
+        },
+        {
+          "id": "p490220fee8",
+          "name": "Полотенце Paris, 70 × 140 см, белое, 550 г/м²",
+          "photos": [
+            "goods/2d17e86b80fdb0.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-paris--70x140-sm--beloe--550-gr--m2",
+          "specs": {
+            "Размер": "70 × 140 см",
+            "Плотность": "550 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "47412"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "p0c283d7670",
+          "name": "Полотенце Monaco, 50 × 100 см, белое, 600 г/м²",
+          "photos": [
+            "goods/55cef45ffe5b26.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-monaco--50x100-sm--beloe--600-gr--m2",
+          "specs": {
+            "Размер": "50 × 100 см",
+            "Плотность": "600 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "47936"
+          },
+          "scene": "classic"
+        },
+        {
+          "id": "p9e9a83dd64",
+          "name": "Полотенце Hellocat, 70 × 150 см, белое, 500 г/м²",
+          "photos": [
+            "goods/77e02f7dbcf7a9.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-hellocat--70x150-sm--beloe--500-gr--m2",
+          "specs": {
+            "Размер": "70 × 150 см",
+            "Плотность": "500 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "48535"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "p82fd8d353e",
+          "name": "Полотенце Paris, 100 × 150 см, белое, 550 г/м²",
+          "photos": [
+            "goods/f1a7964374b8c3.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-paris--100x150-sm--beloe--550-gr--m2",
+          "specs": {
+            "Размер": "100 × 150 см",
+            "Плотность": "550 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "47414"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "pf470bf5eb7",
+          "name": "Полотенце Grand Luxe, 70 × 140 см, белое, 500 г/м²",
+          "photos": [
+            "goods/17f02dc65d188e.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-grand-luxe--70x140-sm--beloe--500-gr--m2",
+          "specs": {
+            "Размер": "70 × 140 см",
+            "Плотность": "500 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "47934"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "pb650582b28",
+          "name": "Полотенце Hellocat, 100 × 150 см, белое, 500 г/м²",
+          "photos": [
+            "goods/77e02f7dbcf7a9.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-hellocat--100x150-sm--beloe--500-gr--m2",
+          "specs": {
+            "Размер": "100 × 150 см",
+            "Плотность": "500 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "48551"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "p66069f7413",
+          "name": "Полотенце Grand Luxe, 100 × 150 см, белое, 500 г/м²",
+          "photos": [
+            "goods/17f02dc65d188e.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-grand-luxe--100x150-sm--beloe--500-gr--m2",
+          "specs": {
+            "Размер": "100 × 150 см",
+            "Плотность": "500 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "48278"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "p522e73a73f",
+          "name": "Полотенце Scala, 100 × 150 см, белое, 525 г/м²",
+          "photos": [
+            "goods/f1a7964374b8c3.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-scala--100x150-sm--beloe--525-gr--m2",
+          "specs": {
+            "Размер": "100 × 150 см",
+            "Плотность": "525 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "48555"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "p89d7e771c0",
+          "name": "Полотенце Monaco, 70 × 150 см, белое, 600 г/м²",
+          "photos": [
+            "goods/55cef45ffe5b26.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-monaco--70x150-sm--beloe--600-gr--m2",
+          "specs": {
+            "Размер": "70 × 150 см",
+            "Плотность": "600 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "48557"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "p6facc98cfb",
+          "name": "Полотенце Monaco, 100 × 150 см, белое, 600 г/м²",
+          "photos": [
+            "goods/55cef45ffe5b26.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/polotence-monaco--100x150-sm--beloe--600-gr--m2",
+          "specs": {
+            "Размер": "100 × 150 см",
+            "Плотность": "600 г/м²",
+            "Цвет": "белое",
+            "Код на сайте AVIRO": "47940"
+          },
+          "scene": "spa"
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/bannaya-komnata/kollekcii-polotenec/premium--low-twist-polotenca",
+      "options": [
+        {
+          "id": "embroidery",
+          "title": "Вышивка логотипа",
+          "noteLabel": "Пожелания к вышивке"
+        }
+      ]
+    },
+    "slippers": {
+      "title": "Тапочки",
+      "default": "p5cc5a52fc2",
+      "items": [
+        {
+          "id": "p5cc5a52fc2",
+          "name": "Тапочки STANDARD OPEN, длина 30 см, подошва EVA 3 мм, белые",
+          "photos": [
+            "goods/f50518bf32906b.jpg",
+            "goods/567202ab81d2f6.jpg",
+            "goods/c37bde09b98b30.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/tapochki-standard-open--dlina-30-sm--podoshva-eva-3-mm--belie",
+          "specs": {
+            "Размер": "30 см",
+            "Материал": "Хлопковая махровая ткань / EVA",
+            "Артикул": "SLSTANDARD",
+            "Длина": "30 см",
+            "Подошва": "EVA 3 мм",
+            "Цвет": "белые"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p36cb0516a4",
+          "name": "Тапочки PREMIUM OPEN, длина 30 см, подошва EVA 6 мм, белые",
+          "photos": [
+            "goods/65da6da9717c0a.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/tapochki-premium-open--dlina-30-sm--podoshva-eva-6-mm--belie",
+          "specs": {
+            "Длина": "30 см",
+            "Подошва": "EVA 6 мм",
+            "Цвет": "белые",
+            "Код на сайте AVIRO": "47380"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p754e0fe896",
+          "name": "Тапочки PREMIUM CLOSED, с закрытым носком, длина 30 см, подошва EVA 4 мм, белые",
+          "photos": [
+            "goods/077c6836f55db4.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/tapochki-premium-closed--s-zakritim-noskom--dlina-30-sm--podoshva-eva-4-mm--belie",
+          "specs": {
+            "Длина": "30 см",
+            "Подошва": "EVA 4 мм",
+            "Цвет": "белые",
+            "Код на сайте AVIRO": "47383"
+          },
+          "scene": ""
+        },
+        {
+          "id": "p78b718d2a0",
+          "name": "Тапочки PREMIUM BLACK OPEN, чёрные, с открытым носком, длина 30 см, подошва EVA 6 мм",
+          "photos": [
+            "goods/af843915c49dd8.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/tapochki-premium-black-open--chiornie--s-otkritim-noskom--dlina-30-sm--podoshva-eva-6-mm",
+          "specs": {
+            "Длина": "30 см",
+            "Подошва": "EVA 6 мм",
+            "Цвет": "чёрные",
+            "Код на сайте AVIRO": "47386"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/bannaya-komnata/tekstily/tapochki"
+    },
+    "gloves": {
+      "title": "Перчатки для спа",
+      "default": "p362f5e5261",
+      "items": [
+        {
+          "id": "p362f5e5261",
+          "name": "СПА-перчатка",
+          "photos": [
+            "goods/872c875519b7f0.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/spa-perchatka--belaya--17x22-cm--350-grm2",
+          "specs": {
+            "Код на сайте AVIRO": "47544"
+          },
+          "scene": ""
+        },
+        {
+          "id": "pd43f960a8a",
+          "name": "СПА-перчатка",
+          "photos": [
+            "goods/434437f2d95b27.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/spa-perchatka--cascade---white--onesize",
+          "specs": {
+            "Код на сайте AVIRO": "41005"
+          },
+          "scene": ""
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/bannaya-komnata/tekstily/perchatki-spa"
+    },
+    "beach": {
+      "title": "Пляжные полотенца",
+      "default": "p7e0281d95e",
+      "items": [
+        {
+          "id": "p7e0281d95e",
+          "name": "Пляжное полотенце 50 × 100 см, Deluxe 50",
+          "photos": [
+            "goods/e552f7a2f21187.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/plyazhnoe-polotence-50x100-cm--deluxe-50---white--onesize",
+          "specs": {
+            "Размер": "50 × 100 см",
+            "Код на сайте AVIRO": "43526"
+          },
+          "scene": "classic"
+        },
+        {
+          "id": "p9b2c7e4282",
+          "name": "Вафельное полотенце 100 × 150 см",
+          "photos": [
+            "goods/6589d59475ab13.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/vafelynoe-polotence-100x150-sm--white",
+          "specs": {
+            "Размер": "100 × 150 см",
+            "Код на сайте AVIRO": "41868"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "p6286c6467b",
+          "name": "Пляжное полотенце Bali, 100 × 180 см, белое сo синими полосами, 420 г/м²",
+          "photos": [
+            "goods/2d77fa2ed390a7.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/plyazhnoe-polotence-bali--100x180-sm--beloe-so-sinimi-polosami--420-gr--m2",
+          "specs": {
+            "Размер": "100 × 180 см",
+            "Плотность": "420 г/м²",
+            "Код на сайте AVIRO": "47946"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "pb8d6d43987",
+          "name": "Пляжное полотенце 100 × 180 см, Deluxe 100",
+          "photos": [
+            "goods/74fe32ad121fa5.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/plyazhnoe-polotence-100x180-cm--deluxe-100---anthracite--onesize",
+          "specs": {
+            "Размер": "100 × 180 см",
+            "Код на сайте AVIRO": "39604"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "p8bb83d6227",
+          "name": "Пляжное полотенце 100 × 180 см, Deluxe 100",
+          "photos": [
+            "goods/d0c8ff701527fb.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/plyazhnoe-polotence-100x180-cm--deluxe-100---white--onesize",
+          "specs": {
+            "Размер": "100 × 180 см",
+            "Код на сайте AVIRO": "39601"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "p1683311d63",
+          "name": "Пляжное полотенце 100 × 180 см, Deluxe 100",
+          "photos": [
+            "goods/b2810338321522.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/plyazhnoe-polotence-100x180-cm--deluxe-100---black--onesize",
+          "specs": {
+            "Размер": "100 × 180 см",
+            "Код на сайте AVIRO": "39602"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "p14c4e7a150",
+          "name": "Пляжное полотенце 100 × 180 см, Deluxe 100",
+          "photos": [
+            "goods/ce779c4eca002d.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/plyazhnoe-polotence-100x180-cm--deluxe-100---navy--onesize",
+          "specs": {
+            "Размер": "100 × 180 см",
+            "Код на сайте AVIRO": "39603"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "p4c6b0460d9",
+          "name": "Пляжное полотенце 100 × 180 см, Deluxe 100",
+          "photos": [
+            "goods/5a07e1aafaad73.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/plyazhnoe-polotence-100x180-cm--deluxe-100---burgundy--onesize",
+          "specs": {
+            "Размер": "100 × 180 см",
+            "Код на сайте AVIRO": "39605"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "pb71ce165ae",
+          "name": "Пляжное полотенце Bali, 100 × 180 см, белое сo темно-серыми полосами, 420 г/м²",
+          "photos": [
+            "goods/5e71483387e686.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/plyazhnoe-polotence-bali--100x180-sm--beloe-so-temno-serimi-polosami--420-gr--m2",
+          "specs": {
+            "Размер": "100 × 180 см",
+            "Плотность": "420 г/м²",
+            "Код на сайте AVIRO": "48563"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "pea3824ceae",
+          "name": "Пляжное полотенце Bali, 100 × 180 см, белое сo темно-синими полосами, 420 г/м²",
+          "photos": [
+            "goods/371805b07044e9.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/plyazhnoe-polotence-bali--100x180-sm--beloe-so-temno-sinimi-polosami--420-gr--m2",
+          "specs": {
+            "Размер": "100 × 180 см",
+            "Плотность": "420 г/м²",
+            "Код на сайте AVIRO": "48567"
+          },
+          "scene": "spa"
+        },
+        {
+          "id": "p525e5aa7db",
+          "name": "Пляжное полотенце Bali, 100 × 180 см, белое сo светло-коричневыми полосами, 420 г/м²",
+          "photos": [
+            "goods/d5976f26e53c32.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/plyazhnoe-polotence-bali--100x180-sm--beloe-so-svetlo-korichnevimi-polosami--420-gr--m2",
+          "specs": {
+            "Размер": "100 × 180 см",
+            "Плотность": "420 г/м²",
+            "Код на сайте AVIRO": "47880"
+          },
+          "scene": "spa"
+        }
+      ],
+      "source": "https://viesnicupreces.lv/ru/tovari/bannaya-komnata/kollekcii-polotenec/plyazhnie-polotenca",
+      "options": [
+        {
+          "id": "embroidery",
+          "title": "Вышивка логотипа",
+          "noteLabel": "Пожелания к вышивке"
+        }
+      ]
+    }
+  },
+  "scenes": {
+    "hotel": {
+      "model": "models/hotel-v2.glb",
+      "poster": "images/hotel-v2.webp",
+      "camera": {
+        "targetY": 2.4,
+        "width": 36.4,
+        "azimuth": 26,
+        "elevation": 23,
+        "startAzimuth": 4,
+        "startElevation": 16
+      },
+      "nodes": [
+        "landscape",
+        "courtyard",
+        "floor_00",
+        "floor_01",
+        "entrance",
+        "roof"
+      ]
+    },
+    "office": {
+      "model": "models/office-v2.glb",
+      "poster": "images/office-v2.webp",
+      "camera": {
+        "targetY": 5.9,
+        "width": 32.5,
+        "azimuth": -25,
+        "elevation": 19,
+        "startAzimuth": -10,
+        "startElevation": 15
+      },
+      "nodes": [
+        "landscape",
+        "courtyard",
+        "floor_00",
+        "floor_01",
+        "floor_02",
+        "floor_03",
+        "floor_04",
+        "entrance",
+        "roof"
+      ]
+    },
+    "suite": {
+      "model": "models/suite-v2.glb",
+      "poster": "images/suite-v2.webp",
+      "camera": {
+        "targetY": 1.04,
+        "width": 11.75,
+        "azimuth": 22,
+        "elevation": 44,
+        "startAzimuth": 5,
+        "startElevation": 63
+      },
+      "nodes": [
+        "shell",
+        "bedroom",
+        "bedroom__mattress",
+        "bathroom",
+        "bathroom__towels"
+      ]
+    },
+    "workspace": {
+      "model": "models/workspace-v2.glb",
+      "poster": "images/workspace-v2.webp",
+      "camera": {
+        "targetY": 1.04,
+        "width": 11.75,
+        "azimuth": 22,
+        "elevation": 44,
+        "startAzimuth": 3,
+        "startElevation": 59
+      },
+      "nodes": [
+        "shell",
+        "study",
+        "study__chair",
+        "coffee",
+        "coffee__machine"
+      ]
+    },
+    "single": {
+      "model": "models/single-v2.glb",
+      "poster": "images/single-v2.webp",
+      "camera": {
+        "targetY": 0.095,
+        "width": 2.79,
+        "azimuth": 32,
+        "elevation": 24,
+        "startAzimuth": -17,
+        "startElevation": 14
+      },
+      "nodes": [
+        "mattress",
+        "quilting",
+        "handles"
+      ]
+    },
+    "comfort": {
+      "model": "models/comfort-v2.glb",
+      "poster": "images/comfort-v2.webp",
+      "camera": {
+        "targetY": 0.11,
+        "width": 3.24,
+        "azimuth": 32,
+        "elevation": 24,
+        "startAzimuth": -17,
+        "startElevation": 14
+      },
+      "nodes": [
+        "mattress",
+        "quilting",
+        "handles"
+      ]
+    },
+    "grand": {
+      "model": "models/grand-v2.glb",
+      "poster": "images/grand-v2.webp",
+      "camera": {
+        "targetY": 0.14,
+        "width": 3.24,
+        "azimuth": 32,
+        "elevation": 24,
+        "startAzimuth": -17,
+        "startElevation": 14
+      },
+      "nodes": [
+        "mattress",
+        "quilting",
+        "handles"
+      ]
+    },
+    "classic": {
+      "model": "models/classic-v2.glb",
+      "poster": "images/classic-v2.webp",
+      "camera": {
+        "targetY": 0.054,
+        "width": 0.571,
+        "azimuth": 25,
+        "elevation": 23,
+        "startAzimuth": -20,
+        "startElevation": 17
+      },
+      "nodes": [
+        "fold_0",
+        "fold_1"
+      ]
+    },
+    "spa": {
+      "model": "models/spa-v2.glb",
+      "poster": "images/spa-v2.webp",
+      "camera": {
+        "targetY": 0.1125,
+        "width": 0.672,
+        "azimuth": 25,
+        "elevation": 23,
+        "startAzimuth": -20,
+        "startElevation": 17
+      },
+      "nodes": [
+        "fold_0",
+        "fold_1",
+        "fold_2"
+      ]
+    },
+    "forma": {
+      "model": "models/forma-v2.glb",
+      "poster": "images/forma-v2.webp",
+      "camera": {
+        "targetY": 0.47,
+        "width": 1.55,
+        "azimuth": 32,
+        "elevation": 16,
+        "startAzimuth": -24,
+        "startElevation": 12
+      },
+      "nodes": [
+        "forma"
+      ]
+    },
+    "lino": {
+      "model": "models/lino-v2.glb",
+      "poster": "images/lino-v2.webp",
+      "camera": {
+        "targetY": 0.505,
+        "width": 1.665,
+        "azimuth": 32,
+        "elevation": 16,
+        "startAzimuth": -24,
+        "startElevation": 12
+      },
+      "nodes": [
+        "lino"
+      ]
+    },
+    "mini": {
+      "model": "models/mini-v2.glb",
+      "poster": "images/mini-v2.webp",
+      "camera": {
+        "targetY": 0.157,
+        "width": 0.59,
+        "azimuth": 24,
+        "elevation": 16,
+        "startAzimuth": -29,
+        "startElevation": 12
+      },
+      "nodes": [
+        "mini"
+      ]
+    },
+    "pro": {
+      "model": "models/pro-v2.glb",
+      "poster": "images/pro-v2.webp",
+      "camera": {
+        "targetY": 0.184,
+        "width": 0.69,
+        "azimuth": 24,
+        "elevation": 16,
+        "startAzimuth": -29,
+        "startElevation": 12
+      },
+      "nodes": [
+        "pro"
+      ]
+    }
   }
- ],
- "plans": {
-  "suite": {
-   "scene": "suite",
-   "title": "План номера",
-   "svg": "plans/suite-v2.svg",
-   "rooms": [
-    "bedroom",
-    "bathroom"
-   ]
-  },
-  "workspace": {
-   "scene": "workspace",
-   "title": "План офиса",
-   "svg": "plans/workspace-v2.svg",
-   "rooms": [
-    "study",
-    "coffee"
-   ]
-  }
- },
- "rooms": {
-  "bedroom": {
-   "title": "Спальня",
-   "image": "images/bedroom.webp",
-   "imageSize": [
-    1250,
-    623
-   ],
-   "planMarkerPct": [
-    33.84,
-    41.56
-   ],
-   "nodes": [
-    "bedroom",
-    "bedroom__mattress"
-   ],
-   "hotspots": [
-    {
-     "category": "mattresses",
-     "xyPct": [
-      50,
-      68
-     ]
-    }
-   ]
-  },
-  "bathroom": {
-   "title": "Ванная",
-   "image": "images/bathroom.webp",
-   "imageSize": [
-    1250,
-    623
-   ],
-   "planMarkerPct": [
-    70.4,
-    55.3
-   ],
-   "nodes": [
-    "bathroom",
-    "bathroom__towels"
-   ],
-   "hotspots": [
-    {
-     "category": "towels",
-     "xyPct": [
-      45.3,
-      54
-     ]
-    }
-   ]
-  },
-  "study": {
-   "title": "Кабинет",
-   "image": "images/study-v2.webp",
-   "imageSize": [
-    1250,
-    623
-   ],
-   "planMarkerPct": [
-    33.84,
-    41.56
-   ],
-   "nodes": [
-    "study",
-    "study__chair"
-   ],
-   "hotspots": [
-    {
-     "category": "chairs",
-     "xyPct": [
-      46.6,
-      65
-     ]
-    }
-   ]
-  },
-  "coffee": {
-   "title": "Кофейная зона",
-   "image": "images/coffee-v2.webp",
-   "imageSize": [
-    1250,
-    623
-   ],
-   "planMarkerPct": [
-    70.4,
-    55.3
-   ],
-   "nodes": [
-    "coffee",
-    "coffee__machine"
-   ],
-   "hotspots": [
-    {
-     "category": "machines",
-     "xyPct": [
-      50,
-      57
-     ]
-    }
-   ]
-  }
- },
- "categories": {
-  "mattresses": {
-   "title": "Матрасы",
-   "default": "comfort",
-   "compare": true,
-   "items": [
-    {
-     "id": "single",
-     "name": "Single",
-     "scene": "single",
-     "specs": {
-      "Жёсткость": "Мягкая",
-      "Размер": "90 × 200 см",
-      "Высота": "19 см"
-     }
-    },
-    {
-     "id": "comfort",
-     "name": "Comfort",
-     "scene": "comfort",
-     "specs": {
-      "Жёсткость": "Средняя",
-      "Размер": "160 × 200 см",
-      "Высота": "22 см"
-     }
-    },
-    {
-     "id": "grand",
-     "name": "Grand",
-     "scene": "grand",
-     "specs": {
-      "Жёсткость": "Высокая",
-      "Размер": "180 × 200 см",
-      "Высота": "28 см"
-     }
-    }
-   ]
-  },
-  "towels": {
-   "title": "Полотенца",
-   "default": "spa",
-   "defaultColor": "milk",
-   "colors": {
-    "milk": {
-     "title": "Молочный",
-     "fabric": "#f8f4eb",
-     "trim": "#c4a684"
-    },
-    "sand": {
-     "title": "Песочный",
-     "fabric": "#c8ac89",
-     "trim": "#89654a"
-    },
-    "sage": {
-     "title": "Шалфей",
-     "fabric": "#859b87",
-     "trim": "#e0d0a8"
-    }
-   },
-   "options": [
-    {
-     "id": "embroidery",
-     "title": "Вышивка логотипа",
-     "noteLabel": "Пожелания к вышивке"
-    }
-   ],
-   "items": [
-    {
-     "id": "classic",
-     "name": "Classic",
-     "scene": "classic",
-     "specs": {
-      "Плотность": "450 г/м²",
-      "Размер": "50 × 100 см",
-      "Фактура": "Махровая"
-     },
-     "posters": {
-      "milk": "images/classic-v2.webp",
-      "sand": "images/classic-sand-v2.webp",
-      "sage": "images/classic-sage-v2.webp"
-     }
-    },
-    {
-     "id": "spa",
-     "name": "Spa",
-     "scene": "spa",
-     "specs": {
-      "Плотность": "600 г/м²",
-      "Размер": "70 × 140 см",
-      "Фактура": "Махровая"
-     },
-     "posters": {
-      "milk": "images/spa-v2.webp",
-      "sand": "images/spa-sand-v2.webp",
-      "sage": "images/spa-sage-v2.webp"
-     }
-    }
-   ]
-  },
-  "chairs": {
-   "title": "Кресла",
-   "default": "forma",
-   "items": [
-    {
-     "id": "forma",
-     "name": "Forma",
-     "scene": "forma",
-     "specs": {
-      "Обивка": "Ткань",
-      "Ширина сиденья": "50 см"
-     }
-    },
-    {
-     "id": "lino",
-     "name": "Lino",
-     "scene": "lino",
-     "specs": {
-      "Обивка": "Лён",
-      "Ширина сиденья": "54 см"
-     }
-    }
-   ]
-  },
-  "machines": {
-   "title": "Кофемашины",
-   "default": "mini",
-   "items": [
-    {
-     "id": "mini",
-     "name": "Mini",
-     "scene": "mini",
-     "specs": {
-      "Резервуар": "0,7 л",
-      "Мощность": "1 200 Вт"
-     }
-    },
-    {
-     "id": "pro",
-     "name": "Pro",
-     "scene": "pro",
-     "specs": {
-      "Резервуар": "1,2 л",
-      "Мощность": "1 450 Вт"
-     }
-    }
-   ]
-  }
- },
- "scenes": {
-  "hotel": {
-   "model": "models/hotel-v2.glb",
-   "poster": "images/hotel-v2.webp",
-   "camera": {
-    "targetY": 2.4,
-    "width": 36.4,
-    "azimuth": 26,
-    "elevation": 23,
-    "startAzimuth": 4,
-    "startElevation": 16
-   },
-   "nodes": [
-    "landscape",
-    "courtyard",
-    "floor_00",
-    "floor_01",
-    "entrance",
-    "roof"
-   ]
-  },
-  "office": {
-   "model": "models/office-v2.glb",
-   "poster": "images/office-v2.webp",
-   "camera": {
-    "targetY": 5.9,
-    "width": 32.5,
-    "azimuth": -25,
-    "elevation": 19,
-    "startAzimuth": -10,
-    "startElevation": 15
-   },
-   "nodes": [
-    "landscape",
-    "courtyard",
-    "floor_00",
-    "floor_01",
-    "floor_02",
-    "floor_03",
-    "floor_04",
-    "entrance",
-    "roof"
-   ]
-  },
-  "suite": {
-   "model": "models/suite-v2.glb",
-   "poster": "images/suite-v2.webp",
-   "camera": {
-    "targetY": 1.04,
-    "width": 11.75,
-    "azimuth": 22,
-    "elevation": 44,
-    "startAzimuth": 5,
-    "startElevation": 63
-   },
-   "nodes": [
-    "shell",
-    "bedroom",
-    "bedroom__mattress",
-    "bathroom",
-    "bathroom__towels"
-   ]
-  },
-  "workspace": {
-   "model": "models/workspace-v2.glb",
-   "poster": "images/workspace-v2.webp",
-   "camera": {
-    "targetY": 1.04,
-    "width": 11.75,
-    "azimuth": 22,
-    "elevation": 44,
-    "startAzimuth": 3,
-    "startElevation": 59
-   },
-   "nodes": [
-    "shell",
-    "study",
-    "study__chair",
-    "coffee",
-    "coffee__machine"
-   ]
-  },
-  "single": {
-   "model": "models/single-v2.glb",
-   "poster": "images/single-v2.webp",
-   "camera": {
-    "targetY": 0.095,
-    "width": 2.79,
-    "azimuth": 32,
-    "elevation": 24,
-    "startAzimuth": -17,
-    "startElevation": 14
-   },
-   "nodes": [
-    "mattress",
-    "quilting",
-    "handles"
-   ]
-  },
-  "comfort": {
-   "model": "models/comfort-v2.glb",
-   "poster": "images/comfort-v2.webp",
-   "camera": {
-    "targetY": 0.11,
-    "width": 3.24,
-    "azimuth": 32,
-    "elevation": 24,
-    "startAzimuth": -17,
-    "startElevation": 14
-   },
-   "nodes": [
-    "mattress",
-    "quilting",
-    "handles"
-   ]
-  },
-  "grand": {
-   "model": "models/grand-v2.glb",
-   "poster": "images/grand-v2.webp",
-   "camera": {
-    "targetY": 0.14,
-    "width": 3.24,
-    "azimuth": 32,
-    "elevation": 24,
-    "startAzimuth": -17,
-    "startElevation": 14
-   },
-   "nodes": [
-    "mattress",
-    "quilting",
-    "handles"
-   ]
-  },
-  "classic": {
-   "model": "models/classic-v2.glb",
-   "poster": "images/classic-v2.webp",
-   "camera": {
-    "targetY": 0.054,
-    "width": 0.571,
-    "azimuth": 25,
-    "elevation": 23,
-    "startAzimuth": -20,
-    "startElevation": 17
-   },
-   "nodes": [
-    "fold_0",
-    "fold_1"
-   ]
-  },
-  "spa": {
-   "model": "models/spa-v2.glb",
-   "poster": "images/spa-v2.webp",
-   "camera": {
-    "targetY": 0.1125,
-    "width": 0.672,
-    "azimuth": 25,
-    "elevation": 23,
-    "startAzimuth": -20,
-    "startElevation": 17
-   },
-   "nodes": [
-    "fold_0",
-    "fold_1",
-    "fold_2"
-   ]
-  },
-  "forma": {
-   "model": "models/forma-v2.glb",
-   "poster": "images/forma-v2.webp",
-   "camera": {
-    "targetY": 0.47,
-    "width": 1.55,
-    "azimuth": 32,
-    "elevation": 16,
-    "startAzimuth": -24,
-    "startElevation": 12
-   },
-   "nodes": [
-    "forma"
-   ]
-  },
-  "lino": {
-   "model": "models/lino-v2.glb",
-   "poster": "images/lino-v2.webp",
-   "camera": {
-    "targetY": 0.505,
-    "width": 1.665,
-    "azimuth": 32,
-    "elevation": 16,
-    "startAzimuth": -24,
-    "startElevation": 12
-   },
-   "nodes": [
-    "lino"
-   ]
-  },
-  "mini": {
-   "model": "models/mini-v2.glb",
-   "poster": "images/mini-v2.webp",
-   "camera": {
-    "targetY": 0.157,
-    "width": 0.59,
-    "azimuth": 24,
-    "elevation": 16,
-    "startAzimuth": -29,
-    "startElevation": 12
-   },
-   "nodes": [
-    "mini"
-   ]
-  },
-  "pro": {
-   "model": "models/pro-v2.glb",
-   "poster": "images/pro-v2.webp",
-   "camera": {
-    "targetY": 0.184,
-    "width": 0.69,
-    "azimuth": 24,
-    "elevation": 16,
-    "startAzimuth": -29,
-    "startElevation": 12
-   },
-   "nodes": [
-    "pro"
-   ]
-  }
- }
 }

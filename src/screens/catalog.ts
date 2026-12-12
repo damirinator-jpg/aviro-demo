@@ -1,54 +1,110 @@
-import { asset, catalogOrder, category, itemOf, placementOf, room as roomOf, scene } from '../data';
+import { asset, data, catalogOrder, category, itemOf, placementOf } from '../data';
 import { go } from '../router';
-import { el, escapeHtml } from '../utils';
+import { el, escapeHtml as esc, icons } from '../utils';
+import sections from '../data/sections.json';
 import type { Screen } from '../screen';
 
+let space = '',
+  query = '',
+  offset = 0;
+const norm = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/ё/g, 'е')
+    .replace(/([0-9])\s*[xх×]\s*/g, '$1x')
+    .trim();
 export function renderCatalog(): Screen {
-  const cards = catalogOrder.map((id) => {
-    const cat = category(id)!;
-    const place = placementOf(id);
-    const item = itemOf(id, cat.default)!;
-    const poster = (cat.defaultColor && item.posters?.[cat.defaultColor]) || scene(item.scene)?.poster || '';
-    const where = place ? roomOf(place.roomId)?.title ?? '' : '';
-    return `
-      <button type="button" class="catalog-card" data-category="${id}">
-        <span class="shot"><img src="${asset(poster)}" alt="" loading="lazy" /></span>
-        <span class="name">${escapeHtml(cat.title)}</span>
-        <span class="where">${escapeHtml(where)}</span>
-      </button>`;
+  const node = el(`<section class="screen directory" aria-label="Каталог товаров">
+    <div class="dir-head"><h1 class="title-plan">Каталог товаров</h1>
+    <input type="search" aria-label="Поиск по каталогу" placeholder="Товар, размер, код или артикул" />
+    </div>
+    <div class="dir-tools">
+      <div class="tabs">${[{ id: '', title: 'Все' }, ...data.buildings].map((x) => `<button data-space="${x.id}">${esc(x.title)}</button>`).join('')}</div>
+      <button data-all>Все разделы AVIRO ${icons.arrowRight}</button>
+    </div>
+    <div class="dir-scroll">
+      <p class="dir-count" aria-live="polite"></p>
+      <div class="catalog-grid"></div>
+      <div class="official"><h2>Разделы на сайте AVIRO</h2>
+      <p>Откройте раздел, чтобы посмотреть весь ассортимент и услуги на сайте поставщика.</p>
+      <div data-links></div></div>
+    </div></section>`);
+  const input = node.querySelector('input')!;
+  const grid = node.querySelector<HTMLElement>('.catalog-grid')!;
+  const scroll = node.querySelector<HTMLElement>('.dir-scroll')!;
+  input.value = query;
+  const draw = () => {
+    const q = norm(query);
+    const matches = (s: string) => q.split(/\s+/).every((t) => norm(s).includes(t));
+    const cards: string[] = [];
+    let total = 0;
+    for (const id of catalogOrder) {
+      const cat = category(id)!,
+        place = placementOf(id)!;
+      if (space && space !== place.buildingId) continue;
+      const results = q
+        ? cat.items.filter((i) => matches([cat.title, i.name, ...Object.values(i.specs)].join(' ')))
+        : cat.items;
+      total += results.length;
+      for (const item of q ? results : [itemOf(id, cat.default)!]) {
+        cards.push(`<button class="catalog-card" data-category="${id}" data-sku="${item.id}">
+          <span class="shot"><img src="${asset(item.photos[0])}" alt="" loading="lazy"></span>
+          <span class="name">${esc(q ? item.name : cat.title)}</span>
+          <span class="where">${esc(q ? cat.title : data.rooms[place.roomId].title)} · ${q ? 'К товару' : results.length + ' поз.'}</span>
+        </button>`);
+      }
+    }
+    node
+      .querySelectorAll<HTMLElement>('[data-space]')
+      .forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.space === space)));
+    grid.innerHTML = cards.join('');
+    node.querySelector('.dir-count')!.textContent = total
+      ? `${q ? 'Найдено' : 'В демоверсии'} · ${total} поз.${q ? '' : ' / ' + cards.length + ' катег.'}`
+      : 'В каталоге нет совпадений. Попробуйте другое название или раздел AVIRO.';
+    node.querySelector('[data-links]')!.innerHTML =
+      sections
+        .map((section) => {
+          const links = section.links.filter(([s]) => matches(section.title + ' ' + s));
+          if (!links.length) return '';
+          return `<details ${q ? 'open' : ''}><summary>${esc(section.title)} (${links.length})</summary>${links.map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a>`).join('')}</details>`;
+        })
+        .join('') ||
+      '<a href="https://viesnicupreces.lv/ru" target="_blank" rel="noopener noreferrer">Перейти на сайт AVIRO ↗</a>';
+    scroll.scrollTop = 0;
+  };
+  input.addEventListener('input', () => {
+    query = input.value;
+    draw();
   });
-
-  const node = el(`
-    <section class="screen" aria-label="Каталог товаров" style="padding:clamp(16px,2.6vw,34px) 0">
-      <p class="eyebrow">Все категории</p>
-      <h1 class="title-h2">Каталог товаров</h1>
-      <div class="catalog-grid">${cards.join('')}</div>
-      <p class="note-hint" style="margin-top:clamp(18px,2.4vw,30px)">
-        Категории и характеристики показаны на демонстрационных данных.
-      </p>
-    </section>
-  `);
-
   node.addEventListener('click', (ev) => {
-    const card = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-category]');
-    if (!card) return;
-    const id = card.dataset.category!;
-    const place = placementOf(id);
-    if (!place) return;
-    go({
-      name: 'item',
-      buildingId: place.buildingId,
-      roomId: place.roomId,
-      categoryId: id,
-      from: 'catalog',
-    });
+    const btn = (ev.target as Element).closest('button');
+    if (!btn) return;
+    const { category: id, space: filter, sku } = btn.dataset;
+    if (filter !== undefined) {
+      space = filter;
+      draw();
+      return;
+    }
+    if (btn.hasAttribute('data-all')) {
+      query = input.value = '';
+      draw();
+      node.querySelector('.official')!.scrollIntoView({ block: 'start' });
+      return;
+    }
+    if (id) go({ name: 'item', ...placementOf(id)!, categoryId: id, model: sku, from: 'catalog' });
   });
-
+  draw();
+  const raf = requestAnimationFrame(() => {
+    scroll.scrollTop = offset;
+  });
   return {
     element: node,
     stageIndex: 3,
     stageLabel: 'Каталог',
-    focusTarget: node.querySelector<HTMLElement>('[data-category]'),
-    dispose() {},
+    focusTarget: input,
+    dispose() {
+      cancelAnimationFrame(raf);
+      offset = scroll.scrollTop;
+    },
   };
 }

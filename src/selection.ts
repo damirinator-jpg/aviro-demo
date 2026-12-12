@@ -11,8 +11,8 @@ export interface SelectionEntry {
   qty: number;
 }
 
-const STORAGE_KEY = 'aviro.selection';
-const STORAGE_VERSION = 2;
+const STORAGE_KEY = 'aviro.selection.v3';
+const STORAGE_VERSION = 3;
 
 type Listener = (entries: SelectionEntry[]) => void;
 
@@ -186,7 +186,7 @@ export function describe(e: SelectionEntry): { name: string; meta: string[] } {
     }
   }
   if (e.embroidery) meta.push('вышивка логотипа');
-  return { name: `${prefix} ${item?.name ?? ''}`.trim(), meta };
+  return { name: item?.source ? item.name : `${prefix} ${item?.name ?? ''}`.trim(), meta };
 }
 
 export function asText(): string {
@@ -201,7 +201,7 @@ export function asText(): string {
     lines.push('');
   }
   lines.push(`Всего позиций: ${positions()}, штук: ${totalItems()}.`);
-  lines.push(data.notice + '. Размеры, названия и фотографии носят иллюстративный характер.');
+  lines.push(data.notice + '. Цены и наличие уточняйте у AVIRO.');
   return lines.join('\n');
 }
 

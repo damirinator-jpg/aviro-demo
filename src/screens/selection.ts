@@ -66,7 +66,7 @@ export function renderSelection(): Screen {
       for (const entry of group.items) {
         const cat = category(entry.categoryId);
         const item = itemOf(entry.categoryId, entry.itemId);
-        const poster =
+        const poster = item?.photos[0] ||
           (entry.color && item?.posters?.[entry.color]) ||
           (item ? scene(item.scene)?.poster : '') ||
           '';

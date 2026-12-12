@@ -16,7 +16,7 @@ export function renderCompare(route: Extract<Route, { name: 'compare' }>): Scree
   }
 
   const node = el(`
-    <section class="screen" aria-label="Сравнение моделей">
+    <section class="screen comparison" aria-label="Сравнение моделей">
       <nav class="crumbs" style="padding-top:clamp(12px,2vw,24px)">
         <a class="back" href="#/item/${b.id}/${route.roomId}/${route.categoryId}?model=${current.id}${route.from ? `&from=${route.from}` : ''}" aria-label="Назад к карточке">${icons.arrowLeft}</a>
         <em>${escapeHtml(room.title)}</em>
@@ -32,7 +32,7 @@ export function renderCompare(route: Extract<Route, { name: 'compare' }>): Scree
               <th scope="col" class="row-label"><span class="sr-only">Параметр</span></th>
               ${cat.items
                 .map((i) => {
-                  const poster = scene(i.scene)?.poster ?? '';
+                  const poster = i.photos[0] ?? scene(i.scene)?.poster ?? '';
                   return `<th scope="col">
                     <img src="${asset(poster)}" alt="${escapeHtml(i.name)}" loading="lazy" />
                     <div class="model-name">${escapeHtml(i.name)}</div>

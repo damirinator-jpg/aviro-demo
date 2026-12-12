@@ -17,6 +17,7 @@ export interface Scene {
 }
 
 export interface Hotspot {
+  pin?: boolean;
   category: string;
   xyPct: [number, number];
 }
@@ -31,6 +32,8 @@ export interface Room {
 }
 
 export interface Item {
+  photos: string[];
+  source: string;
   id: string;
   name: string;
   scene: string;
@@ -45,6 +48,7 @@ export interface ColorSpec {
 }
 
 export interface Category {
+  source: string;
   title: string;
   default: string;
   defaultColor?: string;
@@ -87,6 +91,9 @@ export const data = raw as unknown as AviroData;
 
 /** Путь к визуальному материалу относительно базы сборки. */
 export function asset(rel: string): string {
+  const local = (globalThis as typeof globalThis & { __aviroAsset?: (path: string) => string }).__aviroAsset;
+  if (local) return local(rel);
+  if (rel.startsWith('goods/') || rel.startsWith('spaces/')) return import.meta.env.BASE_URL + rel;
   const base = import.meta.env.BASE_URL || './';
   return `${base.replace(/\/$/, '')}/assets/${rel}`;
 }

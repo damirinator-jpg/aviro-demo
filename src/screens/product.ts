@@ -1,6 +1,7 @@
 import { building, category, itemOf, room as roomOf } from '../data';
 import { go, parentOf, replaceSilently, type Route } from '../router';
-import { createStage, type Stage } from '../stage';
+import { gallery } from '../gallery';
+import { asset } from '../data';
 import { el, escapeHtml, icons, toast } from '../utils';
 import * as selection from '../selection';
 import type { Screen } from '../screen';
@@ -11,7 +12,7 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
   const cat = category(route.categoryId)!;
   let item = itemOf(route.categoryId, route.model)!;
   const colorIds = cat.colors ? Object.keys(cat.colors) : [];
-  let color = route.color && cat.colors?.[route.color] ? route.color : cat.defaultColor ?? colorIds[0];
+  let color = route.color && cat.colors?.[route.color] ? route.color : (cat.defaultColor ?? colorIds[0]);
   let qty = 1;
   let embroidery = false;
   let note = '';
@@ -29,27 +30,26 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
       </nav>
       <div class="product-body">
         <div class="product-visual" data-visual>
-          <div class="visual-hint">
-            <b>3D</b><span>/</span><span data-hint>Повернуть модель</span>
-            <span class="rotate-controls" data-rotate>
-              <button type="button" data-rot="-1" aria-label="Повернуть влево">${icons.rotateLeft}</button>
-              <button type="button" data-rot="1" aria-label="Повернуть вправо">${icons.rotateRight}</button>
-              <button type="button" data-reset aria-label="Исходный ракурс">${icons.reset}</button>
-            </span>
-          </div>
         </div>
         <div class="product-info">
           <div class="product-scroll">
           <p class="eyebrow">${escapeHtml(cat.title)}</p>
           <h1 class="title-h2" data-name>${escapeHtml(item.name)}</h1>
-          <div class="variants" role="group" aria-label="Модели">
-            ${cat.items
-              .map(
-                (i) =>
-                  `<button type="button" class="variant" data-variant="${i.id}" aria-pressed="${i.id === item.id}">${escapeHtml(i.name)}</button>`,
-              )
-              .join('')}
+          <div class="variants" role="group" aria-label="Варианты">
+            ${
+              cat.items.length > 1
+                ? cat.items
+                    .map(
+                      (i, j) =>
+                        `<button type="button" class="variant" title="${escapeHtml(i.name)}" aria-label="${escapeHtml(i.name)}" data-variant="${i.id}" aria-pressed="${i.id === item.id}">${route.categoryId === 'mattresses' ? escapeHtml(i.name.split(' ')[2] + ' × 200') : `<img loading="lazy" src="${asset(i.photos[0])}" alt=""><span>${j + 1}</span>`}</button>`,
+                    )
+                    .join('')
+                : ''
+            }
           </div>
+          ${['towels', 'colored'].includes(route.categoryId) ? `<a class="source related" href="#/item/hotel/bathroom/${route.categoryId === 'towels' ? 'colored' : 'towels'}?from=${route.from === 'catalog' ? 'catalog' : 'room'}">${route.categoryId === 'towels' ? 'Цветные полотенца' : 'Белые полотенца'} ${icons.arrowRight}</a>` : ''}
+          <a class="source" data-original href="${escapeHtml(item.source)}" target="_blank" rel="noopener noreferrer">Карточка AVIRO ${icons.arrowRight}</a>
+          <a class="source" href="${escapeHtml(cat.source)}" target="_blank" rel="noopener noreferrer">Весь раздел ${icons.arrowRight}</a>
           <dl class="specs" data-specs></dl>
           ${
             cat.colors
@@ -74,7 +74,7 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
                  <div class="note-field" data-note hidden>
                    <label for="note-input">${escapeHtml(option.noteLabel)}</label>
                    <textarea id="note-input" rows="2" maxlength="300"></textarea>
-                   <p class="note-hint">Запрос на согласование: условия и сроки уточняются отдельно.</p>
+                   <p class="note-hint">Условия и сроки уточняются отдельно.</p>
                  </div>`
               : ''
           }
@@ -89,7 +89,7 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
           </div>
           <div class="added-routes" data-routes hidden>
             <a href="#/selection">Открыть подборку</a>
-            <a href="#/plan/${b.id}">К комнатам</a>
+            <a href="#/${b.scene ? 'plan' : 'building'}/${b.id}">${b.scene ? 'К комнатам' : 'К пространствам'}</a>
           </div>
         </div>
       </div>
@@ -103,10 +103,16 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
   const addBtn = node.querySelector('[data-add]') as HTMLButtonElement;
   const qtyInput = node.querySelector('[data-qty]') as HTMLInputElement;
   const colorTitle = node.querySelector('[data-color-title]') as HTMLElement | null;
-  const hint = node.querySelector('[data-hint]') as HTMLElement;
-  const rotateBox = node.querySelector('[data-rotate]') as HTMLElement;
-
-  let stage: Stage | null = null;
+  const media = gallery(
+    visual,
+    cat.items.length > 1
+      ? (d) => {
+          item = cat.items[(cat.items.indexOf(item) + d + cat.items.length) % cat.items.length];
+          update({ rebuild: true });
+          node.querySelector('.product-scroll')!.scrollTop = 0;
+        }
+      : undefined,
+  );
 
   function hashOf(r: Route): string {
     if (r.name === 'catalog') return '#/catalog';
@@ -115,42 +121,10 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
     return '#/';
   }
 
-  const colorPair = () =>
-    cat.colors && color ? { fabric: cat.colors[color].fabric, trim: cat.colors[color].trim } : null;
-
-  const posterFor = () => (color && item.posters?.[color]) || undefined;
-
-  const buildStage = () => {
-    stage?.dispose();
-    const old = visual.querySelector('.stage-box');
-    if (old) old.remove();
-    hint.textContent = 'Загрузка модели';
-    rotateBox.hidden = true;
-    stage = createStage({
-      sceneId: item.scene,
-      alt: `${cat.title}: ${item.name}`,
-      poster: posterFor(),
-      interactive: true,
-      intro: true,
-      colors: colorPair(),
-      onReady: () => {
-        hint.textContent = 'Повернуть модель';
-        rotateBox.hidden = false;
-      },
-      onUnavailable: (reason) => {
-        hint.textContent = reason === 'savedata' ? 'Экономия трафика' : 'Визуализация';
-        rotateBox.hidden = true;
-      },
-    });
-    visual.insertBefore(stage.element, visual.firstChild);
-  };
-
   const renderSpecs = () => {
     specsEl.textContent = '';
     for (const [k, v] of Object.entries(item.specs)) {
-      specsEl.appendChild(
-        el(`<div><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`),
-      );
+      specsEl.appendChild(el(`<div><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`));
     }
     if (cat.compare) {
       const link = el<HTMLButtonElement>(
@@ -202,6 +176,8 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
 
   const update = (opts: { rebuild?: boolean } = {}) => {
     nameEl.textContent = item.name;
+    nameEl.classList.toggle('long', item.name.length > 28);
+    if (route.categoryId === 'mattresses') nameEl.textContent = item.name.replace(/ [0-9]+ × 200 см$/, '');
     for (const btn of Array.from(node.querySelectorAll<HTMLButtonElement>('[data-variant]'))) {
       btn.setAttribute('aria-pressed', String(btn.dataset.variant === item.id));
     }
@@ -212,13 +188,9 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
     renderSpecs();
     syncAddState();
     syncUrl();
-    if (opts.rebuild) buildStage();
-    else if (stage) {
-      const pair = colorPair();
-      if (pair) stage.setColors(pair);
-      const poster = posterFor();
-      if (poster) stage.setPoster(poster);
-    }
+    if (opts.rebuild) media.set(item);
+    node.querySelector<HTMLAnchorElement>('[data-original]')!.href = item.source;
+    node.setAttribute('aria-label', cat.title + ' · ' + item.name);
   };
 
   node.addEventListener('click', (ev) => {
@@ -238,12 +210,6 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
       update();
       return;
     }
-    const rot = target.closest<HTMLButtonElement>('[data-rot]');
-    if (rot) {
-      stage?.rotateBy(Number(rot.dataset.rot) * 22);
-      return;
-    }
-    if (target.closest('[data-reset]')) stage?.resetView();
   });
 
   const optionInput = node.querySelector('[data-option]') as HTMLInputElement | null;
@@ -267,15 +233,15 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
     qty = selection.clampQty(value);
     qtyInput.value = String(qty);
   };
-  (node.querySelector('[data-minus]') as HTMLButtonElement).addEventListener('click', () =>
-    setQty(qty - 1),
-  );
-  (node.querySelector('[data-plus]') as HTMLButtonElement).addEventListener('click', () =>
-    setQty(qty + 1),
-  );
+  (node.querySelector('[data-minus]') as HTMLButtonElement).addEventListener('click', () => setQty(qty - 1));
+  (node.querySelector('[data-plus]') as HTMLButtonElement).addEventListener('click', () => setQty(qty + 1));
   qtyInput.addEventListener('change', () => setQty(Number(qtyInput.value)));
 
   addBtn.addEventListener('click', () => {
+    if (!routesEl.hidden) {
+      go({ name: 'selection' });
+      return;
+    }
     selection.add({
       buildingId: b.id,
       roomId: route.roomId,
@@ -287,7 +253,9 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
       qty,
     });
     syncAddState();
-    toast(selection.isStorageAvailable() ? 'Добавлено в подборку' : 'Добавлено, но без сохранения в браузере');
+    toast(
+      selection.isStorageAvailable() ? 'Добавлено в подборку' : 'Добавлено, но без сохранения в браузере',
+    );
   });
 
   update({ rebuild: true });
@@ -298,7 +266,7 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
     stageLabel: 'Выбор модели',
     focusTarget: addBtn,
     dispose() {
-      stage?.dispose();
+      media.dispose();
     },
   };
 }

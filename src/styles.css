@@ -759,6 +759,17 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
     radial-gradient(farthest-side at 50% 100%, rgba(23, 60, 51, 0.1), transparent) bottom / 100% 8px no-repeat;
   background-attachment: local, local, scroll, scroll;
 }
+
+/* та же подсказка о прокрутке для таблицы сравнения, только по горизонтали:
+   у широких категорий колонки не помещаются, и край должен об этом говорить */
+.compare-wrap {
+  background:
+    linear-gradient(90deg, var(--paper) 30%, rgba(248, 246, 240, 0)) left / 26px 100% no-repeat,
+    linear-gradient(90deg, rgba(248, 246, 240, 0), var(--paper) 70%) right / 26px 100% no-repeat,
+    radial-gradient(farthest-side at 0 50%, rgba(23, 60, 51, 0.1), transparent) left / 9px 100% no-repeat,
+    radial-gradient(farthest-side at 100% 50%, rgba(23, 60, 51, 0.1), transparent) right / 9px 100% no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
 .sel-item img { width: 100%; height: auto; display: block;
   border-radius: 10px;
   background: linear-gradient(180deg, rgba(23, 60, 51, 0.05), rgba(23, 60, 51, 0.015));

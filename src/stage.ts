@@ -40,7 +40,7 @@ export function createStage(opts: StageOptions): Stage {
   const box = el(`
     <div class="stage-box ${opts.className ?? ''}">
       <div class="scene" data-interactive="${opts.interactive ? 'true' : 'false'}">
-        <img class="poster" src="${asset(posterSrc)}" alt="${opts.alt}" draggable="false" />
+        <img class="poster"${posterSrc ? ` src="${asset(posterSrc)}"` : ' hidden'} alt="${opts.alt}" draggable="false" />
       </div>
     </div>
   `);
@@ -108,7 +108,8 @@ export function createStage(opts: StageOptions): Stage {
     element: box,
     frame: sceneEl,
     setPoster(src: string) {
-      poster.src = asset(src);
+      poster.hidden = !src;
+      if (src) poster.src = asset(src);
     },
     setColors(colors) {
       pendingColors = colors;

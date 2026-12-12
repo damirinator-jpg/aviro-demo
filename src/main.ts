@@ -1,4 +1,5 @@
 import './styles.css';
+import './showroom.css';
 import { asset, data } from './data';
 import { currentRoute, go, parentOf, toHash, type Route } from './router';
 import { renderBuildings } from './screens/buildings';
@@ -129,7 +130,7 @@ function update(): void {
   if (window.location.hash !== expected) {
     window.history.replaceState(null, '', expected);
   }
-  if (renderedHash === expected && current) return;
+  if (renderedHash === expected && current && route.name!=='item') return;
   rendering = true;
   renderedHash = expected;
 
@@ -138,6 +139,7 @@ function update(): void {
   const screen = renderScreen(route);
   current = screen;
   screenHost.appendChild(screen.element);
+  window.scrollTo(0,0);
 
   stageNum.textContent = String(screen.stageIndex).padStart(2, '0');
   stageFill.style.width = `${(screen.stageIndex / 3) * 100}%`;
