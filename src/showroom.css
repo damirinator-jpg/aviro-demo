@@ -824,32 +824,16 @@
   .megamenu { display: none; }
 }
 
-/* строка раздела: плитка + текст + счётчик */
+/* строка раздела: название, подпись и счётчик */
 .nav-link.has-mega { display: inline-flex; align-items: center; gap: 6px; }
 .mega-chevron { transition: transform 240ms var(--ease); }
 .nav-link[aria-expanded='true'] .mega-chevron { transform: rotate(180deg); }
-.mega-cols { grid-template-columns: repeat(auto-fit, minmax(248px, 1fr)); }
+.mega-cols { grid-template-columns: repeat(auto-fit, minmax(224px, 1fr)); }
 .mega-col a {
-  align-items: center;
+  align-items: baseline;
   gap: 12px;
   padding: 7px 8px;
 }
-.mega-tile {
-  flex: none;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: var(--ink-soft);
-  color: var(--muted);
-  transition: border-color 160ms var(--ease);
-}
-.mega-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.mega-col a:hover .mega-tile,
-.mega-col a:focus-visible .mega-tile { border-color: var(--accent); }
 .mega-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .mega-name { font-weight: 600; line-height: 1.25; }
 .mega-hint {
@@ -874,6 +858,6 @@
 .nav-link.has-mega[aria-expanded='true'] { background: var(--ink-soft); }
 
 /* одна колонка не должна растягиваться на всю ширину */
-.megamenu .mega-cols { grid-template-columns: repeat(auto-fit, minmax(248px, 1fr)); }
-.mega-col { max-width: 440px; }
+.megamenu .mega-cols { grid-template-columns: repeat(auto-fit, minmax(224px, 1fr)); }
+.mega-col { max-width: 360px; }
 .mega-text { flex: 1 1 auto; }

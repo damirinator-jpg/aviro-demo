@@ -1,4 +1,4 @@
-import { asset, category, data, placementOf, roomsOfBuilding } from './data';
+import { category, data, placementOf, roomsOfBuilding } from './data';
 import { presetCatalog } from './screens/catalog';
 import { go } from './router';
 import { el, escapeHtml as esc, icons } from './utils';
@@ -58,13 +58,6 @@ function hintOf(categoryId: string): string {
   return rest > 0 ? `${names.join(', ')} и ещё ${rest}` : names.join(', ');
 }
 
-function tileOf(categoryId: string): string {
-  const photo = category(categoryId)?.items[0]?.photos[0];
-  return photo
-    ? `<span class="mega-tile"><img src="${asset(photo)}" alt="" loading="lazy" decoding="async"></span>`
-    : `<span class="mega-tile">${icons.grid}</span>`;
-}
-
 function columns(groups: Group[]): string {
   return groups
     .map(
@@ -76,7 +69,6 @@ function columns(groups: Group[]): string {
               const cat = category(id);
               if (!cat) return '';
               return `<li><a href="${linkOf(id)}" data-mega-link>
-                ${tileOf(id)}
                 <span class="mega-text">
                   <span class="mega-name">${esc(cat.title)}</span>
                   <span class="mega-hint">${esc(hintOf(id))}</span>
