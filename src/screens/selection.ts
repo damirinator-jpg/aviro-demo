@@ -54,7 +54,7 @@ export function renderSelection(): Screen {
         el(`<p class="empty">Подборка пуста. Откройте помещение или каталог и добавьте товары.</p>`),
       );
       const links = el('<div class="added-routes"></div>');
-      links.appendChild(el('<a href="#/building/hotel">К зданиям</a>'));
+      links.appendChild(el('<a href="#/building/hotel">К пространствам</a>'));
       links.appendChild(el('<a href="#/catalog">В каталог</a>'));
       list.appendChild(links);
       return;

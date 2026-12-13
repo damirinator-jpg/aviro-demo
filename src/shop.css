@@ -786,3 +786,40 @@ html:has(dialog.chooser[open]) {
 }
 .range label{white-space:nowrap;overflow-wrap:normal}
 .range label input{min-width:0;width:0;flex:1;padding-inline:0}
+
+/* Keep both photographs large enough to aim at and fit the heading on phones. */
+.room-pair a { background: #283930; }
+.room-pair svg { flex: none; }
+.room-pair a:focus-visible { outline-offset: -5px; outline-color: #fff; }
+.room-pair a:focus-visible img { transform: scale(1.04); }
+@media (max-width: 760px) {
+  .room-choice { padding-block: 12px 20px; gap: 14px; }
+  .room-top { align-items: center; flex-wrap: nowrap; gap: 6px; }
+  .room-top .source { flex: none; margin: 0; padding: 0 12px; font-size: 13px; }
+  .room-top h1 { font-size: clamp(26px, 8.3vw, 41px); text-wrap: balance; }
+  .room-pair span { font-size: clamp(29px, 8.6vw, 44px); padding: 5.5%; }
+  .room-pair svg { width: 38px; height: 38px; padding: 8px; }
+  .room-pair { grid-auto-rows: 1fr; }
+  .room-pair a { min-height: clamp(210px, calc((100svh - 300px) / 2), 410px); }
+}
+@media (max-width: 370px) {
+  .room-top .source svg { display: none; }
+  .room-top .source { padding: 0 9px; }
+}
+@media (min-width: 901px) and (max-height: 740px) {
+  .room-choice { padding-block: 12px 18px; gap: 11px; }
+}
+/* A category with one or two models gets a larger, stable photo area.
+   Filtering a larger catalogue keeps the original grid in place. */
+@media (min-width: 761px) {
+  .tiles[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+  .tiles:is([data-count="1"],[data-count="2"]) .tile-img {
+    aspect-ratio: auto;
+    height: clamp(190px, 42dvh, 500px);
+  }
+  .tiles:is([data-count="1"],[data-count="2"]) .tile-img img { padding: 14px; }
+}
+@media (max-width: 760px) {
+  .tiles[data-count="1"] { grid-template-columns: 1fr; }
+}

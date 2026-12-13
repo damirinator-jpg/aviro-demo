@@ -81,7 +81,7 @@ export function renderProduct(route: Extract<Route, { name: 'item' }>): Screen {
           </div>
           <div class="added-routes" data-routes hidden>
             <a href="#/selection">Открыть подборку</a>
-            <a href="#/${planOf(b.id)!.rooms.length > 1 ? 'plan' : 'building'}/${b.id}">${planOf(b.id)!.rooms.length > 1 ? 'К комнатам' : 'К пространствам'}</a>
+            <a href="#/${planOf(b.id)!.rooms.length > 1 ? 'plan' : 'building'}/${b.id}">${planOf(b.id)!.rooms.length > 1 ? (b.id === 'hotel' || b.id === 'office' ? 'К комнатам' : 'К зонам') : 'К пространствам'}</a>
           </div>
         </div>
       </div>

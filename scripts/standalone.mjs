@@ -66,5 +66,5 @@ const html = (await readFile('index.html', 'utf8'))
       js.replace(/<\/script/gi, '<\\/script') +
       '</script>',
   );
-await writeFile(process.argv[2] || 'AVIRO-v5.html', html);
+await writeFile(process.argv[2] || 'AVIRO-v8.html', html);
 console.log(items.length, 'items,', files.size, 'assets,', blobs.length, 'unique binaries');

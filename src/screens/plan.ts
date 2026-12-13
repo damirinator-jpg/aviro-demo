@@ -9,8 +9,8 @@ export function renderPlan(route: Extract<Route, { name: 'plan' }>): Screen {
     rooms = roomsOfBuilding(b.id);
   const node = el(`<section class="screen room-choice">
   <nav class="crumbs"><a class="back" href="#/building/${b.id}">${icons.arrowLeft} ${esc(b.title)}</a></nav>
-  <div class="room-top"><h1>Выберите помещение</h1>
-   <button class="source" data-map aria-pressed="false">${icons.grid} План помещений</button>
+  <div class="room-top"><h1>${b.id === 'hotel' || b.id === 'office' ? 'Выберите комнату' : 'Выберите зону'}</h1>
+   <button class="source" data-map aria-pressed="false">${icons.grid} ${esc(plan.title)}</button>
   </div>
   <div class="room-pair">${rooms
     .map(
@@ -28,7 +28,7 @@ export function renderPlan(route: Extract<Route, { name: 'plan' }>): Screen {
     map.hidden = !map.hidden;
     pair.hidden = !map.hidden;
     btn.setAttribute('aria-pressed', String(!map.hidden));
-    btn.innerHTML = icons.grid + (map.hidden ? ' План помещений' : ' Фотографии');
+    btn.innerHTML = icons.grid + (map.hidden ? ' ' + esc(plan.title) : ' Фотографии');
   };
   return { element: node, stageIndex: 2, stageLabel: 'Помещения', dispose() {} };
 }

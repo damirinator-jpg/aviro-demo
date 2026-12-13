@@ -1,3 +1,11 @@
+import originalIds from './data/aliases.json';
+const aliases: Record<string, { old: string; category: string; id: string }> = originalIds;
+export function canonical(cat: string, id?: string) {
+  const prior = id && aliases[id];
+  return prior && prior.old === cat
+    ? { categoryId: prior.category, itemId: prior.id }
+    : { categoryId: cat, itemId: id };
+}
 import raw from './data/aviro-data.json';
 
 export interface Hotspot {
@@ -31,6 +39,7 @@ export interface Item {
   };
   label: string;
   note?: string;
+  checked?: string;
 }
 
 export interface ColorSpec {

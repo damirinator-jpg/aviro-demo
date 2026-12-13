@@ -1,4 +1,4 @@
-import { building, category, data, planOf, room } from './data';
+import { placementOf, canonical, building, category, data, planOf, room } from './data';
 
 export const methods = ['embroidery', 'print', 'engraving', 'labels'] as const;
 export type Method = (typeof methods)[number];
@@ -115,11 +115,17 @@ export function parseHash(hash: string): Route {
     return r ? { name: 'room', buildingId: b, roomId: r } : { name: 'plan', buildingId: b };
   }
   if (head === 'item' || head === 'compare' || head === 'category') {
-    const b = validBuilding(rest[0]);
+    let b = validBuilding(rest[0]);
     if (!b) return fallbackRoute;
-    const r = validRoom(b, rest[1]);
-    if (!r) return { name: 'plan', buildingId: b };
-    const catId = rest[2];
+    const originalRoom = validRoom(b, rest[1]);
+    if (!originalRoom) return { name: 'plan', buildingId: b };
+    const corrected = canonical(rest[2], params.get('model') ?? undefined);
+    const catId = corrected.categoryId;
+    const placement = placementOf(catId);
+    // Only an explicit legacy alias can relocate a product to another space.
+    if (placement && catId !== rest[2] && placementOf(rest[2])?.buildingId === b)
+      b = placement.buildingId;
+    const r = placement?.buildingId === b ? placement.roomId : originalRoom;
     const cat = catId ? category(catId) : undefined;
     if (!catId || !cat?.items?.length || !room(r)?.hotspots.some((h) => h.category === catId))
       return { name: 'room', buildingId: b, roomId: r };
@@ -131,7 +137,7 @@ export function parseHash(hash: string): Route {
         categoryId: catId,
         from: params.get('from') === 'catalog' ? 'catalog' : 'room',
       };
-    let model = params.get('model') ?? undefined;
+    let model = corrected.itemId;
     if (catId === 'mattresses' && model && ['single', 'comfort', 'grand'].includes(model)) {
       const width = model === 'grand' ? 180 : model === 'single' ? 90 : 160;
       model = cat.items.find((x) => x.name.includes(' ' + width + ' ×'))?.id;

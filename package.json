@@ -1,12 +1,13 @@
 {
   "name": "aviro-demo",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.8.0",
   "type": "module",
   "scripts": {
     "prepare-assets": "node scripts/check-catalog.mjs",
     "dev": "npm run prepare-assets && vite",
     "build": "npm run prepare-assets && tsc --noEmit && vite build",
+    "test:routes": "node scripts/test-navigation.mjs",
     "preview": "vite preview",
     "standalone": "npm run prepare-assets && tsc --noEmit && node scripts/standalone.mjs"
   },

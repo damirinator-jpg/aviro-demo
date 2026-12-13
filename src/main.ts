@@ -1,3 +1,4 @@
+import { startJourney } from './journey';
 import './styles.css';
 import './showroom.css';
 import { asset, data } from './data';
@@ -24,7 +25,7 @@ const shell = el(`
   <div class="shell">
     <header class="header">
       <div class="inner">
-        <a class="mark" href="#/building/${data.buildings[0].id}" aria-label="AVIRO, к выбору здания">
+        <a class="mark" href="#/building/${data.buildings[0].id}" aria-label="AVIRO, к выбору пространства">
           <img src="${asset(data.mark)}" width="32" height="32" alt="" />
           <span>AVIRO</span>
         </a>
@@ -146,6 +147,7 @@ function renderScreen(route: Route): Screen {
   }
 }
 
+let prior: Route | undefined;
 let rendering = false;
 let renderedHash = '';
 
@@ -154,17 +156,21 @@ function update(): void {
   const route = currentRoute();
   const expected = toHash(route);
   if (window.location.hash !== expected) {
-    window.history.replaceState(null, '', expected);
+    window.history.replaceState(history.state, '', expected);
   }
   if (renderedHash === expected && current && route.name !== 'item') return;
   rendering = true;
   renderedHash = expected;
+  const travel = startJourney(prior, route, current?.element);
+  prior = route;
 
   current?.dispose();
   screenHost.textContent = '';
   shell.classList.toggle('info-page', route.name === 'about' || route.name === 'personalization');
+  shell.classList.toggle('orbit-page', route.name === 'building');
   const screen = renderScreen(route);
   current = screen;
+  if (travel) screen.element.style.animation = 'none';
   screenHost.appendChild(screen.element);
   window.scrollTo(0, 0);
 
@@ -187,9 +193,23 @@ function update(): void {
 
   document.title = `AVIRO · ${screen.stageLabel}`;
   closeMenu();
+  travel?.(screen.element);
   rendering = false;
 }
 
+// Replace the current carousel address on actual entry only, never on hover.
+// This preserves native links, modified clicks and browser Back/Forward.
+shell.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const a = (event.target as Element).closest<HTMLAnchorElement>('a.orb, a.orb-link');
+  if (!a || !a.hash.startsWith('#/plan/')) return;
+  const buildingId = a.hash.slice('#/plan/'.length);
+  history.replaceState(history.state, '', '#/building/' + buildingId);
+});
+document.querySelector('.skip-link')?.addEventListener('click', e => {
+  e.preventDefault();
+  shell.querySelector<HTMLElement>('#main')?.focus({ preventScroll: true });
+});
 window.addEventListener('hashchange', update);
 
 window.addEventListener('keydown', (ev) => {

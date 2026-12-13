@@ -118,7 +118,7 @@ export function attachCatalogMenu(trigger: HTMLAnchorElement, host: HTMLElement)
   const cols = panel.querySelector<HTMLElement>('[data-cols]')!;
   const head = panel.querySelector<HTMLElement>('[data-head]')!;
   const buttons = Array.from(panel.querySelectorAll<HTMLButtonElement>('[data-space]'));
-  // панель идёт сразу за навигацией — так Tab с «Каталога» попадает в неё
+  // Сохраняем панель рядом с навигацией. Стрелка вниз переводит фокус к выбору пространства.
   const nav = trigger.closest('nav');
   if (nav && nav.parentElement) nav.after(panel);
   else host.appendChild(panel);
@@ -145,7 +145,9 @@ export function attachCatalogMenu(trigger: HTMLAnchorElement, host: HTMLElement)
     all.insertAdjacentHTML('beforeend', icons.arrowRight);
   }
 
+  const wide = window.matchMedia('(min-width: 901px)');
   function openPanel(): void {
+    if (!wide.matches) return;
     window.clearTimeout(closeTimer);
     if (open) return;
     open = true;
@@ -190,6 +192,17 @@ export function attachCatalogMenu(trigger: HTMLAnchorElement, host: HTMLElement)
   trigger.addEventListener('focus', () => {
     if (!silentFocus) openPanel();
   });
+  trigger.addEventListener('blur', (e) => {
+    if (!panel.contains(e.relatedTarget as Node | null)) closeSoon();
+  });
+  trigger.addEventListener('click', closePanel);
+  trigger.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowDown' || !wide.matches) return;
+    e.preventDefault();
+    openPanel();
+    buttons.find(b => b.dataset.space === active)?.focus();
+  });
+  wide.addEventListener('change', closePanel);
   panel.addEventListener('focusin', () => window.clearTimeout(closeTimer));
   panel.addEventListener('focusout', (e) => {
     const next = e.relatedTarget as Node | null;
@@ -210,7 +223,12 @@ export function attachCatalogMenu(trigger: HTMLAnchorElement, host: HTMLElement)
       go({ name: 'catalog' });
       return;
     }
-    if ((e.target as Element).closest('[data-mega-link]')) closePanel();
+    const link = (e.target as Element).closest<HTMLAnchorElement>('[data-mega-link]');
+    if (!link) return;
+    if (!e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) {
+      presetCatalog(link.classList.contains('mega-all') ? '' : active);
+    }
+    closePanel();
   });
 
   panel.addEventListener('keydown', (e) => {

@@ -1,0 +1,81 @@
+/* Scene layers live outside the router. The live screen remains the only focus target. */
+.passage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: auto;
+  z-index: 999;
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+.passage .still,
+.passage .plane,
+.passage .shade,
+.passage .threshold {
+  isolation: isolate;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.passage .still {
+  background: var(--paper);
+}
+.passage .shell {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+.passage .shell *,
+.passage .shell *::before,
+.passage .shell *::after {
+  transition: none !important;
+  animation: none !important;
+}
+.passage .plane > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center;
+}
+.passage .plane {
+  background: #d3bda1;
+}
+.passage .lens-copy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+.passage .lens-copy .crystal {
+  transform: none;
+}
+.passage .shade {
+  background: #121f1b85;
+  backdrop-filter: blur(6px);
+}
+.chooser.travelling[open] {
+  animation: none;
+}
+.chooser.travelling::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+.passage .chooser {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.passage .lens-copy,
+.passage .plane > img { will-change: transform; }
+.passage .lens-copy .crystal::before { display: none; }
+.passage .door-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 50%;
+  width: clamp(14px, 3.2vw, 64px);
+  transform-origin: 100% 50%;
+  background: linear-gradient(90deg, transparent, #0d19142b 73%, #151c18a6 87%, #af906c 92%, #584c37 96%, #1a1d17);
+}

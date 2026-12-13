@@ -32,7 +32,7 @@ export function priceLine(item: Item, detail = false, basis: Basis = 'gross') {
  ${pct && old ? `<del>${money(old)}</del>` : ''}${detail && pct ? `<span class="reduction">−${pct}%</span>` : ''}</div>
  ${price ? `<small>${label}${other ? ' · ' + money(other) + (basis === 'gross' ? ' без НДС' : ' с НДС') : ''}</small>` : ''}
  <span class="availability ${o.status === inStock ? 'yes' : ''}">${e(o.status)}</span>
- ${detail ? '<small>По данным каталога AVIRO от 12.12.2026. Перед заказом уточните цену и наличие.</small>' : ''}</div>`;
+ ${detail ? `<small>По данным каталога AVIRO от ${item.checked || '12.12.2026'}. Перед заказом уточните цену и наличие.</small>` : ''}</div>`;
 }
 const base = [
   'Размер',

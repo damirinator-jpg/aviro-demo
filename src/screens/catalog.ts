@@ -19,11 +19,13 @@ const norm = (s: string) =>
     .replace(/ё/g, 'е')
     .replace(/([0-9])\s*[xх×]\s*/g, '$1x')
     .trim();
-/** Заранее выбрать пространство и запрос перед переходом в каталог. */
+let refreshPreset: (() => void) | undefined;
+/** Применять выбор из меню и тогда, когда каталог уже открыт. */
 export function presetCatalog(spaceId: string, text = ''): void {
   space = data.buildings.some((b) => b.id === spaceId) ? spaceId : '';
   query = text;
   offset = 0;
+  refreshPreset?.();
 }
 
 export function renderCatalog(): Screen {
@@ -73,7 +75,9 @@ export function renderCatalog(): Screen {
     grid.innerHTML = cards.join('');
     node.querySelector('.dir-count')!.textContent = total
       ? `${q ? 'Найдено' : 'В демоверсии'} · ${total} поз. ${q ? '' : ' / ' + cards.length + ' катег.'}`
-      : 'Товары не найдены. Проверьте разделы AVIRO ниже.';
+      : 'Товары не найдены. Измените запрос или выберите другое пространство.';
+    // Supplier links span the whole catalogue. A space shows its own assortment only.
+    node.querySelector<HTMLElement>('.official')!.hidden = !!space;
     node.querySelector('[data-links]')!.innerHTML =
       sections
         .map((section) => {
@@ -92,6 +96,11 @@ export function renderCatalog(): Screen {
       '<a href="https://viesnicupreces.lv/ru" target="_blank" rel="noopener noreferrer">Перейти на сайт AVIRO ↗</a>';
     scroll.scrollTop = 0;
   };
+  const refresh = () => {
+    input.value = query;
+    draw();
+  };
+  refreshPreset = refresh;
   input.addEventListener('input', () => {
     query = input.value;
     draw();
@@ -107,6 +116,7 @@ export function renderCatalog(): Screen {
     }
     if (btn.hasAttribute('data-all')) {
       query = input.value = '';
+      space = '';
       draw();
       node.querySelector('.official')!.scrollIntoView({ block: 'start' });
       return;
@@ -128,6 +138,7 @@ export function renderCatalog(): Screen {
     stageLabel: 'Каталог',
     focusTarget: input,
     dispose() {
+      if (refreshPreset === refresh) refreshPreset = undefined;
       cancelAnimationFrame(raf);
       offset = scroll.scrollTop;
     },

@@ -151,8 +151,8 @@ export function renderChooser(route: CategoryRoute): Screen {
        <option value="title">По названию</option><option value="stock">Сначала в наличии</option>
        ${hasSale ? '<option value="sale">По скидке</option>' : ''}</select>
      </div>
-     <div class="p-scroll"><div class="tags"></div><div class="tiles"></div>
-     <p class="updated">Данные AVIRO на 12.12.2026 · <a target="_blank" rel="noopener noreferrer" href="${e(cat.source)}">Раздел поставщика ↗</a></p></div>
+     <div class="p-scroll"><div class="tags"></div><div class="tiles" data-count="${items.length}"></div>
+     <p class="updated">Данные AVIRO на ${e(items[0].checked || '12.12.2026')} · <a target="_blank" rel="noopener noreferrer" href="${e(cat.source)}">Раздел поставщика ↗</a></p></div>
    </div>
   </div>
  </div></dialog>`);
@@ -313,7 +313,9 @@ export function renderChooser(route: CategoryRoute): Screen {
   mq.addEventListener('change', resize);
   sync();
   render();
-  const raf = requestAnimationFrame(() => {
+  // Mount the native top layer as soon as the router has inserted this screen.
+  queueMicrotask(() => {
+    if (!dialog.isConnected) return;
     dialog.showModal();
     scroll.scrollTop = state.top;
     side.scrollTop = state.side;
@@ -325,7 +327,6 @@ export function renderChooser(route: CategoryRoute): Screen {
     stageLabel: cat.title,
     stageIndex: 3,
     dispose() {
-      cancelAnimationFrame(raf);
       mq.removeEventListener('change', resize);
       state.top = scroll.scrollTop;
       state.side = side.scrollTop;

@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 8,
   "locale": "ru",
   "demo": true,
   "notice": "Концепт · Визуализации интерьеров",
@@ -8,7 +8,7 @@
     {
       "id": "hotel",
       "title": "Отель",
-      "description": "От постельного белья до косметики для гостей. Выберите комнату и соберите комплект для номера.",
+      "description": "Текстиль для номера и косметика для гостей.",
       "photo": "images/hotel.webp",
       "plan": "suite"
     },
@@ -22,16 +22,23 @@
     {
       "id": "restaurant",
       "title": "Ресторан",
-      "description": "Подберите текстиль, освещение и приборы для сервировки стола.",
+      "description": "Сервировка зала и текстиль для кухни.",
       "photo": "spaces/restaurant.webp",
       "plan": "dining"
     },
     {
       "id": "spa",
       "title": "Спа",
-      "description": "Мягкие халаты, полотенца и аксессуары для отдыха у бассейна.",
+      "description": "Халаты, тапочки и полотенца для спа.",
       "photo": "spaces/spa.webp",
       "plan": "pool"
+    },
+    {
+      "id": "terrace",
+      "title": "Терраса",
+      "photo": "spaces/terrace.webp",
+      "plan": "outdoors",
+      "description": "Садовые стулья, зонты и подвесные кресла."
     }
   ],
   "plans": {
@@ -52,18 +59,28 @@
       ]
     },
     "dining": {
-      "title": "Обеденный зал",
+      "title": "План ресторана",
       "rooms": [
-        "dining"
+        "dining",
+        "cooking"
       ],
-      "svg": ""
+      "svg": "plans/dining.svg"
     },
     "pool": {
-      "title": "Зона бассейна",
+      "title": "План спа",
       "rooms": [
-        "pool"
+        "pool",
+        "changing"
       ],
-      "svg": ""
+      "svg": "plans/pool.svg"
+    },
+    "outdoors": {
+      "title": "План террасы",
+      "rooms": [
+        "patio",
+        "lounge"
+      ],
+      "svg": "plans/outdoors.svg"
     }
   },
   "rooms": {
@@ -331,7 +348,7 @@
         887
       ],
       "planMarkerPct": [
-        50,
+        26,
         50
       ],
       "hotspots": [
@@ -368,22 +385,6 @@
           "pin": false
         },
         {
-          "category": "kitchen",
-          "xyPct": [
-            50,
-            50
-          ],
-          "pin": false
-        },
-        {
-          "category": "aprons",
-          "xyPct": [
-            50,
-            50
-          ],
-          "pin": false
-        },
-        {
           "category": "seats",
           "xyPct": [
             50,
@@ -406,6 +407,62 @@
             50
           ],
           "pin": false
+        }
+      ]
+    },
+    "pool": {
+      "title": "Зона бассейна",
+      "image": "spaces/spa.webp",
+      "imageSize": [
+        1774,
+        887
+      ],
+      "planMarkerPct": [
+        26,
+        50
+      ],
+      "hotspots": [
+        {
+          "category": "soft",
+          "xyPct": [
+            52,
+            57
+          ],
+          "pin": true
+        },
+        {
+          "category": "beach",
+          "xyPct": [
+            50,
+            50
+          ],
+          "pin": false
+        }
+      ]
+    },
+    "cooking": {
+      "title": "Кухня",
+      "image": "spaces/kitchen.webp",
+      "imageSize": [
+        885,
+        441
+      ],
+      "hotspots": [
+        {
+          "category": "kitchen",
+          "xyPct": [
+            54,
+            72
+          ],
+          "pin": true
+        },
+        {
+          "category": "aprons",
+          "xyPct": [
+            87,
+            46
+          ],
+          "pin": true
         },
         {
           "category": "chefs",
@@ -423,60 +480,100 @@
           ],
           "pin": false
         }
-      ]
-    },
-    "pool": {
-      "title": "Зона бассейна",
-      "image": "spaces/spa.webp",
-      "imageSize": [
-        1774,
-        887
       ],
       "planMarkerPct": [
-        50,
+        74,
         50
+      ]
+    },
+    "changing": {
+      "title": "Раздевалка",
+      "image": "spaces/changing.webp",
+      "imageSize": [
+        885,
+        441
       ],
       "hotspots": [
         {
           "category": "robes",
           "xyPct": [
-            15,
-            39
-          ],
-          "pin": true
-        },
-        {
-          "category": "soft",
-          "xyPct": [
-            52,
-            58
+            51,
+            37
           ],
           "pin": true
         },
         {
           "category": "slippers",
           "xyPct": [
-            66,
-            64
+            54,
+            79
           ],
           "pin": true
         },
         {
           "category": "gloves",
           "xyPct": [
-            50,
-            50
+            68,
+            81
           ],
-          "pin": false
+          "pin": true
+        }
+      ],
+      "planMarkerPct": [
+        74,
+        50
+      ]
+    },
+    "patio": {
+      "title": "Летняя площадка",
+      "image": "spaces/terrace.webp",
+      "imageSize": [
+        885,
+        441
+      ],
+      "hotspots": [
+        {
+          "category": "garden",
+          "xyPct": [
+            39,
+            78
+          ],
+          "pin": true
         },
         {
-          "category": "beach",
+          "category": "parasols",
           "xyPct": [
-            50,
-            50
+            72,
+            18
           ],
-          "pin": false
+          "pin": true
         }
+      ],
+      "planMarkerPct": [
+        26,
+        50
+      ]
+    },
+    "lounge": {
+      "title": "Зона отдыха",
+      "image": "spaces/lounge.webp",
+      "imageSize": [
+        885,
+        441
+      ],
+      "hotspots": [
+        {
+          "category": "swing",
+          "xyPct": [
+            49,
+            44
+          ],
+          "pin": true
+        }
+      ],
+      "planMarkerPct": [
+        74,
+        50
       ]
     }
   },
@@ -1616,31 +1713,6 @@
             "oldNet": null
           },
           "label": "Флисовое одеяло с бахромой 130 × 170 см, James & Nicholson | JN 956"
-        },
-        {
-          "id": "p8fc0fc0625",
-          "name": "Вафельное полотенце 100 × 150 см",
-          "photos": [
-            "goods/5af6539321f92a.jpg"
-          ],
-          "source": "https://viesnicupreces.lv/ru/tovari/vafelynoe-polotence-100x150-sm--anthracite-41872",
-          "specs": {
-            "Размер": "100 × 150 см",
-            "Состав": "100% хлопок",
-            "Класс продукции": "3*",
-            "Тип продукта": "Полотенце",
-            "Плотность": "230 г/м²",
-            "Артикул": "CTC/48.1045/COL-20/onesize",
-            "Код на сайте AVIRO": "41872"
-          },
-          "offer": {
-            "status": "Нет в наличии",
-            "gross": 1500,
-            "oldGross": null,
-            "net": 1240,
-            "oldNet": null
-          },
-          "label": "Вафельное полотенце 100 × 150 см"
         },
         {
           "id": "pea032af652",
@@ -8145,34 +8217,6 @@
           "label": "Салфетка 40 × 40 см, FIESTA (black), стандартный угол"
         },
         {
-          "id": "p43da27ad57",
-          "name": "Салфетка 50 × 50 см, FIESTA (ivory), стандартные края",
-          "photos": [
-            "goods/8e2c6f602a83da.png"
-          ],
-          "source": "https://viesnicupreces.lv/ru/tovari/salfetka-50x50-sm--fiesta-ivory--standartnie-kraya",
-          "specs": {
-            "Размер": "50 × 50 см",
-            "Тип продукта": "Салфетка",
-            "Состав": "100% полиэстер",
-            "Плотность": "245 г/м²",
-            "Технология": "COTTON TOUCH",
-            "Обработка края": "4 сшитых края",
-            "Класс продукции": "5*",
-            "Цвет": "Слоновая кость",
-            "Артикул": "FIE1915S5050N1",
-            "Код на сайте AVIRO": "48384"
-          },
-          "offer": {
-            "status": "В наличии",
-            "gross": 279,
-            "oldGross": 348,
-            "net": 231,
-            "oldNet": 288
-          },
-          "label": "Салфетка 50 × 50 см, FIESTA (ivory), стандартные края"
-        },
-        {
           "id": "p5fba067c72",
           "name": "Салфетка 45 × 45 см, FIESTA (sand), стандартный угол",
           "photos": [
@@ -8977,27 +9021,6 @@
           "label": "Фартук с грудкой, Swap and Pop"
         },
         {
-          "id": "p923304f830",
-          "name": "Фартук, Bib Short, 50 × 70 см, Colours | PR151 - dark grey, onesize",
-          "photos": [
-            "goods/71e47fc79812bf.jpg"
-          ],
-          "source": "https://viesnicupreces.lv/ru/tovari/fartuk--bib-short--50x70cm--colours--pr151---dark-grey--onesize",
-          "specs": {
-            "Размер": "50 × 70 см",
-            "Код на сайте AVIRO": "58052",
-            "Цвет": "Тёмно-серый"
-          },
-          "offer": {
-            "status": "Уточнить наличие",
-            "gross": 1367,
-            "oldGross": null,
-            "net": 1130,
-            "oldNet": null
-          },
-          "label": "Фартук, Bib Short, 50 × 70 см, Colours | PR151 - dark grey, onesize"
-        },
-        {
           "id": "pc30d1beff7",
           "name": "Детский фартук с грудкой, Kids, 44 × 60 см",
           "photos": [
@@ -9077,62 +9100,6 @@
           "label": "Фартуки с грудкой, 86 × 72 см, | PR154"
         },
         {
-          "id": "p8ce0187423",
-          "name": "Фартуки с грудкой, 86 × 72 см, | PR154",
-          "photos": [
-            "goods/316f798d265059.jpg"
-          ],
-          "source": "https://viesnicupreces.lv/ru/tovari/fartuki-s-grudkoy--86x72cm---pr154---dark-grey--onesize",
-          "specs": {
-            "Размер": "86 × 72 см",
-            "Состав": "65% полиэстер / 35% хлопок-саржа",
-            "Дизайн": "С грудкой",
-            "Тип продукта": "Фартук с грудкой",
-            "Плотность": "195 г/м²",
-            "Класс продукции": "4*",
-            "Тип воротника": "Регулируемый шейный ремень с пластиковой пряжкой",
-            "Артикул": "CTC/39.0154/COL-670/onesize",
-            "Код на сайте AVIRO": "39206",
-            "Посадка": "Единый размер"
-          },
-          "offer": {
-            "status": "В наличии",
-            "gross": 1658,
-            "oldGross": null,
-            "net": 1370,
-            "oldNet": null
-          },
-          "label": "Фартуки с грудкой, 86 × 72 см, | PR154"
-        },
-        {
-          "id": "pf06b270f7a",
-          "name": "Фартуки с грудкой, 86 × 72 см, | PR154",
-          "photos": [
-            "goods/041d75b3ba2f3a.jpg"
-          ],
-          "source": "https://viesnicupreces.lv/ru/tovari/fartuki-s-grudkoy--86x72cm---pr154---black--onesize",
-          "specs": {
-            "Размер": "86 × 72 см",
-            "Состав": "65% полиэстер / 35% хлопок-саржа",
-            "Дизайн": "С грудкой",
-            "Тип продукта": "Фартук с грудкой",
-            "Плотность": "195 г/м²",
-            "Класс продукции": "4*",
-            "Тип воротника": "Регулируемый шейный ремень с пластиковой пряжкой",
-            "Артикул": "CTC/39.0154/COL-2/onesize",
-            "Код на сайте AVIRO": "39221",
-            "Посадка": "Единый размер"
-          },
-          "offer": {
-            "status": "В наличии",
-            "gross": 1658,
-            "oldGross": null,
-            "net": 1370,
-            "oldNet": null
-          },
-          "label": "Фартуки с грудкой, 86 × 72 см, | PR154"
-        },
-        {
           "id": "pef4134b117",
           "name": "Фартук, Colours Long, 90 × 80 см",
           "photos": [
@@ -9182,33 +9149,6 @@
             "oldNet": null
           },
           "label": "Фартуки с грудкой STRIPES, 77 × 110, (black-white stripes)"
-        },
-        {
-          "id": "p860bb60922",
-          "name": "Фартуки с грудкой, Edgar | NEOBLUE",
-          "photos": [
-            "goods/dee96ad3f49327.jpg"
-          ],
-          "source": "https://viesnicupreces.lv/ru/tovari/fartuki-s-grudkoy--edgar--neoblue---deep-black--onesize",
-          "specs": {
-            "Размер": "103 см",
-            "Состав": "65% переработанного полиэстера. 35% хлопок",
-            "Карманы": "1 карман",
-            "Дизайн": "С грудкой",
-            "Тип продукта": "Фартук с грудкой",
-            "Плотность": "255 г/м²",
-            "Класс продукции": "4*",
-            "Артикул": "CTC/24.4454/COL-1/onesize",
-            "Код на сайте AVIRO": "43796"
-          },
-          "offer": {
-            "status": "В наличии",
-            "gross": 1863,
-            "oldGross": null,
-            "net": 1540,
-            "oldNet": null
-          },
-          "label": "Фартуки с грудкой, Edgar | NEOBLUE"
         },
         {
           "id": "pe424f9fb38",
@@ -10231,7 +10171,7 @@
         },
         {
           "id": "p9b2c7e4282",
-          "name": "Вафельное полотенце 100 × 150 см",
+          "name": "Вафельное полотенце 100 × 150 см, белое",
           "photos": [
             "goods/6589d59475ab13.jpg"
           ],
@@ -10244,7 +10184,8 @@
             "Класс продукции": "3*",
             "Плотность": "230 г/м²",
             "Артикул": "CTC/48.1045/COL-1/onesize",
-            "Код на сайте AVIRO": "41868"
+            "Код на сайте AVIRO": "41868",
+            "Цвет": "Белый"
           },
           "offer": {
             "status": "Нет в наличии",
@@ -10253,7 +10194,33 @@
             "net": 1240,
             "oldNet": null
           },
-          "label": "Вафельное полотенце 100 × 150 см"
+          "label": "Вафельное полотенце 100 × 150 см, белое"
+        },
+        {
+          "id": "p8fc0fc0625",
+          "name": "Вафельное полотенце 100 × 150 см, антрацит",
+          "photos": [
+            "goods/5af6539321f92a.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/vafelynoe-polotence-100x150-sm--anthracite-41872",
+          "specs": {
+            "Размер": "100 × 150 см",
+            "Состав": "100% хлопок",
+            "Класс продукции": "3*",
+            "Тип продукта": "Полотенце",
+            "Плотность": "230 г/м²",
+            "Артикул": "CTC/48.1045/COL-20/onesize",
+            "Код на сайте AVIRO": "41872",
+            "Цвет": "Антрацит"
+          },
+          "offer": {
+            "status": "Нет в наличии",
+            "gross": 1500,
+            "oldGross": null,
+            "net": 1240,
+            "oldNet": null
+          },
+          "label": "Вафельное полотенце 100 × 150 см, антрацит"
         },
         {
           "id": "p6286c6467b",
@@ -10514,6 +10481,605 @@
           "noteLabel": "Пожелания к вышивке"
         }
       ]
+    },
+    "garden": {
+      "title": "Садовые стулья",
+      "source": "https://viesnicupreces.lv/ru/tovari/mebely/sadovaya-i-terrasnaya-mebely/stulyya-dlya-terras",
+      "items": [
+        {
+          "id": "out48792",
+          "name": "Садовый стул MARCY, тёмно-серый",
+          "photos": [
+            "goods/terrace-48792.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sadoviy-stul-marcy--temno-seriy",
+          "specs": {
+            "Материал": "Полипропилен",
+            "Размер": "57 × 60 × 85 см",
+            "Высота сиденья": "44 см",
+            "Вес": "5,8 кг",
+            "Нагрузка": "120 кг",
+            "Дизайн": "Плетёный",
+            "Технология": "Штабелируемый",
+            "Подлокотники": "Да",
+            "Тип продукта": "Стул",
+            "Класс продукции": "5*",
+            "Серия": "MARCY",
+            "Цвет": "Тёмно-серый",
+            "Артикул": "MXT01MRCY",
+            "Код на сайте AVIRO": "48792"
+          },
+          "offer": {
+            "status": "Нет в наличии",
+            "gross": null,
+            "oldGross": null,
+            "net": null,
+            "oldNet": null
+          },
+          "label": "Садовый стул MARCY",
+          "checked": "13.12.2026"
+        },
+        {
+          "id": "out48793",
+          "name": "Садовый стул MARCY, коричневый",
+          "photos": [
+            "goods/terrace-48793.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sadoviy-stul-marcy--korichneviy",
+          "specs": {
+            "Материал": "Полипропилен",
+            "Размер": "57 × 60 × 85 см",
+            "Высота сиденья": "44 см",
+            "Вес": "5,8 кг",
+            "Нагрузка": "120 кг",
+            "Дизайн": "Плетёный",
+            "Технология": "Штабелируемый",
+            "Подлокотники": "Да",
+            "Тип продукта": "Стул",
+            "Класс продукции": "5*",
+            "Серия": "MARCY",
+            "Цвет": "Коричневый",
+            "Артикул": "MXT02MRCY",
+            "Код на сайте AVIRO": "48793"
+          },
+          "offer": {
+            "status": "Нет в наличии",
+            "gross": null,
+            "oldGross": null,
+            "net": null,
+            "oldNet": null
+          },
+          "label": "Садовый стул MARCY",
+          "checked": "13.12.2026"
+        },
+        {
+          "id": "out48794",
+          "name": "Садовый стул MARCY, карамельный",
+          "photos": [
+            "goods/terrace-48794.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sadoviy-stul-marcy--karramelyniy-cvet",
+          "specs": {
+            "Материал": "Полипропилен",
+            "Размер": "57 × 60 × 85 см",
+            "Высота сиденья": "44 см",
+            "Вес": "5,8 кг",
+            "Нагрузка": "120 кг",
+            "Дизайн": "Плетёный",
+            "Технология": "Штабелируемый",
+            "Подлокотники": "Да",
+            "Тип продукта": "Стул",
+            "Класс продукции": "5*",
+            "Серия": "MARCY",
+            "Цвет": "Карамельный",
+            "Артикул": "MXT03MRCY",
+            "Код на сайте AVIRO": "48794"
+          },
+          "offer": {
+            "status": "Нет в наличии",
+            "gross": null,
+            "oldGross": null,
+            "net": null,
+            "oldNet": null
+          },
+          "label": "Садовый стул MARCY",
+          "checked": "13.12.2026"
+        },
+        {
+          "id": "out48795",
+          "name": "Садовый стул NIKA, белый",
+          "photos": [
+            "goods/terrace-48795.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sadoviy-stul-nika--beliy",
+          "specs": {
+            "Материал": "Полипропилен",
+            "Размер": "52 × 58 × 82 см",
+            "Высота сиденья": "44 см",
+            "Вес": "3,7 кг",
+            "Нагрузка": "120 кг",
+            "Дизайн": "С сеткой",
+            "Технология": "Штабелируемый",
+            "Подлокотники": "Да",
+            "Тип продукта": "Стул",
+            "Класс продукции": "5*",
+            "Серия": "NIKA",
+            "Цвет": "Белый",
+            "Артикул": "MXT01NIKA",
+            "Код на сайте AVIRO": "48795"
+          },
+          "offer": {
+            "status": "Нет в наличии",
+            "gross": null,
+            "oldGross": null,
+            "net": null,
+            "oldNet": null
+          },
+          "label": "Садовый стул NIKA",
+          "checked": "13.12.2026"
+        },
+        {
+          "id": "out48796",
+          "name": "Садовый стул NIKA, тёмно-серый",
+          "photos": [
+            "goods/terrace-48796.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sadoviy-stul-nika--temno-seriy",
+          "specs": {
+            "Материал": "Полипропилен",
+            "Вес": "3,7 кг",
+            "Нагрузка": "120 кг",
+            "Дизайн": "С сеткой",
+            "Технология": "Штабелируемый",
+            "Тип продукта": "Стул",
+            "Класс продукции": "5*",
+            "Серия": "NIKA",
+            "Цвет": "Тёмно-серый",
+            "Артикул": "MXT02NIKA",
+            "Код на сайте AVIRO": "48796"
+          },
+          "offer": {
+            "status": "Нет в наличии",
+            "gross": null,
+            "oldGross": null,
+            "net": null,
+            "oldNet": null
+          },
+          "label": "Садовый стул NIKA",
+          "checked": "13.12.2026"
+        },
+        {
+          "id": "out48797",
+          "name": "Садовый стул NIKA, коричневый",
+          "photos": [
+            "goods/terrace-48797.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sadoviy-stul-nika--korichneviy",
+          "specs": {
+            "Материал": "Полипропилен",
+            "Размер": "52 × 58 × 82 см",
+            "Высота сиденья": "44 см",
+            "Вес": "3,7 кг",
+            "Нагрузка": "120 кг",
+            "Дизайн": "С сеткой",
+            "Технология": "Штабелируемый",
+            "Подлокотники": "Да",
+            "Тип продукта": "Стул",
+            "Класс продукции": "5*",
+            "Серия": "NIKA",
+            "Цвет": "Коричневый",
+            "Артикул": "MXT03NIKA",
+            "Код на сайте AVIRO": "48797"
+          },
+          "offer": {
+            "status": "Нет в наличии",
+            "gross": null,
+            "oldGross": null,
+            "net": null,
+            "oldNet": null
+          },
+          "label": "Садовый стул NIKA",
+          "checked": "13.12.2026"
+        },
+        {
+          "id": "out48798",
+          "name": "Садовый стул ANNA, коричневый",
+          "photos": [
+            "goods/terrace-48798.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sadoviy-stul-anna--korichneviy",
+          "specs": {
+            "Материал": "Полипропилен",
+            "Размер": "54 × 59 × 92 см",
+            "Высота сиденья": "44 см",
+            "Вес": "5,2 кг",
+            "Нагрузка": "120 кг",
+            "Дизайн": "Плетёный",
+            "Технология": "Штабелируемый",
+            "Подлокотники": "Да",
+            "Тип продукта": "Стул",
+            "Класс продукции": "5*",
+            "Серия": "ANNA",
+            "Цвет": "Коричневый",
+            "Артикул": "MXT01ANNA",
+            "Код на сайте AVIRO": "48798"
+          },
+          "offer": {
+            "status": "Нет в наличии",
+            "gross": null,
+            "oldGross": null,
+            "net": null,
+            "oldNet": null
+          },
+          "label": "Садовый стул ANNA",
+          "checked": "13.12.2026"
+        },
+        {
+          "id": "out48799",
+          "name": "Садовый стул ANNA, карамельный",
+          "photos": [
+            "goods/terrace-48799.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sadoviy-stul-anna--karramelyniy-cvet",
+          "specs": {
+            "Материал": "Полипропилен",
+            "Размер": "54 × 59 × 92 см",
+            "Высота сиденья": "44 см",
+            "Вес": "5,2 кг",
+            "Нагрузка": "120 кг",
+            "Дизайн": "Плетёный",
+            "Технология": "Штабелируемый",
+            "Подлокотники": "Да",
+            "Тип продукта": "Стул",
+            "Класс продукции": "5*",
+            "Серия": "ANNA",
+            "Цвет": "Карамельный",
+            "Артикул": "MXT02ANNA",
+            "Код на сайте AVIRO": "48799"
+          },
+          "offer": {
+            "status": "Нет в наличии",
+            "gross": null,
+            "oldGross": null,
+            "net": null,
+            "oldNet": null
+          },
+          "label": "Садовый стул ANNA",
+          "checked": "13.12.2026"
+        },
+        {
+          "id": "out48800",
+          "name": "Садовый стул ANNA, черный",
+          "photos": [
+            "goods/terrace-48800.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sadoviy-stul-anna--cherniy",
+          "specs": {
+            "Материал": "Полипропилен",
+            "Размер": "54 × 59 × 92 см",
+            "Высота сиденья": "44 см",
+            "Вес": "5,2 кг",
+            "Нагрузка": "120 кг",
+            "Дизайн": "Плетёный",
+            "Технология": "Штабелируемый",
+            "Подлокотники": "Да",
+            "Тип продукта": "Стул",
+            "Класс продукции": "5*",
+            "Серия": "ANNA",
+            "Цвет": "Черный",
+            "Артикул": "MXT03ANNA",
+            "Код на сайте AVIRO": "48800"
+          },
+          "offer": {
+            "status": "Нет в наличии",
+            "gross": null,
+            "oldGross": null,
+            "net": null,
+            "oldNet": null
+          },
+          "label": "Садовый стул ANNA",
+          "checked": "13.12.2026"
+        },
+        {
+          "id": "out48801",
+          "name": "Садовый стул MARIA, черный",
+          "photos": [
+            "goods/terrace-48801.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sadoviy-stul-maria--cherniy",
+          "specs": {
+            "Материал": "Полипропилен",
+            "Размер": "57 × 53 × 83 см",
+            "Высота сиденья": "44 см",
+            "Вес": "5,2 кг",
+            "Нагрузка": "120 кг",
+            "Дизайн": "Плетёный",
+            "Технология": "Штабелируемый",
+            "Подлокотники": "Да",
+            "Тип продукта": "Стул",
+            "Класс продукции": "5*",
+            "Серия": "MARIA",
+            "Цвет": "Черный",
+            "Артикул": "MXT01MARI",
+            "Код на сайте AVIRO": "48801"
+          },
+          "offer": {
+            "status": "Нет в наличии",
+            "gross": null,
+            "oldGross": null,
+            "net": null,
+            "oldNet": null
+          },
+          "label": "Садовый стул MARIA",
+          "checked": "13.12.2026"
+        },
+        {
+          "id": "out48802",
+          "name": "Садовый стул MARIA, карамельный",
+          "photos": [
+            "goods/terrace-48802.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sadoviy-stul-maria--karramelyniy-cvet",
+          "specs": {
+            "Материал": "Полипропилен",
+            "Размер": "57 × 53 × 83 см",
+            "Высота сиденья": "44 см",
+            "Вес": "5,2 кг",
+            "Нагрузка": "120 кг",
+            "Дизайн": "Плетёный",
+            "Технология": "Штабелируемый",
+            "Подлокотники": "Да",
+            "Тип продукта": "Стул",
+            "Класс продукции": "5*",
+            "Серия": "MARIA",
+            "Цвет": "Карамельный",
+            "Артикул": "MXT02MARI",
+            "Код на сайте AVIRO": "48802"
+          },
+          "offer": {
+            "status": "Нет в наличии",
+            "gross": null,
+            "oldGross": null,
+            "net": null,
+            "oldNet": null
+          },
+          "label": "Садовый стул MARIA",
+          "checked": "13.12.2026"
+        },
+        {
+          "id": "out48803",
+          "name": "Садовый стул MARIA, коричневый",
+          "photos": [
+            "goods/terrace-48803.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sadoviy-stul-maria--korichneviy",
+          "specs": {
+            "Материал": "Полипропилен",
+            "Размер": "57 × 53 × 83 см",
+            "Высота сиденья": "44 см",
+            "Вес": "5,2 кг",
+            "Нагрузка": "120 кг",
+            "Дизайн": "Плетёный",
+            "Технология": "Штабелируемый",
+            "Подлокотники": "Да",
+            "Тип продукта": "Стул",
+            "Класс продукции": "5*",
+            "Серия": "MARIA",
+            "Цвет": "Коричневый",
+            "Артикул": "MXT03MARI",
+            "Код на сайте AVIRO": "48803"
+          },
+          "offer": {
+            "status": "Нет в наличии",
+            "gross": null,
+            "oldGross": null,
+            "net": null,
+            "oldNet": null
+          },
+          "label": "Садовый стул MARIA",
+          "checked": "13.12.2026"
+        },
+        {
+          "id": "out48804",
+          "name": "Садовый стул VERA, бежевый",
+          "photos": [
+            "goods/terrace-48804.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sadoviy-stul-vera--bezheviy",
+          "specs": {
+            "Материал": "Полипропилен",
+            "Размер": "58 × 57 × 83 см",
+            "Высота сиденья": "45 см",
+            "Вес": "4,7 кг",
+            "Нагрузка": "120 кг",
+            "Дизайн": "Плетёный",
+            "Технология": "Штабелируемый",
+            "Подлокотники": "Да",
+            "Тип продукта": "Стул",
+            "Класс продукции": "5*",
+            "Серия": "VERA",
+            "Цвет": "Бежевый",
+            "Артикул": "MXT01VERA",
+            "Код на сайте AVIRO": "48804"
+          },
+          "offer": {
+            "status": "Нет в наличии",
+            "gross": null,
+            "oldGross": null,
+            "net": null,
+            "oldNet": null
+          },
+          "label": "Садовый стул VERA",
+          "checked": "13.12.2026"
+        },
+        {
+          "id": "out48805",
+          "name": "Садовый стул VERA, черный",
+          "photos": [
+            "goods/terrace-48805.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sadoviy-stul-vera--cherniy",
+          "specs": {
+            "Материал": "Полипропилен",
+            "Размер": "58 × 57 × 83 см",
+            "Высота сиденья": "45 см",
+            "Вес": "4,7 кг",
+            "Нагрузка": "120 кг",
+            "Дизайн": "Плетёный",
+            "Технология": "Штабелируемый",
+            "Подлокотники": "Да",
+            "Тип продукта": "Стул",
+            "Класс продукции": "5*",
+            "Серия": "VERA",
+            "Цвет": "Черный",
+            "Артикул": "MXT02VERA",
+            "Код на сайте AVIRO": "48805"
+          },
+          "offer": {
+            "status": "Нет в наличии",
+            "gross": null,
+            "oldGross": null,
+            "net": null,
+            "oldNet": null
+          },
+          "label": "Садовый стул VERA",
+          "checked": "13.12.2026"
+        },
+        {
+          "id": "out48806",
+          "name": "Садовый стул VERA, тёмно-серый",
+          "photos": [
+            "goods/terrace-48806.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/sadoviy-stul-vera--temno-seriy",
+          "specs": {
+            "Материал": "Полипропилен",
+            "Размер": "58 × 57 × 83 см",
+            "Высота сиденья": "45 см",
+            "Вес": "4,7 кг",
+            "Нагрузка": "120 кг",
+            "Дизайн": "Плетёный",
+            "Технология": "Штабелируемый",
+            "Подлокотники": "Да",
+            "Тип продукта": "Стул",
+            "Класс продукции": "5*",
+            "Серия": "VERA",
+            "Цвет": "Тёмно-серый",
+            "Артикул": "MXT03VERA",
+            "Код на сайте AVIRO": "48806"
+          },
+          "offer": {
+            "status": "Нет в наличии",
+            "gross": null,
+            "oldGross": null,
+            "net": null,
+            "oldNet": null
+          },
+          "label": "Садовый стул VERA",
+          "checked": "13.12.2026"
+        }
+      ],
+      "default": "out48792"
+    },
+    "parasols": {
+      "title": "Солнцезащитные зонты",
+      "source": "https://viesnicupreces.lv/ru/tovari/mebely/sadovaya-i-terrasnaya-mebely/solncezashtitnie-zonti",
+      "items": [
+        {
+          "id": "out57809",
+          "name": "Солнцезащитный зонт Sunline, Ø 300 см, антрацит",
+          "photos": [
+            "goods/terrace-57809.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/solncezashtitniy-zont-sunline--o-300-sm--antracit",
+          "specs": {
+            "Диаметр": "300 см",
+            "Материал рамы": "Алюминий",
+            "Материал купола": "Полиэстер",
+            "Вращение": "360°",
+            "Опора": "Боковая",
+            "Серия": "Sunline",
+            "Цвет": "Антрацит",
+            "Артикул": "DPP01SUN320A",
+            "Код на сайте AVIRO": "57809"
+          },
+          "offer": {
+            "status": "Нет в наличии",
+            "gross": null,
+            "oldGross": null,
+            "net": null,
+            "oldNet": null
+          },
+          "label": "Солнцезащитный зонт Sunline",
+          "checked": "13.12.2026"
+        }
+      ],
+      "default": "out57809"
+    },
+    "swing": {
+      "title": "Подвесные кресла",
+      "source": "https://viesnicupreces.lv/ru/tovari/mebely/sadovaya-i-terrasnaya-mebely/podvesnie-kresla",
+      "items": [
+        {
+          "id": "out57807",
+          "name": "Подвесное кресло со стойкой, NEST, серое",
+          "photos": [
+            "goods/terrace-57807.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podvesnoe-kreslo-so-stoykoy--nest--seroe",
+          "specs": {
+            "Материал": "Металл",
+            "Класс продукции": "5*",
+            "Тип продукта": "Кресло-качели с подставкой",
+            "Размер": "117 × 117 × 209 см",
+            "УФ-защита": "Да",
+            "Нагрузка": "135 кг",
+            "Серия": "NEST",
+            "Цвет": "Серое",
+            "Артикул": "NYNESTG",
+            "Код на сайте AVIRO": "57807"
+          },
+          "offer": {
+            "status": "В наличии",
+            "gross": 22869,
+            "oldGross": 25410,
+            "net": 18900,
+            "oldNet": 21000
+          },
+          "label": "Подвесное кресло NEST",
+          "checked": "13.12.2026"
+        },
+        {
+          "id": "out57808",
+          "name": "Подвесное кресло со стойкой, WICKER, серое",
+          "photos": [
+            "goods/terrace-57808.jpg"
+          ],
+          "source": "https://viesnicupreces.lv/ru/tovari/podvesnoe-kreslo-so-stoykoy--wicker--seroe",
+          "specs": {
+            "Материал": "Металл / Ротанг",
+            "Класс продукции": "5*",
+            "Тип продукта": "Кресло-качели с подставкой",
+            "Размер": "75 × 100 × 209 см",
+            "УФ-защита": "Да",
+            "Нагрузка": "135 кг",
+            "Серия": "WICKER",
+            "Цвет": "Серое",
+            "Артикул": "NYWICKERG",
+            "Код на сайте AVIRO": "57808"
+          },
+          "offer": {
+            "status": "В наличии",
+            "gross": 23958,
+            "oldGross": 26620,
+            "net": 19800,
+            "oldNet": 22000
+          },
+          "label": "Подвесное кресло WICKER",
+          "checked": "13.12.2026"
+        }
+      ],
+      "default": "out57807"
     }
   }
 }

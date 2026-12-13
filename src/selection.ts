@@ -1,4 +1,4 @@
-import { category, data, itemOf, room } from './data';
+import { canonical, placementOf, category, data, itemOf, room } from './data';
 
 export interface SelectionEntry {
   buildingId: string;
@@ -53,7 +53,19 @@ function load(): void {
   try {
     const parsed = JSON.parse(s.getItem(STORAGE_KEY) ?? 'null');
     if (!parsed || parsed.version !== STORAGE_VERSION || !Array.isArray(parsed.items)) return;
-    entries = parsed.items.filter(isValid).map((e: SelectionEntry) => ({ ...e, qty: clampQty(e.qty) }));
+    const merged = new Map<string, SelectionEntry>();
+    for (const entry of parsed.items) {
+      if (!entry) continue;
+      const ids = canonical(entry.categoryId, entry.itemId);
+      const placement = placementOf(ids.categoryId);
+      if (!placement || placementOf(entry.categoryId)?.buildingId !== entry.buildingId) continue;
+      const e = { ...entry, ...ids, ...placement };
+      if (!isValid(e)) continue;
+      const key = keyOf(e);
+      e.qty = clampQty(clampQty(e.qty) + (merged.get(key)?.qty || 0));
+      merged.set(key, e);
+    }
+    entries = Array.from(merged.values());
   } catch {
     entries = [];
   }
