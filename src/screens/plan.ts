@@ -8,7 +8,7 @@ export function renderPlan(route: Extract<Route, { name: 'plan' }>): Screen {
     plan = planOf(b.id)!,
     rooms = roomsOfBuilding(b.id);
   const node = el(`<section class="screen room-choice">
-  <nav class="crumbs"><a class="back" href="#/building/${b.id}">${icons.arrowLeft} ${esc(b.title)}</a></nav>
+  <nav class="crumbs"><a class="back" href="#/building/${b.id}">${icons.arrowLeft} <b>${esc(b.title)}</b></a></nav>
   <div class="room-top"><h1>${b.id === 'hotel' || b.id === 'office' ? 'Выберите комнату' : 'Выберите зону'}</h1>
    <button class="source" data-map aria-pressed="false">${icons.grid} ${esc(plan.title)}</button>
   </div>
