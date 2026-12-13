@@ -109,6 +109,7 @@ export function renderBuildings(route: Extract<Route, { name: 'building' }>): Sc
   let active = -1;
   let preview = -1;
   let timer: number | undefined;
+  let warmTimer: number | undefined;
   let entrance: Animation[] = [];
   let textEffect: Animation | undefined;
   let lastPointer = '';
@@ -135,6 +136,10 @@ export function renderBuildings(route: Extract<Route, { name: 'building' }>): Sc
       textEffect = center.animate([{ opacity: 0.4, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }],
         { duration: 235, easing: 'cubic-bezier(.16,.76,.23,1)' });
     }
+    // Decode the rooms of the chosen space while the visitor is still reading
+    // the caption, so the next screen can appear without a blank card.
+    window.clearTimeout(warmTimer);
+    warmTimer = window.setTimeout(() => warmRooms(i), 260);
   }
   // The chosen space and the transient photograph are independent. Moving from
   // a sphere to its link clears the picture without changing the destination.
@@ -278,6 +283,7 @@ export function renderBuildings(route: Extract<Route, { name: 'building' }>): Sc
       window.removeEventListener('blur', hide);
       document.removeEventListener('visibilitychange', hide);
       window.clearTimeout(timer);
+      window.clearTimeout(warmTimer);
     },
   };
 }
