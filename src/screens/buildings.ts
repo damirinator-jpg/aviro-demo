@@ -95,8 +95,6 @@ export function renderBuildings(route: Extract<Route, { name: 'building' }>): Sc
       </div>
       ${spaces.map((s, i) => `<a class="orb" data-orb="${i}" href="${s.href}" aria-label="${s.title}" draggable="false"><span class="crystal"><span class="glass"></span></span></a>`).join('')}
     </div>
-    <button class="orbit-prev" aria-label="Предыдущее пространство">${icons.chevronLeft}</button>
-    <button class="orbit-next" aria-label="Следующее пространство">${icons.chevronRight}</button>
     <div class="orbit-bottom">
       <span class="orbit-help"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><path d="M4 3l16 8-7 2-3 7z"/></svg><span>Наведите на сферу</span></span>
       <button class="replay" aria-label="Повторить анимацию">${icons.reset}<span>Повторить анимацию</span></button>
@@ -234,11 +232,9 @@ export function renderBuildings(route: Extract<Route, { name: 'building' }>): Sc
   }, true);
   node.addEventListener('pointercancel', hide);
   node.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
-  const detach = gestures(node, 'orbit', step, '.replay,.orbit-next,.orbit-prev');
+  const detach = gestures(node, 'orbit', step, '.replay');
   link.addEventListener('click', settle);
   replay.onclick = () => play(true);
-  node.querySelector('.orbit-prev')!.addEventListener('click', () => step(-1));
-  node.querySelector('.orbit-next')!.addEventListener('click', () => step(1));
   function key(ev: KeyboardEvent) {
     lastPointer = '';
     if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.defaultPrevented || document.querySelector('.menu-sheet,.passage,.megamenu:not([hidden])'))

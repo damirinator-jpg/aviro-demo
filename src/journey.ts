@@ -423,7 +423,7 @@ export function startJourney(before: Route | undefined, after: Route, old?: HTML
       const lens = previous.querySelector<HTMLElement>(`a[href="#/plan/${plan.buildingId}"].orb`);
       if (lens) lens.style.visibility = 'hidden';
       previous
-        .querySelectorAll<HTMLElement>('.orb,.orb-center,.orbit-bottom,.orbit-prev,.orbit-next')
+        .querySelectorAll<HTMLElement>('.orb,.orb-center,.orbit-bottom')
         .forEach((node) => shot.run(node, (t) => ({ opacity: 1 - ease(t, 0.01, 0.27) })));
     }
     return (next: HTMLElement) => {
@@ -435,7 +435,7 @@ export function startJourney(before: Route | undefined, after: Route, old?: HTML
           shot.release.push(() => (lens.style.visibility = ''));
         }
         next
-          .querySelectorAll<HTMLElement>('.orb,.orb-center,.orbit-bottom,.orbit-prev,.orbit-next')
+          .querySelectorAll<HTMLElement>('.orb,.orb-center,.orbit-bottom')
           .forEach((n) => shot.run(n, (t) => ({ opacity: 1 - ease(t, 0.01, 0.27) })));
       }
       const picker = isPlan ? previous : still(shot.host, next);
